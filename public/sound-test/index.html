@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>영어 소리 시험 · 1you 영어교실</title>
+<meta name="description" content="이 기기가 영어를 잘 읽어 주는지 낱말과 문장을 눌러 들어 봐요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="영어 소리 시험 · 1you 영어교실">
+<meta property="og:description" content="이 기기가 영어를 잘 읽어 주는지 낱말과 문장을 눌러 들어 봐요.">
+<meta property="og:url" content="https://dnjsdb0605.github.io/english/sound-test/">
+<meta property="og:image" content="https://dnjsdb0605.github.io/english/sound-test/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F2F5FA;color:#1B2433;font:17px/1.6 "Gothic A1",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:820px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:32px;font-weight:900;line-height:1.3;margin:0 0 8px}
+h2{font-size:22px;font-weight:900;margin:36px 0 10px}
+p{margin:0 0 10px}
+.muted{color:#556072}
+.box{background:#fff;border:1px solid #CDD5E1;border-radius:16px;padding:16px}
+button,select{font:inherit;font-weight:700;min-height:48px;border-radius:999px;border:1px solid #CDD5E1;background:#fff;color:#1B2433;padding:8px 18px;cursor:pointer}
+select{width:100%;font-weight:400}
+button:focus-visible,select:focus-visible{outline:3px solid #4285F4;outline-offset:2px}
+.main{background:#1B2433;color:#fff;border-color:#1B2433}
+[aria-pressed=true]{background:#1B2433;color:#fff;border-color:#1B2433}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #E6EBF3}
+li:last-child{border:0}
+.play{flex:1 1 260px;text-align:left;font-size:20px;border-color:#4285F4}
+.play small{display:block;font-size:15px;font-weight:400;color:#556072}
+.play.on{background:#E3EDFD}
+textarea{width:100%;min-height:190px;font:15px/1.5 inherit;font-family:inherit;border:1px solid #CDD5E1;border-radius:12px;padding:12px;margin:10px 0}
+label{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>영어 소리 시험</h1>
+<p>1you 영어교실을 만들기 전에, 이 기기가 영어를 잘 읽어 주는지 들어 보는 쪽이에요. 하나씩 눌러 듣고 어떻게 들렸는지 골라 주세요.</p>
+<p class="muted">고른 내용은 어디에도 보내지 않아요. 맨 아래에서 복사해서 알려 주세요.</p>
+
+<h2>1. 이 기기의 영어 목소리</h2>
+<div class="box">
+<p id="info" role="status">목소리를 찾고 있어요.</p>
+<label for="voice">목소리 고르기</label>
+<select id="voice"></select>
+<div class="row" style="margin-top:12px" id="speed">
+<button data-r="0.7" aria-pressed="false">천천히</button><button data-r="0.9" aria-pressed="true">보통</button>
+</div>
+</div>
+
+<h2>2. 낱말 10개</h2>
+<div class="box"><ol id="w"></ol></div>
+<h2>3. 문장 5개</h2>
+<div class="box"><ol id="s"></ol></div>
+<h2>4. 글자 이름 3개</h2>
+<div class="box"><ol id="l"></ol></div>
+
+<h2>5. 결과</h2>
+<div class="box">
+<p id="count"></p>
+<textarea id="out" readonly aria-label="시험 결과"></textarea>
+<button class="main" id="copy">결과 복사하기</button> <span id="copied" role="status"></span>
+</div>
+</main>
+<script>
+const W=[["cat","고양이"],["bag","가방"],["pen","펜"],["pig","돼지"],["fish","물고기"],["three","셋"],["apple","사과"],["rabbit","토끼"],["yellow","노란색"],["umbrella","우산"]];
+const S=[["Hello, I'm Mina.","안녕, 나는 미나야."],["Do you like apples?","너는 사과를 좋아하니?"],["It's on the desk.","그것은 책상 위에 있어."],["We played soccer yesterday.","우리는 어제 축구를 했어."],["Where can we take the bus?","우리는 어디에서 버스를 탈 수 있나요?"]];
+const L=[["B","비"],["G","지"],["W","더블유"]];
+const items=[...W.map(x=>["w",...x]),...S.map(x=>["s",...x]),...L.map(x=>["l",...x])];
+const $=id=>document.getElementById(id), T=window.speechSynthesis;
+const state=items.map(()=>({rate:"",tech:""}));
+let voices=[],rate=0.9,cur=null,timer;   // cur를 붙잡아 두지 않으면 크롬에서 소리가 끊길 수 있어요
+function load(){
+  const all=T?T.getVoices():[];
+  const keep=$("voice").value;
+  const en=v=>/^en([-_]|$)/i.test(v.lang), us=v=>/^en[-_]US/i.test(v.lang);
+  voices=all.filter(en).sort((a,b)=>us(b)-us(a)||b.default-a.default);
+  $("voice").replaceChildren(...voices.map(v=>{const o=document.createElement("option");o.value=v.voiceURI;o.textContent=`${v.name} (${v.lang})${v.localService?"":" · 인터넷 필요"}`;return o}));
+  if(voices.some(v=>v.voiceURI===keep))$("voice").value=keep;
+  $("voice").disabled=!voices.length;
+  $("info").textContent=!T?"이 브라우저는 글을 읽어 주는 기능이 없어요.":voices.length?`영어 목소리 ${voices.length}개를 찾았어요.`:"영어 목소리를 찾지 못했어요. 아래를 눌러 소리가 나는지 확인해 주세요.";
+  report();
+}
+function play(i,btn){
+  document.querySelectorAll(".play.on").forEach(b=>b.classList.remove("on"));
+  if(!T){state[i].tech="읽기 기능 없음";return report()}
+  clearTimeout(timer);const busy=T.speaking||T.pending;if(busy)T.cancel();
+  const u=cur=new SpeechSynthesisUtterance(items[i][1]);
+  const v=voices.find(v=>v.voiceURI===$("voice").value);
+  if(v)u.voice=v;
+  u.lang=v?v.lang.replace("_","-"):"en-US";u.rate=rate;
+  btn.classList.add("on");
+  const t0=performance.now();
+  u.onstart=()=>{ok=true;clearTimeout(timer);state[i].tech=`${((performance.now()-t0)/1000).toFixed(1)}초 뒤 시작`;report()};
+  let ok=false;
+  u.onend=()=>{btn.classList.remove("on");if(!ok&&cur===u){clearTimeout(timer);state[i].tech="소리 없이 끝남";report()}};
+  u.onerror=e=>{btn.classList.remove("on");if(e.error==="canceled"||e.error==="interrupted")return;clearTimeout(timer);state[i].tech="오류: "+e.error;report()};
+  timer=setTimeout(()=>{state[i].tech="5초 안에 시작 안 함";btn.classList.remove("on");report()},5000);
+  // 아이패드는 누른 순간에 바로 재생해야 소리가 나요
+  if(busy)setTimeout(()=>{if(cur===u)T.speak(u)},60);else T.speak(u);
+}
+function report(){
+  const n=state.filter(s=>s.rate).length,v=voices.find(v=>v.voiceURI===$("voice").value);
+  $("count").textContent=`${items.length}개 가운데 ${n}개를 골랐어요.`;
+  $("out").value=["[영어 소리 시험 결과]","기기: "+navigator.userAgent,`영어 목소리: ${voices.length}개`,"고른 목소리: "+(v?`${v.name} (${v.lang})${v.localService?"":" 인터넷 필요"}`:"없음"),`빠르기: ${rate}`,
+   ...items.map((x,i)=>`- ${x[1]}: ${state[i].rate||"아직 안 고름"}${state[i].tech?` (${state[i].tech})`:""}`)].join("\n");
+}
+items.forEach(([g,en,ko],i)=>{
+  const li=document.createElement("li"),p=document.createElement("button"),r=document.createElement("div");
+  p.className="play";p.lang="en";p.textContent=en;
+  const sm=document.createElement("small");sm.lang="ko";sm.textContent=ko;p.append(sm);p.onclick=()=>play(i,p);
+  r.className="row";r.setAttribute("role","group");r.setAttribute("aria-label",en+" 어떻게 들렸나요");
+  ["잘 들려요","이상해요","안 들려요"].forEach(t=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed","false");
+    b.onclick=()=>{state[i].rate=t;r.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));report()};r.append(b)});
+  li.append(p,r);$(g).append(li);
+});
+$("speed").onclick=e=>{const b=e.target.closest("button");if(!b)return;rate=+b.dataset.r;$("speed").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));report()};
+$("voice").onchange=report;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("out").value)}catch{$("out").select();document.execCommand("copy")}$("copied").textContent="복사했어요."};
+if(T)T.onvoiceschanged=load;
+load();
+</script>
+</body>
+</html>
