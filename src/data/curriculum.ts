@@ -1,0 +1,130 @@
+// 1you 영어교실의 단원 목록이에요. 순서는 화면에 나오는 순서예요.
+// - id는 진도 저장에 쓰여요. 한번 정한 id는 바꾸지 않아요.
+// - ready: true가 된 단원만 열려요. 없으면 "곧 나와요"로 보여요.
+// - en은 카드에 보이는 영어예요. 낱말은 english-plan/words.txt에서 골라요.
+
+export type Grade = '34' | '56';
+export type Strand = 'sound' | 'word' | 'talk' | 'text';
+
+export interface Unit {
+  id: string;
+  grade: Grade;
+  strand: Strand;
+  title: string;
+  en: string;
+  ready?: boolean;
+}
+
+export const GRADES: { id: Grade; name: string; note: string }[] = [
+  { id: '34', name: '3~4학년', note: '영어를 처음 만나요' },
+  { id: '56', name: '5~6학년', note: '영어로 이야기해요' },
+];
+
+export const STRANDS: { id: Strand; name: string; note: Record<Grade, string> }[] = [
+  { id: 'sound', name: '소리와 글자', note: { '34': '알파벳과 소리를 익혀요', '56': '자연스럽게 읽고 바르게 써요' } },
+  { id: 'word', name: '낱말', note: { '34': '내 주변의 낱말을 모아요', '56': '생활 속 낱말을 넓혀요' } },
+  { id: 'talk', name: '표현', note: { '34': '짧은 문장으로 말해요', '56': '묻고 답하며 이야기해요' } },
+  { id: 'text', name: '글', note: { '34': '찬트와 그림 이야기를 즐겨요', '56': '짧은 글을 읽고 써요' } },
+];
+
+const make = (grade: Grade, strand: Strand, rows: [string, string, string][]): Unit[] =>
+  rows.map(([key, title, en]) => ({ id: `${grade}-${strand}-${key}`, grade, strand, title, en }));
+
+export const UNITS: Unit[] = [
+  ...make('34', 'sound', [
+    ['abc', '알파벳 이름 듣고 찾기', 'A B C'],
+    ['pair', '대문자와 소문자 짝 찾기', 'A a  B b'],
+    ['trace', '알파벳 따라 쓰기', 'a b c'],
+    ['first1', '첫소리 1', 'bag, cat, dog'],
+    ['first2', '첫소리 2', 'jam, king, leg'],
+    ['first3', '첫소리 3', 'red, sun, tape'],
+    ['mid1', '가운데 소리 a, e', 'cat, bed'],
+    ['mid2', '가운데 소리 i, o, u', 'pig, box, cup'],
+    ['end', '끝소리가 같은 낱말', 'cat, hat'],
+    ['blend', '함께 나는 소리 sh, ch, th', 'ship, chair, three'],
+  ]),
+  ...make('34', 'word', [
+    ['color', '색깔과 모양', 'red, blue, big'],
+    ['animal', '동물', 'dog, cat, rabbit'],
+    ['food', '음식과 과일', 'apple, milk, bread'],
+    ['class', '학용품과 교실', 'book, pencil, desk'],
+    ['family', '가족과 사람', 'mother, brother, friend'],
+    ['body', '몸', 'head, eye, hand'],
+    ['wear', '옷과 물건', 'hat, shirt, umbrella'],
+    ['weather', '날씨와 자연', 'sun, rain, snow'],
+    ['play', '운동과 놀이', 'soccer, swim, dance'],
+    ['house', '집과 방', 'house, door, kitchen'],
+    ['feel', '기분과 상태', 'happy, sad, tired'],
+    ['move', '탈것과 움직이기', 'car, bus, walk'],
+  ]),
+  ...make('34', 'talk', [
+    ['hello', '인사하고 이름 말하기', "Hello, I'm Mina."],
+    ['what', '무엇인지 묻기', "What's this?"],
+    ['like', '좋아하는 것 말하기', 'Do you like apples?'],
+    ['count', '몇 개인지 말하기', 'I have two pencils.'],
+    ['can', '할 수 있는 것 말하기', 'I can jump.'],
+    ['do', '행동 말하기', 'Open the door.'],
+    ['family', '가족 소개하기', 'She is my sister.'],
+    ['feel', '기분 말하기', 'Are you happy?'],
+    ['age', '나이 말하기', 'How old are you?'],
+    ['time', '시각과 요일 말하기', 'What time is it?'],
+    ['weather', '날씨 말하기', "It's windy today."],
+    ['where', '물건 위치 말하기', "It's on the desk."],
+  ]),
+  ...make('34', 'text', [
+    ['chant1', '찬트: 색깔과 동물', 'Red bird, blue fish'],
+    ['story1', '그림 이야기: 잃어버린 모자', 'Where is my hat?'],
+    ['chant2', '찬트: 하루 시간', 'Good morning!'],
+    ['story2', '그림 이야기: 동물 친구들의 운동회', 'Run, rabbit, run!'],
+  ]),
+  ...make('56', 'sound', [
+    ['stress', '낱말에서 세게 읽는 곳', 'banana, tomato'],
+    ['tone', '묻는 문장과 답하는 문장의 억양', 'Are you ready?'],
+    ['mark', '대문자와 문장 부호 바르게 쓰기', 'A a . , ?'],
+  ]),
+  ...make('56', 'word', [
+    ['day', '하루 일과', 'morning, breakfast, sleep'],
+    ['school', '학교와 과목', 'science, music, library'],
+    ['town', '장소와 길', 'bank, street, corner'],
+    ['hobby', '취미와 여가', 'movie, guitar, camp'],
+    ['shop', '물건 사기', 'buy, money, size'],
+    ['travel', '여행', 'trip, beach, mountain'],
+    ['health', '건강', 'doctor, exercise, tooth'],
+    ['job', '직업', 'nurse, cook, pilot'],
+    ['look', '생김새와 성격', 'tall, kind, brave'],
+    ['season', '계절과 행사', 'spring, winter, party'],
+    ['earth', '환경과 자연', 'earth, forest, river'],
+    ['digital', '디지털 생활', 'computer, robot, video'],
+  ]),
+  ...make('56', 'talk', [
+    ['day', '하루 일과 말하기', 'I walk to school every day.'],
+    ['why', '좋아하는 과목과 까닭 말하기', "I like music because it's fun."],
+    ['way', '길 묻고 알려 주기', 'Where is the bank?'],
+    ['now', '지금 하는 일 말하기', 'What are you doing?'],
+    ['shop', '물건 사기', 'How much is it?'],
+    ['past', '지난 일 말하기', 'I visited my aunt.'],
+    ['sick', '아픈 곳 말하기', "What's wrong?"],
+    ['dream', '장래 희망 말하기', 'I want to be a pilot.'],
+    ['look', '생김새 말하고 견주기', 'She has long hair.'],
+    ['plan', '계획 말하기', 'I will visit New York.'],
+    ['date', '날짜 말하고 초대하기', 'When is your birthday?'],
+    ['offer', '권하고 고르기', 'Would you like some juice?'],
+    ['may', '허락 구하기', 'May I borrow your book?'],
+    ['whose', '누구 것인지 묻기', 'Whose dolls are these?'],
+  ]),
+  ...make('56', 'text', [
+    ['read1', '읽기: 초대장', 'Come to my party!'],
+    ['read2', '읽기: 하루 일기', 'Today was a good day.'],
+    ['read3', '읽기: 다른 나라 친구의 이메일', 'Hi, my new friend!'],
+    ['write1', '쓰기: 생일 카드', 'Happy birthday!'],
+    ['write2', '쓰기: 짧은 일기', 'I was happy today.'],
+    ['read4', '읽기: 만드는 순서', 'First, wash the apple.'],
+    ['read5', '읽기: 환경 포스터', 'Save the earth!'],
+    ['read6', '읽기: 세계의 명절 이야기', 'We eat together.'],
+    ['write3', '쓰기: 감사 이메일', 'Thank you for your help.'],
+    ['write4', '쓰기: 여행 이야기', 'We went to the beach.'],
+  ]),
+];
+
+export const unitsOf = (grade: Grade, strand: Strand): Unit[] =>
+  UNITS.filter((u) => u.grade === grade && u.strand === strand);
