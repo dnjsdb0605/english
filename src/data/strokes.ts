@@ -102,8 +102,16 @@ export const STROKES: Record<string, Pt[][]> = Object.fromEntries(
   ]),
 );
 
-/** 글자마다의 너비. 낱말로 이어 쓸 때 써요. */
-export const WIDTHS: Record<string, number> = Object.fromEntries(Object.entries(RAW).map(([ch, [width]]) => [ch, width]));
+/** 문장을 따라 쓸 때 나오는 띄어쓰기와 문장 부호 */
+const MARKS: Record<string, [width: number, strokes: Part[][]]> = {
+  ' ': [24, []],
+  "'": [12, [[[7, 20], [5, 31]]]],
+  ',': [14, [[[7, 79], [4, 89]]]],
+  '.': [14, [[[7, 80]]]],
+};
+/** 쓰기 칸에 놓을 글자 하나: 너비와 획 */
+export const glyph = (c: string): { width: number; strokes: Pt[][] } =>
+  MARKS[c] ? { width: MARKS[c][0], strokes: MARKS[c][1].map(flatten) } : { width: RAW[c][0], strokes: RAW[c][1].map(flatten) };
 
 /** 다섯 묶음. 고르면 묶음 안의 글자를 대문자, 소문자 순서로 써요. */
 export const GROUPS = ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVWXYZ'];

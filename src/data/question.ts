@@ -19,7 +19,7 @@ export interface Question {
   answer: string;
   /** 고른 뒤에 들려줄 소리. 없으면 say를 다시 들려줘요 */
   after?: string;
-  /** 글자 놓기: 놓을 글자들. 이것이 있으면 choices는 비워 둬요 */
+  /** 글자 놓기: 놓을 글자들. answer에 빈칸이 있으면 낱말을 놓아 문장을 만들어요. 이것이 있으면 choices는 비워 둬요 */
   tiles?: string[];
   /** 보기 (answer가 꼭 들어 있어요) */
   choices: string[];

@@ -61,6 +61,41 @@ export const PACKS: Record<string, Word[]> = {
       ['river', '강'], ['sea', '바다'], ['rock', '바위'], ['ice', '얼음'],
     ]),
   ],
+  '34-word-play': [
+    ...make('sport', [['soccer', '축구'], ['baseball', '야구'], ['basketball', '농구'], ['tennis', '테니스'], ['badminton', '배드민턴']]),
+    ...make('move', [
+      ['swim', '수영하다'], ['run', '달리다'], ['jump', '뛰다'], ['dance', '춤추다'], ['sing', '노래하다'],
+      ['skate', '스케이트를 타다'], ['ski', '스키를 타다'], ['kick', '차다'], ['catch', '잡다'], ['climb', '오르다'],
+    ]),
+    ...make('fun', [['piano', '피아노'], ['guitar', '기타'], ['violin', '바이올린'], ['drum', '북'], ['game', '게임']]),
+  ],
+  '34-word-house': [
+    ...make('place', [['house', '집'], ['apartment', '아파트'], ['room', '방'], ['kitchen', '부엌'], ['garden', '정원'], ['wall', '벽'], ['floor', '바닥']]),
+    ...make('room', [
+      ['bed', '침대'], ['table', '탁자'], ['curtain', '커튼'], ['television', '텔레비전'], ['radio', '라디오'], ['fan', '선풍기'], ['key', '열쇠'],
+    ]),
+    ...make('kitchen', [['spoon', '숟가락'], ['fork', '포크'], ['knife', '칼'], ['bottle', '병'], ['glass', '유리잔'], ['basket', '바구니']]),
+  ],
+  '34-word-feel': [
+    ...make('feel', [
+      ['happy', '행복한'], ['sad', '슬픈'], ['afraid', '무서워하는'], ['sick', '아픈'], ['tired', '피곤한'],
+      ['busy', '바쁜'], ['love', '사랑하다'], ['cry', '울다'], ['smile', '웃다'],
+    ]),
+    ...make('state', [
+      ['good', '좋은'], ['bad', '나쁜'], ['fast', '빠른'], ['slow', '느린'], ['new', '새로운'], ['old', '오래된'],
+      ['strong', '힘센'], ['heavy', '무거운'], ['clean', '깨끗한'], ['wet', '젖은'], ['quiet', '조용한'],
+    ]),
+  ],
+  '34-word-move': [
+    ...make('ride', [
+      ['car', '자동차'], ['bus', '버스'], ['bike', '자전거'], ['train', '기차'], ['subway', '지하철'],
+      ['taxi', '택시'], ['truck', '트럭'], ['ship', '배'], ['boat', '보트'], ['airplane', '비행기'],
+    ]),
+    ...make('go', [
+      ['go', '가다'], ['stop', '멈추다'], ['walk', '걷다'], ['drive', '운전하다'], ['fly', '날다'],
+      ['turn', '돌다'], ['push', '밀다'], ['cross', '건너다'], ['road', '길'], ['bridge', '다리(건너는 곳)'],
+    ]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -89,6 +124,9 @@ export const CLASH = [
   ['mouth', 'lip'], ['head', 'face'], ['boy', 'brother'], ['girl', 'sister'], ['parent', 'family'], ['circle', 'ball'],
   ['hat', 'cap'], ['coat', 'jacket'], ['clock', 'watch'], ['sky', 'cloud'], ['snow', 'winter'], ['snow', 'cold'],
   ['tree', 'spring'], ['tree', 'summer'], ['tree', 'fall'], ['tree', 'winter'],
+  ['ball', 'soccer'], ['happy', 'smile'], ['sad', 'cry'], ['strong', 'heavy'], ['room', 'floor'], ['room', 'bed'], ['room', 'wall'], ['house', 'apartment'],
+  ['ship', 'boat'], ['train', 'subway'], ['walk', 'cross'], ['road', 'cross'], ['car', 'taxi'], ['car', 'drive'], ['bottle', 'water'], ['glass', 'water'], ['garden', 'flower'],
+  ['hot', 'sick'], ['girl', 'friend'], ['window', 'curtain'], ['tennis', 'badminton'], ['bridge', 'river'],
 ];
 export const clashes = (en: string): string[] => CLASH.filter((c) => c.includes(en)).flat();
 

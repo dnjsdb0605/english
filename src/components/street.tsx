@@ -2,13 +2,14 @@
 // 빛은 왼쪽 위에서 와요. 그래서 건물 오른쪽에 그늘(.shade)이 있어요. 창문 색은 index.css의 --win이 정해요.
 import type { ReactNode } from 'react';
 import type { Strand } from '../data/curriculum.ts';
-import { PICTURES } from '../data/pictures.ts';
+import { TALK } from '../data/talk.ts';
+import { pictureOf, PICTURES } from '../data/pictures.ts';
 
 /** 버스에 타는 순서 */
 export const RIDERS = ['rabbit', 'bear', 'cat', 'pig', 'lion', 'dog', 'elephant', 'fox', 'monkey', 'tiger', 'mouse', 'cow'];
 
 function Put({ word, x, y, size }: { word: string; x: number; y: number; size: number }) {
-  return <svg x={x} y={y} width={size} height={size} viewBox="0 0 100 100" dangerouslySetInnerHTML={{ __html: PICTURES[word] }} />;
+  return <svg x={x} y={y} width={size} height={size} viewBox="0 0 100 100" dangerouslySetInnerHTML={{ __html: pictureOf(word) ?? '' }} />;
 }
 
 const Sign = ({ x, y, w, children }: { x: number; y: number; w: number; children: string }) => (
@@ -201,7 +202,7 @@ export function Ride({ marks, total }: { marks: boolean[]; total: number }) {
 
 /** 단원 카드의 그림 */
 export function UnitArt({ id, en }: { id: string; en: string }) {
-  const words = id === '34-word-match' ? [] : en.split(', ').filter((w) => PICTURES[w]);
+  const words = id === '34-word-match' ? [] : TALK[id]?.slice(0, 3).map((l) => l.pic) ?? en.split(', ').filter((w) => PICTURES[w]);
   return (
     <svg className="unit-art" viewBox="0 0 240 120" aria-hidden="true" stroke="#1B2433" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
       {id === '34-sound-abc' && (

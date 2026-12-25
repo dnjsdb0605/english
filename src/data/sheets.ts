@@ -6,6 +6,7 @@ import { LETTERS, letterRound, TWINS } from './letters.ts';
 import { matchRound } from './match.ts';
 import type { Card } from './match.ts';
 import { MID } from './mid.ts';
+import { buildable, mixWords, repliesFor, statementsFor, TALK } from './talk.ts';
 import { clashes, PACKS } from './words.ts';
 import type { Word } from './words.ts';
 import { shuffle } from '../utils/deck.ts';
@@ -19,17 +20,19 @@ export interface Item {
   /** 보여 줄 영어. _는 답을 쓰는 칸이에요 */
   text?: string;
   choices?: string[];
+  /** 섞어 놓은 낱말 (문장 만들기) */
+  words?: string[];
   answer: string;
 }
 
 export type Section =
   /** circle 보기에 ○표 · write 빈칸 쓰기 · mixed 섞인 글자로 낱말 쓰기 · odd 다른 낱말 찾기 · find 같은 글자 모두 찾기
-   *  order 알파벳 차례 · partner 짝 글자 쓰기 · color 색칠하기 */
-  | { kind: 'circle' | 'write' | 'mixed' | 'odd' | 'find' | 'order' | 'partner' | 'color'; ask: string; items: Item[] }
+   *  build 낱말로 문장 만들기 · order 알파벳 차례 · partner 짝 글자 쓰기 · color 색칠하기 */
+  | { kind: 'circle' | 'write' | 'mixed' | 'build' | 'odd' | 'find' | 'order' | 'partner' | 'color'; ask: string; items: Item[] }
   /** 줄 잇기. 묶음마다 왼쪽 문제와, 섞어 놓은 오른쪽 */
   | { kind: 'match'; ask: string; blocks: { items: Item[]; right: string[] }[] }
-  /** 낱말 따라 쓰기 */
-  | { kind: 'copy'; ask: string; words: Word[] }
+  /** 낱말이나 문장 따라 쓰기. again이면 아래에 빈 줄이 한 줄 더 있어요 */
+  | { kind: 'copy'; ask: string; words: { en: string; ko: string; pic?: string }[]; again?: boolean }
   /** 알파벳 따라 쓰기 */
   | { kind: 'letters'; ask: string; letters: string[] }
   /** 오려서 쓰는 카드 */
@@ -216,6 +219,29 @@ function word(id: string): Sheet {
   ];
 }
 
+function talk(id: string): Sheet {
+  const all = shuffle(TALK[id]);
+  const asked = all.filter((l) => l.ask).slice(0, 4);
+  const rest = all.filter((l) => !asked.includes(l));
+  const copy = (list: typeof all): Section[] => [{ kind: 'copy', ask: '흐린 문장을 따라 쓰고, 아래에 한 번 더 써요', words: list, again: true }];
+  const say: Section = { kind: 'circle', ask: '그림에 맞는 문장에 ○표 해요', items: rest.map((l) => ({ pic: l.pic, choices: statementsFor(id, l), answer: l.en })) };
+  const reply: Section = {
+    kind: 'circle',
+    ask: '그림을 보고, 알맞은 대답에 ○표 해요',
+    items: asked.map((l) => ({ pic: l.pic, text: l.ask, choices: repliesFor(id, l), answer: l.reply ?? l.en })),
+  };
+  return [
+    asked.length ? [say, reply] : [say],
+    [{
+      kind: 'build',
+      ask: '낱말을 차례로 놓아 문장을 써요',
+      items: some(all.filter(buildable), 6).map((l) => ({ pic: l.pic, ko: l.ko, words: mixWords(l.en), answer: l.en })),
+    }],
+    copy(TALK[id].slice(0, 5)),
+    copy(TALK[id].slice(5)),
+  ];
+}
+
 const trace = (): Sheet =>
   [[0, 7], [7, 14], [14, 20], [20, 26]].map(([from, to]) => [
     { kind: 'letters', ask: '번호 차례대로 따라 쓰고, 남은 칸에 더 써요', letters: LETTERS.slice(from, to) },
@@ -234,6 +260,7 @@ export const SHEETS: Record<string, (pack: string) => Sheet> = {
   '34-sound-end': () => end('34-sound-end'),
   '34-sound-blend': () => blend('34-sound-blend'),
   ...Object.fromEntries(Object.keys(PACKS).map((id) => [id, () => word(id)])),
+  ...Object.fromEntries(Object.keys(TALK).map((id) => [id, () => talk(id)])),
   '34-word-match': cards,
 };
 

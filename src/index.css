@@ -176,6 +176,8 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .prompt .picture { width: 148px; max-width: none; padding: 14px; margin: 0; border-radius: 28px; background: #fff; }
 .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .choices.n3 { grid-template-columns: repeat(3, 1fr); max-width: 760px; margin: 0 auto; }
+.choices.sentences { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; gap: 14px; }
+.sentences .choice.word { min-height: 76px; padding: 10px 40px; border-radius: 22px; font-size: clamp(24px, 3vw, 32px); }
 .choice { position: relative; display: block; width: 100%; min-height: 188px; border: 4px solid transparent; border-radius: 26px; background: #fff; box-shadow: 0 7px 0 var(--edge); color: var(--ink); font-size: 100px; font-weight: 700; line-height: 1.2; transition: transform .1s, box-shadow .1s; }
 .choice:enabled:hover, .card:hover, .unit:hover, .groups button:hover { transform: translateY(-3px); box-shadow: 0 10px 0 var(--edge); }
 .choice:disabled { cursor: default; box-shadow: none; }
@@ -233,6 +235,7 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .choices[hidden] { display: none; }
 .build { display: grid; justify-items: center; gap: 26px; }
 .slots, .tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.build.line .slots, .build.line .tiles { flex-wrap: wrap; gap: 12px; }
 .slot, .tile { width: 104px; height: 112px; padding: 0; border-radius: 24px; font-size: 68px; font-weight: 700; line-height: 1; }
 .slot { border: 4px dashed var(--deep); background: rgb(255 255 255 / .45); color: var(--ink); }
 .slot:enabled { border-style: solid; background: #fff; }
@@ -241,6 +244,15 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .tile { border: 0; background: var(--deep); color: #fff; box-shadow: inset 0 -7px 0 rgb(0 0 0 / .25); transition: transform .1s; }
 .tile[aria-disabled="false"]:hover { transform: translateY(-3px); }
 .tile[aria-disabled="true"] { opacity: .22; box-shadow: none; cursor: default; }
+.build.line .slot, .build.line .tile { width: auto; min-width: 84px; height: 72px; padding: 0 20px; border-radius: 18px; font-size: 32px; }
+/* 표현 단원의 문장 카드 */
+.lines { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lines li { display: flex; }
+.lines .card { display: flex; align-items: center; gap: 18px; padding: 14px 20px; text-align: left; }
+.lines .card .picture { flex: none; width: 104px; }
+.line-text { flex: 1; }
+.lines .card .en { margin: 0; font-size: 25px; line-height: 1.35; overflow-wrap: normal; }
+.lines .card .asks { margin-bottom: 4px; color: var(--deep); font-size: 20px; }
 
 /* 짝 맞추기 */
 .match-start { padding-top: 22px; }
@@ -447,6 +459,15 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .p-mixed { grid-template-columns: 1fr; }
 .p-mixed .p-choices { flex: none; flex-direction: row; gap: calc(var(--mm) * 2); width: calc(var(--mm) * 58); }
 .p-mixed .p-choices b { width: calc(var(--mm) * 11); padding: 0; border-radius: calc(var(--mm) * 2); background: #E8EDF5; font-size: calc(var(--mm) * 8); line-height: calc(var(--mm) * 12); text-align: center; }
+.p-long .p-choices { font-size: calc(var(--mm) * 4.7); gap: calc(var(--mm) * 1.2); }
+.p-long .p-choices b { padding: 0 calc(var(--mm) * 1); }
+.p-long .p-choices em { color: var(--blue); font-style: normal; font-weight: 700; }
+.p-long .p-pic { width: calc(var(--mm) * 22); }
+.p-build { grid-template-columns: 1fr; }
+.p-chips { display: flex; flex-wrap: wrap; gap: calc(var(--mm) * 2.5); }
+.p-chips b { padding: calc(var(--mm) * 1) calc(var(--mm) * 3.5); border-radius: calc(var(--mm) * 2); background: #E8EDF5; font-size: calc(var(--mm) * 6); }
+.p-build .p-pic { width: calc(var(--mm) * 27); white-space: normal; text-wrap: balance; line-height: 1.2; }
+.p-build .picture { width: calc(var(--mm) * 20); margin: 0 auto; }
 .p-cells { display: flex; gap: calc(var(--mm) * 2); }
 .p-cells span { width: calc(var(--mm) * 14); height: calc(var(--mm) * 16); border: calc(var(--mm) * .5) solid #1B2433; border-radius: calc(var(--mm) * 2); }
 .p-odd, .p-find { grid-template-columns: 1fr; }
@@ -477,6 +498,7 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .p-copy, .p-letters { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; }
 .p-copy li { display: flex; align-items: center; gap: calc(var(--mm) * 4); }
 .p-copy .p-pic { width: calc(var(--mm) * 23); white-space: normal; text-wrap: balance; line-height: 1.15; }
+.p-lines { display: flex; flex: 1; flex-direction: column; gap: calc(var(--mm) * 3); }
 .p-copy .p-pic .picture { width: calc(var(--mm) * 15); margin: 0 auto; }
 .p-letters li { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--mm) * 6); }
 .rules { display: block; width: 100%; flex: 1; }
@@ -498,6 +520,7 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .p-cards b { font-size: calc(var(--mm) * 8.5); font-weight: 700; white-space: nowrap; }
 .p-answers ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--mm) * 1.5) calc(var(--mm) * 3); }
 .p-answers ol.long { grid-template-columns: repeat(3, 1fr); }
+.p-answers ol.wide { grid-template-columns: 1fr 1fr; }
 .p-answers li { display: flex; }
 .p-answers b { font-weight: 700; white-space: nowrap; }
 .p-answers h2 { font-size: calc(var(--mm) * 4.6); }
@@ -513,3 +536,14 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .paper + .paper { break-before: page; }
 }
 @media (max-width: 480px) { .cards:not(.by-letter) .card .en { font-size: min(28px, 8vw - 7px); } }
+@media (max-width: 720px) {
+  .lines { grid-template-columns: 1fr; gap: 12px; }
+  .lines .card { gap: 12px; padding: 12px; }
+  .lines .card .picture { width: 80px; }
+  .lines .card .en { font-size: 22px; }
+  .lines .card .asks { font-size: 18px; }
+  .choices.sentences { grid-template-columns: 1fr; gap: 10px; }
+  .sentences .choice.word { min-height: 62px; padding: 8px 34px 8px 14px; font-size: 21px; }
+  .build.line .slots, .build.line .tiles { gap: 8px; }
+  .build.line .slot, .build.line .tile { min-width: 60px; height: 58px; padding: 0 12px; font-size: 23px; }
+}

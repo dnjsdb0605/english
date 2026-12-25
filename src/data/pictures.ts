@@ -2,7 +2,10 @@
 // 색깔이 아닌 그림은 보라색으로 칠해요. purple은 배우는 낱말이 아니라서 색깔 낱말과 헷갈리지 않아요.
 import { ANIMALS } from './pictures-animal.ts';
 import { FOODS } from './pictures-food.ts';
+import { LIFE } from './pictures-life.ts';
+import { aged, cake, calendar, clockAt, placed } from './pictures-make.ts';
 import { MORE } from './pictures-more.ts';
+import { SPEAK } from './pictures-talk.ts';
 import { PEOPLE } from './pictures-people.ts';
 import { THINGS } from './pictures-things.ts';
 
@@ -34,6 +37,8 @@ export const PICTURES: Record<string, string> = {
   ...THINGS,
   ...PEOPLE,
   ...MORE,
+  ...LIFE,
+  ...SPEAK,
   red: splat('#E53935'),
   blue: splat('#2F6FE4'),
   yellow: splat('#FFDD33'),
@@ -57,3 +62,34 @@ export const PICTURES: Record<string, string> = {
     `<path d="M50 12C26 12 8 28 8 49s17 38 38 38c8 0 10-5 8-11-3-8 2-13 10-13h12c10 0 16-6 16-15C92 27 73 12 50 12z" fill="#F4E3CB" stroke="${INK}" stroke-width="3"/>` +
     '<circle cx="30" cy="36" r="7" fill="#E53935"/><circle cx="50" cy="27" r="7" fill="#FFDD33"/><circle cx="71" cy="36" r="7" fill="#2E9E4F"/><circle cx="25" cy="57" r="7" fill="#2F6FE4"/>',
 };
+
+const BADGE: Record<string, string> = {
+  love: '<path d="M80 94C52 74 64 54 80 68c16-14 28 6 0 26z" fill="#EA4335" stroke="#fff" stroke-width="4" paint-order="stroke"/>',
+  yes: '<circle cx="80" cy="80" r="17" fill="#fff"/><circle cx="80" cy="80" r="11.5" fill="none" stroke="#1E7E3A" stroke-width="6.5"/>',
+  no: '<circle cx="80" cy="80" r="17" fill="#fff"/><path d="M71 71l18 18M89 71 71 89" fill="none" stroke="#C5281C" stroke-width="7" stroke-linecap="round"/>',
+};
+/** 여러 개를 놓는 자리 [x, y, 크기] */
+const PLACES: Record<number, [number, number, number][]> = {
+  1: [[22, 22, 0.56]],
+  2: [[2, 26, 0.47], [51, 26, 0.47]],
+  3: [[27, 3, 0.45], [3, 52, 0.45], [52, 52, 0.45]],
+  4: [[3, 3, 0.45], [52, 3, 0.45], [3, 52, 0.45], [52, 52, 0.45]],
+  5: [[2, 2, 0.37], [61, 2, 0.37], [31.5, 31.5, 0.37], [2, 61, 0.37], [61, 61, 0.37]],
+  6: [[1, 14, 0.31], [34.5, 14, 0.31], [68, 14, 0.31], [1, 55, 0.31], [34.5, 55, 0.31], [68, 55, 0.31]],
+};
+
+/** 그림 이름으로 SVG 조각을 만들어요. 'cup*3'은 컵 세 개, 'milk+no'는 우유에 엑스 표시(love 하트, yes 동그라미)예요.
+ * 'cake#7'은 일곱 살 케이크, 'brother#5'는 다섯 살, 'time#4.5'는 네 시 반, 'day#월'은 월요일, 'cap@on-table'은 탁자 위 모자예요. */
+export function pictureOf(name: string): string | undefined {
+  const [thing, mark] = name.split(/[+*#@]/);
+  if (name.includes('#')) {
+    if (thing === 'time') return clockAt(Number(mark));
+    if (thing === 'day') return calendar(mark);
+    return thing === 'cake' ? cake(mark) : PICTURES[thing] && aged(PICTURES[thing], mark);
+  }
+  if (name.includes('@')) return PICTURES[thing] && placed(PICTURES[thing], mark);
+  const one = PICTURES[thing];
+  if (!one || !mark) return one;
+  if (name.includes('*')) return PLACES[Number(mark)]?.map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">${one}</g>`).join('');
+  return BADGE[mark] && one + BADGE[mark];
+}

@@ -5,6 +5,7 @@ import { ROUNDS } from '../data/rounds.ts';
 import { FIRST } from '../data/first.ts';
 import { CHUNK } from '../data/chunk.ts';
 import { MID } from '../data/mid.ts';
+import { answerOf, TALK } from '../data/talk.ts';
 import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
@@ -83,10 +84,43 @@ export function Quiz({ unit, onFinish }: Props) {
   );
 
   const words = PACKS[unit.id] ?? FIRST[unit.id] ?? MID[unit.id] ?? CHUNK[unit.id];
+  const talk = TALK[unit.id];
   const byLetter = !PACKS[unit.id]; // 소리 단원은 배우는 글자(group)를 눈에 띄게 보여 줘요
-  const meaning = (en: string) => words?.find((w) => w.en === en)?.ko;
+  const meaning = (en: string) => words?.find((w) => w.en === en)?.ko ?? talk?.find((l) => l.pic === en)?.ko;
 
   const marks = picks.map((x, i) => x === questions[i].answer);
+
+  if (!questions.length && talk)
+    return (
+      <div className="play">
+        {back}
+        <section className="pack-head">
+          <div>
+            <h1>{unit.title}</h1>
+            <p>{round.how}</p>
+          </div>
+          <div className="head-buttons">
+            <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
+            <SheetLink id={unit.id} />
+          </div>
+        </section>
+        {noSound}
+        <ul className="lines">
+          {talk.map((l) => (
+            <li key={l.en}>
+              <button type="button" className="card" onClick={() => say(l.ask ? `${l.ask} ${answerOf(l)}` : l.en)}>
+                <Picture word={l.pic} />
+                <span className="line-text">
+                  {l.ask && <span className="en asks" lang="en">{l.ask}</span>}
+                  <span className="en" lang="en">{answerOf(l)}</span>
+                  <span>{l.askKo ? `${l.askKo} ${l.ko}` : l.ko}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
 
   if (!questions.length && words)
     return (
@@ -148,7 +182,7 @@ export function Quiz({ unit, onFinish }: Props) {
           {stars === 0 && <p>6문제를 맞히면 별을 받아요. 한 번 더 들어 봐요.</p>}
           {missed.length > 0 && (
             <>
-              <p>틀린 {words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
+              <p>틀린 {talk ? '문장을' : words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
               <ul className="missed">
                 {missed.map((x) => (
                   <li key={x.after ?? x.say}>
@@ -193,7 +227,7 @@ export function Quiz({ unit, onFinish }: Props) {
         </button>
       </div>
       {q.tiles && <Tiles key={at} q={q} picked={picked} onDone={pick} />}
-      <ul className={`choices n${q.choices.length}`} hidden={!!q.tiles}>
+      <ul className={`choices ${q.choices.some((c) => c.includes(' ')) ? 'sentences' : `n${q.choices.length}`}`} hidden={!!q.tiles}>
         {q.choices.map((c) => {
           const state = !picked ? '' : c === q.answer ? 'right' : c === picked ? 'wrong' : 'rest';
           return (

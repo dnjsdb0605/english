@@ -3,6 +3,7 @@ import { letterRound, pairRound } from './letters.ts';
 import { FIRST, firstRound, lettersIn } from './first.ts';
 import { MID, midRound, vowelsIn } from './mid.ts';
 import { blendRound, endRound } from './chunk.ts';
+import { TALK, TALK_HOW, talkRound } from './talk.ts';
 import { PACKS, wordRound } from './words.ts';
 import type { Question } from './question.ts';
 
@@ -23,6 +24,12 @@ export const ROUNDS: Record<string, { how: string; make: () => Question[] }> = {
   ),
   '34-sound-end': { how: 'cat, hat, bat은 끝소리가 같아요. 카드를 눌러 끝소리를 잘 들어 봐요. 문제는 한 판에 10개가 나와요.', make: () => endRound('34-sound-end') },
   '34-sound-blend': { how: 'sh, ch, th는 두 글자가 만나 한 소리가 나요. 카드를 눌러 잘 들어 봐요. 문제는 한 판에 10개가 나와요.', make: () => blendRound('34-sound-blend') },
+  ...Object.fromEntries(
+    Object.keys(TALK).map((id) => [
+      id,
+      { how: `${TALK_HOW[id]} 카드를 눌러 들어 보고 따라 말해요. 문제는 한 판에 10개가 나와요.`, make: () => talkRound(id) },
+    ]),
+  ),
   ...Object.fromEntries(
     Object.keys(PACKS).map((id) => [
       id,

@@ -3,7 +3,7 @@ import type { Unit } from '../data/curriculum.ts';
 import { answersOf } from '../data/sheets.ts';
 import type { Item, Section, Sheet } from '../data/sheets.ts';
 import { PICTURES } from '../data/pictures.ts';
-import { STROKES, WIDTHS } from '../data/strokes.ts';
+import { glyph } from '../data/strokes.ts';
 import type { Pt } from '../data/strokes.ts';
 import { Picture } from './Picture.tsx';
 
@@ -17,6 +17,9 @@ function starts(strokes: Pt[][]): Pt[] {
 }
 
 /** 네 줄 칸. 흐린 글자(on)를 자리(at)에 놓아요 */
+/** 따라 쓰는 줄의 너비. 긴 문장이 있으면 끝에 여백이 남게 넓혀요 */
+const copyWidth = (words: { en: string }[]) => Math.max(1100, ...words.map((w) => [...w.en].reduce((sum, c) => sum + glyph(c).width + 1, 40)));
+
 function Rules({ width, texts }: { width: number; texts: { text: string; at: number; model?: boolean }[] }) {
   return (
     <svg className="rules" viewBox={`0 12 ${width} 106`} aria-hidden="true">
@@ -24,12 +27,13 @@ function Rules({ width, texts }: { width: number; texts: { text: string; at: num
       {texts.map(({ text, at, model }) => {
         let x = at;
         return [...text].map((c, i) => {
-          const left = x - (100 - WIDTHS[c]) / 2;
-          x += WIDTHS[c] + 1;
+          const { width: w, strokes } = glyph(c);
+          const left = x;
+          x += w + 1;
           return (
-            <g key={`${at}-${i}`} transform={`translate(${left.toFixed(1)} 0)`} className={model ? 'model' : 'pale'}>
-              {STROKES[c].map((s, k) => <polyline key={k} points={points(s)} />)}
-              {model && starts(STROKES[c]).map(([a, b], k) => (
+            <g key={`${at}-${i}`} transform={`translate(${left} 0)`} className={model ? 'model' : 'pale'}>
+              {strokes.map((s, k) => <polyline key={k} points={points(s)} />)}
+              {model && starts(strokes).map(([a, b], k) => (
                 <g key={k} className="no"><circle cx={a} cy={b} r="7" /><text x={a} y={b + 4} textAnchor="middle">{k + 1}</text></g>
               ))}
             </g>
@@ -71,7 +75,10 @@ function Activity({ s }: { s: Section }) {
     return (
       <ul className="p-copy">
         {s.words.map((w) => (
-          <li key={w.en}><Pic x={{ ...w, pic: w.en, answer: '' }} /><Rules width={1100} texts={[{ text: w.en, at: 12 }]} /></li>
+          <li key={w.en}>
+            <Pic x={{ ko: w.ko, pic: w.pic ?? w.en, answer: '' }} />
+            <span className="p-lines"><Rules width={copyWidth(s.words)} texts={[{ text: w.en, at: 12 }]} />{s.again && <Rules width={copyWidth(s.words)} texts={[]} />}</span>
+          </li>
         ))}
       </ul>
     );
@@ -116,7 +123,7 @@ function Activity({ s }: { s: Section }) {
     );
   const letters = s.items[0].choices?.every((c) => c.length < 3);
   return (
-    <ol className={`p-list p-${s.kind} ${letters ? 'p-short' : ''} ${s.items[0].pic ? '' : 'p-plain'}`}>
+    <ol className={`p-list p-${s.kind} ${s.items[0].choices?.some((c) => c.includes(' ')) ? 'p-long' : ''} ${letters ? 'p-short' : ''} ${s.items[0].pic ? '' : 'p-plain'}`}>
       {s.items.map((x, i) => (
         <li key={i}>
           <i>{i + 1}</i>
@@ -127,7 +134,13 @@ function Activity({ s }: { s: Section }) {
           {(s.kind === 'partner' || s.kind === 'find') && <b className="en p-key" lang="en">{x.text}</b>}
           {s.kind === 'partner' && <Boxes n={1} />}
           {x.choices && (
-            <span className="p-choices en" lang="en">{x.choices.map((c, k) => <b key={k}>{c}</b>)}</span>
+            <span className="p-choices en" lang="en">{s.kind === 'circle' && x.text && <em>{x.text}</em>}{x.choices.map((c, k) => <b key={k}>{c}</b>)}</span>
+          )}
+          {s.kind === 'build' && (
+            <span className="p-lines">
+              <span className="p-chips en" lang="en">{x.words!.map((c, k) => <b key={k}>{c}</b>)}</span>
+              <Rules width={1100} texts={[]} />
+            </span>
           )}
           {s.kind === 'mixed' && <span className="p-cells" role="img" aria-label="쓰는 칸">{[...x.answer].map((_, k) => <span key={k} />)}</span>}
         </li>
@@ -171,7 +184,7 @@ export function Papers({ unit, sheet, no, answers }: { unit: Unit; sheet: Sheet;
           {solved.map(({ s, at, list }, i) => (
             <div key={i} className="p-act p-answers">
               <h2>{at}. {s.ask}</h2>
-              <ol className={list.some((x) => x.length > 7 && x.includes('–')) ? 'long' : ''}>{list.map((x, k) => <li key={k}><i>{k + 1}</i><b className="en" lang="en">{x}</b></li>)}</ol>
+              <ol className={list.some((x) => x.length > 24) ? 'wide' : list.some((x) => x.length > 12 || (x.length > 7 && x.includes('–'))) ? 'long' : ''}>{list.map((x, k) => <li key={k}><i>{k + 1}</i><b className="en" lang="en">{x}</b></li>)}</ol>
             </div>
           ))}
         </Page>
