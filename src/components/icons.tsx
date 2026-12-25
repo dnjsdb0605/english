@@ -51,3 +51,21 @@ export function StrandIcon({ strand }: { strand: Strand }) {
     </svg>
   );
 }
+
+export function SpeakerIcon() {
+  return (
+    <svg className="speaker" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
+      <path d="M15.5 9q2.5 3 0 6M18.5 6.5q4.5 5.5 0 11" />
+    </svg>
+  );
+}
+
+/** 맞음(동그라미)·틀림(엑스) 표시 */
+export function Mark({ right }: { right: boolean }) {
+  return (
+    <svg className="mark" viewBox="0 0 24 24" role="img" aria-label={right ? '정답' : '틀렸어요'} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round">
+      {right ? <circle cx="12" cy="12" r="8" /> : <path d="M5 5l14 14M19 5 5 19" />}
+    </svg>
+  );
+}

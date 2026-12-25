@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { STRANDS } from './data/curriculum.ts';
+import { STRANDS, UNITS } from './data/curriculum.ts';
 import type { Grade } from './data/curriculum.ts';
-import { dayKey, load, save, streak } from './utils/progress.ts';
+import { dayKey, finish, load, save, streak } from './utils/progress.ts';
 import type { Progress } from './utils/progress.ts';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { StrandScreen } from './components/StrandScreen.tsx';
+import { ListenQuiz } from './components/ListenQuiz.tsx';
 import { Star } from './components/icons.tsx';
 
-// 주소: #/ 처음 화면 · #/34/word 갈래 화면
+// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면
 function readRoute() {
+  const id = location.hash.match(/^#\/play\/([\w-]+)$/)?.[1];
+  const unit = UNITS.find((u) => u.id === id && u.ready);
+  if (unit) return { unit };
   const [, g, s] = location.hash.match(/^#\/(34|56)\/(\w+)$/) ?? [];
   const strand = STRANDS.find((x) => x.id === s)?.id;
   return strand ? { grade: g as Grade, strand } : null;
@@ -29,11 +33,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const setGrade = (grade: Grade) => {
-    const next = { ...progress, grade };
+  const keep = (next: Progress) => {
     save(next);
     setProgress(next);
   };
+  const setGrade = (grade: Grade) => keep({ ...progress, grade });
 
   const starCount = Object.values(progress.stars).reduce((a, b) => a + b, 0);
 
@@ -51,7 +55,13 @@ export default function App() {
         </ul>
       </header>
       <main ref={main} tabIndex={-1}>
-        {route ? (
+        {route?.unit ? (
+          <ListenQuiz
+            key={route.unit.id}
+            unit={route.unit}
+            onFinish={(correct, solved) => keep(finish(progress, route.unit.id, correct, solved))}
+          />
+        ) : route ? (
           <StrandScreen grade={route.grade} strand={route.strand} stars={progress.stars} />
         ) : (
           <HomeScreen grade={progress.grade} onGrade={setGrade} stars={progress.stars} />

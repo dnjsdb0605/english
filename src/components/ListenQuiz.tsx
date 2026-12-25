@@ -1,0 +1,155 @@
+import { useEffect, useRef, useState } from 'react';
+import type { Unit } from '../data/curriculum.ts';
+import { ROUNDS } from '../data/rounds.ts';
+import type { Question } from '../data/question.ts';
+import { hush, speak } from '../utils/speech.ts';
+import { starsFor } from '../utils/progress.ts';
+import { Mark, SpeakerIcon, Star } from './icons.tsx';
+
+interface Props {
+  unit: Unit;
+  /** 마지막 문제를 풀면 한 번 불러요 */
+  onFinish: (correct: number, solved: number) => void;
+}
+
+/** 듣고 고르기: 시작 → 10문제 → 결과 */
+export function ListenQuiz({ unit, onFinish }: Props) {
+  const round = ROUNDS[unit.id];
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [at, setAt] = useState(0);
+  const [picks, setPicks] = useState<string[]>([]);
+  const [silent, setSilent] = useState(false);
+  const listen = useRef<HTMLButtonElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+
+  const q = questions[at] as Question | undefined;
+  const picked = picks[at] as string | undefined;
+  const over = questions.length > 0 && !q;
+
+  useEffect(() => hush, []);
+  useEffect(() => {
+    if (picked) next.current?.focus();
+    else if (q) listen.current?.focus();
+    else if (over) title.current?.focus();
+  }, [q, picked, over]);
+
+  const say = (text: string) => speak(text, (ok) => setSilent(!ok));
+
+  const start = () => {
+    const list = round.make();
+    setQuestions(list);
+    setAt(0);
+    setPicks([]);
+    say(list[0].say);
+  };
+
+  const pick = (choice: string) => {
+    if (!q || picked) return;
+    const all = [...picks, choice];
+    setPicks(all);
+    if (choice !== q.answer) say(q.say);
+    if (all.length === questions.length) onFinish(all.filter((x, i) => x === questions[i].answer).length, all.length);
+  };
+
+  const go = () => {
+    setAt(at + 1);
+    if (questions[at + 1]) say(questions[at + 1].say);
+    else hush();
+  };
+
+  const list = `#/${unit.grade}/${unit.strand}`;
+  const back = <a className="back" href={list}>← 목록으로</a>;
+  const noSound = silent && (
+    <p className="no-sound" role="alert">
+      소리가 나지 않았어요. 기기의 소리와 인터넷을 확인하고 다시 눌러 주세요. <a href="./sound-test/">소리 시험해 보기</a>
+    </p>
+  );
+
+  if (!questions.length)
+    return (
+      <>
+        {back}
+        <section className="quiz-start">
+          <p className="en" lang="en">{unit.en}</p>
+          <h1>{unit.title}</h1>
+          <p>{round.how}</p>
+          <button type="button" className="main-button" onClick={start}>시작해요</button>
+          <p className="hint">누르면 바로 소리가 나요. 기기의 소리를 켜 주세요.</p>
+        </section>
+      </>
+    );
+
+  if (!q) {
+    const correct = picks.filter((x, i) => x === questions[i].answer).length;
+    const missed = questions.filter((x, i) => picks[i] !== x.answer);
+    const stars = starsFor(correct);
+    return (
+      <>
+        {back}
+        <section className="quiz-end">
+          <div className="big-stars" role="img" aria-label={`별 3개 가운데 ${stars}개`}>
+            {[1, 2, 3].map((i) => <Star key={i} on={i <= stars} />)}
+          </div>
+          <h1 ref={title} tabIndex={-1}>{questions.length}문제 가운데 {correct}문제를 맞혔어요</h1>
+          {stars === 0 && <p>6문제를 맞히면 별을 받아요. 한 번 더 들어 봐요.</p>}
+          {missed.length > 0 && (
+            <>
+              <p>틀린 글자를 눌러서 다시 들어 봐요.</p>
+              <ul className="missed">
+                {missed.map((x) => (
+                  <li key={x.answer}>
+                    <button type="button" className="en" lang="en" onClick={() => say(x.say)}>{x.answer}</button>
+                  </li>
+                ))}
+              </ul>
+              {noSound}
+            </>
+          )}
+          <div className="end-buttons">
+            <button type="button" className="main-button" onClick={start}>한 번 더</button>
+            <a className="back" href={list}>다른 단원 보기</a>
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  const right = picked === q.answer;
+  return (
+    <>
+      <div className="quiz-top">
+        {back}
+        <p><b>{at + 1}</b> / {questions.length}</p>
+      </div>
+      <h1 className="ask">{q.ask}</h1>
+      <button ref={listen} type="button" className="listen" onClick={() => say(q.say)}>
+        <SpeakerIcon />다시 듣기
+      </button>
+      <ul className="choices">
+        {q.choices.map((c) => {
+          const state = !picked ? '' : c === q.answer ? 'right' : c === picked ? 'wrong' : 'rest';
+          return (
+            <li key={c}>
+              <button type="button" className={`choice en ${state}`} lang="en" disabled={!!picked} onClick={() => pick(c)}>
+                {c}
+                {(state === 'right' || state === 'wrong') && <Mark right={state === 'right'} />}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {noSound}
+      <div className="answer">
+        <p role="status">
+          {picked && (right ? '맞았어요!' : <>정답: <span className="en" lang="en">{q.answer}</span> 다시 들어 봐요.</>)}
+        </p>
+        {picked && (
+          <button ref={next} type="button" className="main-button" onClick={go}>
+            {at + 1 < questions.length ? '다음 문제' : '결과 보기'}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}

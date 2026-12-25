@@ -1,0 +1,7 @@
+// 단원 id마다 한 판(10문제)을 만드는 함수를 연결해요. 단원을 ready로 열 때 여기에도 넣어요.
+import { letterRound } from './letters.ts';
+import type { Question } from './question.ts';
+
+export const ROUNDS: Record<string, { how: string; make: () => Question[] }> = {
+  '34-sound-abc': { how: '알파벳 이름을 듣고 알맞은 글자를 골라요. 대문자 5문제, 소문자 5문제가 나와요.', make: letterRound },
+};

@@ -20,7 +20,7 @@ export function HomeScreen({ grade, onGrade, stars }: Props) {
           </button>
         ))}
       </div>
-      {!UNITS.some((u) => u.ready) && (
+      {!UNITS.some((u) => u.grade === grade && u.ready) && (
         <p className="notice">지금 하나씩 만들고 있어요. 무엇을 배울지 먼저 둘러보세요.</p>
       )}
       <ul className="strands">

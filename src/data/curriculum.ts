@@ -1,6 +1,6 @@
 // 1you 영어교실의 단원 목록이에요. 순서는 화면에 나오는 순서예요.
 // - id는 진도 저장에 쓰여요. 한번 정한 id는 바꾸지 않아요.
-// - ready: true가 된 단원만 열려요. 없으면 "곧 나와요"로 보여요.
+// - 줄 끝에 'ready'를 넣은 단원만 열려요(rounds.ts에도 문제를 연결해요). 없으면 "곧 나와요"로 보여요.
 // - en은 카드에 보이는 영어예요. 낱말은 english-plan/words.txt에서 골라요.
 
 export type Grade = '34' | '56';
@@ -27,12 +27,12 @@ export const STRANDS: { id: Strand; name: string; note: Record<Grade, string> }[
   { id: 'text', name: '글', note: { '34': '찬트와 그림 이야기를 즐겨요', '56': '짧은 글을 읽고 써요' } },
 ];
 
-const make = (grade: Grade, strand: Strand, rows: [string, string, string][]): Unit[] =>
-  rows.map(([key, title, en]) => ({ id: `${grade}-${strand}-${key}`, grade, strand, title, en }));
+const make = (grade: Grade, strand: Strand, rows: [string, string, string, 'ready'?][]): Unit[] =>
+  rows.map(([key, title, en, open]) => ({ id: `${grade}-${strand}-${key}`, grade, strand, title, en, ready: !!open }));
 
 export const UNITS: Unit[] = [
   ...make('34', 'sound', [
-    ['abc', '알파벳 이름 듣고 찾기', 'A B C'],
+    ['abc', '알파벳 이름 듣고 찾기', 'A B C', 'ready'],
     ['pair', '대문자와 소문자 짝 찾기', 'A a  B b'],
     ['trace', '알파벳 따라 쓰기', 'a b c'],
     ['first1', '첫소리 1', 'bag, cat, dog'],
