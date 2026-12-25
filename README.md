@@ -15,10 +15,13 @@
 | `src/data/curriculum.ts` | 단원 77개 목록. 줄 끝에 `'ready'`가 있는 단원만 열려요 |
 | `src/data/rounds.ts` | 열린 단원과 문제 만드는 함수를 잇는 곳 |
 | `src/data/letters.ts` | 알파벳 이름 듣고 찾기, 대문자와 소문자 짝 찾기 문제 (듣기 보기에 소리가 비슷한 글자는 함께 내지 않아요) |
+| `src/data/strokes.ts` | 알파벳 52개의 획과 획순, 글자 묶음 다섯 개 |
+| `src/utils/trace.ts` | 획을 바르게 따라 긋는지 살피는 계산 |
 | `src/data/question.ts` | 고르기 문제 모양 |
 | `src/utils/speech.ts` | 영어 읽어 주기 `speak()`. 기기에 든 목소리만 써요 |
 | `src/utils/progress.ts` | 별·연속 출석 저장(localStorage `english_v1`), 한 판을 마치면 `finish()` |
 | `src/App.tsx` | 머리, 주소(`#/`, `#/34/word`, `#/play/34-sound-abc`) |
+| `src/components/TraceScreen.tsx` | 따라 쓰기 틀 (묶음 고르기, 긋기, 결과) |
 | `src/components/Quiz.tsx` | 고르기 틀 (듣고 고르기, 보고 고르기) (시작, 10문제, 결과) |
 | `src/components/` | 처음 화면, 갈래 화면, 그림(SVG) |
 | `public/sound-test/` | 소리 시험 쪽 (사이트와 따로 돌아가요) |
