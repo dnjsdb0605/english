@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { Unit } from '../data/curriculum.ts';
 import { ROUNDS } from '../data/rounds.ts';
 import { FIRST } from '../data/first.ts';
+import { MID } from '../data/mid.ts';
 import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { starsFor } from '../utils/progress.ts';
 import { Picture } from './Picture.tsx';
+import { Tiles } from './Tiles.tsx';
 import { Ride } from './street.tsx';
 import { Mark, SpeakerIcon, Star } from './icons.tsx';
 
@@ -15,6 +18,11 @@ interface Props {
   /** 마지막 문제를 풀면 한 번 불러요 */
   onFinish: (correct: number, solved: number) => void;
 }
+
+/** 낱말의 한 글자 자리에 children을 넣어 보여 줘요 */
+const Split = ({ text, at, children }: { text: string; at: number; children: ReactNode }) => (
+  <>{text.slice(0, at)}{children}{text.slice(at + 1)}</>
+);
 
 const aloud = (q: Question) => !q.show || !!q.listen;
 
@@ -73,8 +81,8 @@ export function Quiz({ unit, onFinish }: Props) {
     </p>
   );
 
-  const words = PACKS[unit.id] ?? FIRST[unit.id];
-  const byLetter = !!FIRST[unit.id];
+  const words = PACKS[unit.id] ?? FIRST[unit.id] ?? MID[unit.id];
+  const byLetter = !PACKS[unit.id]; // 소리 단원은 배우는 글자(group)를 눈에 띄게 보여 줘요
   const meaning = (en: string) => words?.find((w) => w.en === en)?.ko;
 
   const marks = picks.map((x, i) => x === questions[i].answer);
@@ -96,7 +104,7 @@ export function Quiz({ unit, onFinish }: Props) {
             <li key={w.en}>
               <button type="button" className="card" onClick={() => say(w.en)}>
                 <Picture word={w.en} />
-                <span className="en" lang="en">{byLetter ? <><b>{w.en[0]}</b>{w.en.slice(1)}</> : w.en}</span>
+                <span className="en" lang="en">{byLetter ? <Split text={w.en} at={w.en.indexOf(w.group)}><b>{w.group}</b></Split> : w.en}</span>
                 <span>{w.ko}</span>
               </button>
             </li>
@@ -171,13 +179,16 @@ export function Quiz({ unit, onFinish }: Props) {
         {q.show && (q.showPicture
           ? <Picture word={q.show} label={meaning(q.show)} />
           : <p className={`show en ${q.ko ? 'word' : ''}`} lang="en">
-              {q.show[0] === '_' ? <><span className="blank">{picked ? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span>{q.show.slice(1)}</> : q.show}
+              {q.show.includes('_')
+                ? <Split text={q.show} at={q.show.indexOf('_')}><span className="blank">{picked ? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span></Split>
+                : q.show}
             </p>)}
         <button ref={listen} type="button" className={q.show ? 'listen' : 'listen big'} onClick={() => say(q.say)}>
           <SpeakerIcon />{aloud(q) ? '다시 듣기' : '소리 듣기'}
         </button>
       </div>
-      <ul className="choices">
+      {q.tiles && <Tiles key={at} q={q} picked={picked} onDone={pick} />}
+      <ul className="choices" hidden={!!q.tiles}>
         {q.choices.map((c) => {
           const state = !picked ? '' : c === q.answer ? 'right' : c === picked ? 'wrong' : 'rest';
           return (

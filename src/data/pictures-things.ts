@@ -16,6 +16,10 @@ const plain = (inner: string) => `<g stroke="none">${inner}</g>`;
 const turn = (angle: number, inner: string) => `<g transform="rotate(${angle} 50 50)">${inner}</g>`;
 const eyes = (a: number, b: number, y: number) => lines(`M${a} ${y}v.1M${b} ${y}v.1`, 7);
 
+/** 테두리가 있는 팔다리 */
+const limb = (d: string, color: string) => lines(d, 14) + lines(d, 8.5, color);
+const digit = (d: string) => lines(d, 18) + lines(d, 12, '#7E57C2');
+
 export const THINGS: Record<string, string> = {
   bag: draw(
     lines('M38 20q0-13 12-13t12 13', 5) + shape('M22 44q-12 4-12 20v14q0 6 6 6h8zM78 44q12 4 12 20v14q0 6-6 6h-8z', '#1F57C0') +
@@ -116,5 +120,58 @@ export const THINGS: Record<string, string> = {
   zoo: draw(
     shape('M8 94V40h12v54zM80 94V40h12v54z', '#C99A62') + shape('M4 42Q50-14 96 42l-10 6Q50 6 14 48z', '#3DBB6C') + `<g transform="translate(26 16) scale(.48)">${ANIMALS.lion}</g>` +
       `<g transform="translate(22 56) scale(.3)">${ANIMALS.elephant}</g><g transform="translate(50 56) scale(.3)">${ANIMALS.monkey}</g>` + lines('M20 80h60M20 90h60M28 72v22M39 72v22M50 72v22M61 72v22M72 72v22', 3),
+  ),
+  cap: draw(
+    shape('M20 62C16 34 32 20 52 20s34 16 34 40c-20-6-46-6-66 2z', '#4C8BF5') + shape('M20 62c-10 2-16 8-16 14 12 5 40 2 56-10 6-4 14-6 26-6-20-6-46-6-66 2z', '#1F57C0') +
+      lines('M52 20c-8 10-11 22-11 35M52 20c10 10 14 22 14 36', 2) + oval(52, 19, 5, 4, '#1F57C0') + oval(54, 40, 8, 8, '#FFD84D'),
+  ),
+  fan: draw(
+    shape('M44 72h12l3 14H41z', '#C6CEDB') + box(26, 85, 48, 9, 4, '#4C8BF5') + oval(50, 40, 35, 35, '#EAF4FF') +
+      [0, 90, 180, 270].map((a) => `<g transform="rotate(${a} 50 40)">${shape('M50 40c-14-6-15-20-6-28 14 1 17 18 6 28z', '#9CCBFF')}</g>`).join('') +
+      oval(50, 40, 7, 7, '#4C8BF5') + oval(50, 40, 35, 35, 'none') + oval(50, 40, 25, 25, 'none').replace('/>', ' stroke-width="1.5"/>'),
+  ),
+  sad: draw(oval(50, 50, 42, 42, '#FFD84D') + lines('M26 36l13-5M74 36l-13-5', 4) + eyes(35, 65, 47) + lines('M35 73q15-13 30 0', 4) + shape('M69 54c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z', '#5AB0FF')),
+  bed: draw(
+    lines('M8 90V26M92 90V52', 7) + lines('M8 90V26M92 90V52', 2, '#C99A62') + box(8, 60, 84, 18, 3, '#C99A62') + box(10, 48, 80, 16, 6, '#fff') + box(13, 38, 26, 16, 7, '#CFE1FF') +
+      shape('M38 62c0-14 6-20 18-20h26q9 0 9 9v13H38z', '#EA4335') + lines('M50 44q-5 6-5 20', 4, '#fff'),
+  ),
+  pen: draw(turn(42, shape('M42 74h16l-5 14-3 8-3-8z', '#C6CEDB') + lines('M50 88v8') + box(41, 30, 18, 46, 2, '#1F57C0') + box(40, 4, 20, 30, 5, '#4C8BF5') + lines('M59 10h6v20', 4) + lines('M41 66h18'))),
+  ten: draw(digit('M20 26l10-8v64') + digit('M68 18c13 0 17 14 17 32s-4 32-17 32-17-14-17-32 4-32 17-32z')),
+  tent: draw(shape('M50 16 94 84H6z', '#FF8A3D') + shape('M50 16 70 84H30z', '#FFD9BD') + shape('M50 16v68H34z', '#B0400A') + shape('M50 16 66 84H50z', '#7B4A2B') + lines('M50 16l-6-8M50 16l6-8M3 86h94', 4)),
+  bell: draw(
+    lines('M50 16V8', 8) + oval(50, 84, 9, 8, '#C99A12') + shape('M50 12c17 0 23 12 24 28 1 18 4 26 12 34v6H14v-6c8-8 11-16 12-34 1-16 7-28 24-28z', '#FFC21A') + lines('M18 70h64') + lines('M37 30q-3 8-3 18', 5, '#FFF0B8'),
+  ),
+  desk: draw(
+    box(12, 44, 10, 46, 1, '#A8643A') + box(58, 44, 30, 46, 2, '#C99A62') + lines('M58 60h30M58 75h30') + lines('M70 52h6M70 67h6M70 82h6', 4) + box(5, 36, 90, 10, 3, '#D9A066') +
+      box(16, 28, 28, 8, 1, '#EA4335') + box(20, 20, 22, 8, 1, '#4C8BF5') + shape('M62 22h14v14H62z', '#34A853') + lines('M66 22l-3-12M71 22l3-13', 4, '#FFC21A'),
+  ),
+  sit: draw(
+    lines('M24 34v58M24 66h36v26', 9) + lines('M24 34v58M24 66h36v26', 4, '#C99A62') + limb('M42 58h26v26', '#1F57C0') + lines('M68 88h9', 12) + lines('M68 88h9', 7, '#fff') +
+      lines('M42 40v17', 22) + lines('M42 40v17', 16.5, '#EA4335') + limb('M44 40l18 8', SKIN) + oval(45, 19, 14, 14, SKIN) + shape('M31 20c-2-12 6-17 14-17 8 0 13 4 14 11-10 1-16-1-20-4 0 5-3 8-8 10z', '#5C3520') + lines('M53 20v.1', 5),
+  ),
+  six: draw(digit('M64 14C44 26 32 44 32 64a19 19 0 1 0 6-14')),
+  lip: draw(
+    plain(oval(50, 50, 46, 46, SKIN)) + lines('M44 14v10M56 14v10', 4, '#C9A98C') + shape('M10 50c12-8 22-18 30-18 5 0 7 3 10 3s5-3 10-3c8 0 18 10 30 18-12 16-24 22-40 22S22 66 10 50z', '#E8536B') +
+      lines('M10 50c14 0 28-3 34-3 3 0 4 2 6 2s3-2 6-2c6 0 20 3 34 3') + lines('M38 62q10 4 20 1', 4, '#FFB3BF'),
+  ),
+  box: draw(shape('M50 38 90 28v44L50 90z', '#C99A62') + shape('M50 38 10 28v44l40 18z', '#E0B27C') + shape('M50 38 10 28l12-16 34 10z', '#F0CC9C') + shape('M50 38l40-10-10-16-24 10z', '#E9C08C') + lines('M50 38v52')),
+  hot: draw(
+    lines('M72 6v7M96 30h-7M89 13l-5 5', 5, '#E0A800') + oval(72, 30, 13, 13, '#FFC21A') + shape('M28 16a11 11 0 0 1 22 0v44a19 19 0 1 1-22 0z', '#fff') +
+      plain(oval(39, 76, 12, 12, '#EA4335') + shape('M34 20q5-5 10 0v52H34z', '#EA4335')) + lines('M50 26h7M50 37h7M50 48h7') + lines('M70 58q6 6 0 12t0 12M84 58q6 6 0 12t0 12', 5, '#EA4335'),
+  ),
+  rock: draw(shape('M8 82 16 50 38 26l28-4 20 24 8 36z', '#9AA6B8') + shape('M38 26l28-4-10 20-22 6z', '#C6CEDB') + lines('M34 48 28 82M56 42l14 18 16-14M70 60l-4 22') + lines('M3 84h94', 4) + shape('M80 84q0-12 8-14 2 8-2 14z', '#3DBB6C')),
+  bus: draw(
+    box(5, 20, 90, 56, 9, '#FFC21A') + [13, 33, 53].map((x) => box(x, 29, 15, 17, 2, '#CFE8FF')).join('') + box(74, 29, 14, 40, 2, '#CFE8FF') + lines('M81 29v40M5 54h69', 2.5) +
+      lines('M10 63h52', 4, '#B0400A') + oval(26, 77, 11, 11, '#2A3040') + oval(26, 77, 4, 4, '#D9DEE8') + oval(68, 77, 11, 11, '#2A3040') + oval(68, 77, 4, 4, '#D9DEE8'),
+  ),
+  cup: draw(lines('M68 36h8q14 0 14 14t-14 14h-8', 11) + lines('M68 36h8q14 0 14 14t-14 14h-8', 5.5, '#4C8BF5') + shape('M12 22h60v46q0 16-16 16H28q-16 0-16-16z', '#4C8BF5') + oval(42, 22, 30, 8, '#fff') + lines('M23 40v22', 6, '#CFE1FF')),
+  run: draw(
+    limb('M46 56 34 74 14 74', '#1F57C0') + limb('M54 38 38 42l-6 14', SKIN) + limb('M46 56l20 6-6 24', '#1F57C0') + lines('M12 70l-4 10M61 90h10', 9, '#EA4335') +
+      lines('M56 38l-8 17', 22) + lines('M56 38l-8 17', 16.5, '#34A853') + limb('M57 38l14 10 13-9', SKIN) + oval(64, 17, 13, 13, SKIN) + shape('M51 20c-3-12 4-17 12-17s13 4 13 10c-8 2-14 1-18-2 0 5-3 8-7 9z', '#5C3520') + lines('M71 18v.1', 5) +
+      lines('M4 30h20M2 44h16M6 58h12', 4, '#8894A8'),
+  ),
+  drum: draw(
+    shape('M12 44v34c0 8 17 14 38 14s38-6 38-14V44z', '#EA4335') + lines('M12 50l13 36 12-28 13 34 13-34 12 28 13-36', 3, '#fff') + shape('M12 44v34c0 8 17 14 38 14s38-6 38-14V44z', 'none') + oval(50, 44, 38, 13, '#FFF3D6') +
+      lines('M50 42 22 10M58 44 84 12', 8) + lines('M50 42 22 10M58 44 84 12', 3.5, '#E0B27C') + oval(51, 43, 4, 4, '#E0B27C') + oval(58, 44, 4, 4, '#E0B27C'),
   ),
 };

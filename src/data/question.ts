@@ -2,7 +2,7 @@
 export interface Question {
   /** 읽어 줄 영어. 보고 고르기에서는 답을 고른 뒤에 들려줘요. */
   say: string;
-  /** 크게 보여 줄 영어 (보고 고르기). 맨 앞의 _는 빈칸이고, 답을 고르면 채워져요 */
+  /** 크게 보여 줄 영어 (보고 고르기). _는 빈칸이고, 답을 고르면 채워져요 */
   show?: string;
   /** show를 글자 대신 그림으로 보여 줘요 */
   showPicture?: boolean;
@@ -17,6 +17,8 @@ export interface Question {
   /** 문제 안내 */
   ask: string;
   answer: string;
+  /** 글자 놓기: 놓을 글자들. 이것이 있으면 choices는 비워 둬요 */
+  tiles?: string[];
   /** 보기 (answer가 꼭 들어 있어요) */
   choices: string[];
 }
