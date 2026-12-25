@@ -6,11 +6,13 @@ import { FIRST } from '../data/first.ts';
 import { CHUNK } from '../data/chunk.ts';
 import { MID } from '../data/mid.ts';
 import { answerOf, TALK } from '../data/talk.ts';
+import { TEXTS } from '../data/text.ts';
 import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { starsFor } from '../utils/progress.ts';
 import { Picture } from './Picture.tsx';
+import { Reader } from './Reader.tsx';
 import { Tiles } from './Tiles.tsx';
 import { Ride } from './street.tsx';
 import { Mark, SheetLink, SpeakerIcon, Star } from './icons.tsx';
@@ -85,25 +87,40 @@ export function Quiz({ unit, onFinish }: Props) {
 
   const words = PACKS[unit.id] ?? FIRST[unit.id] ?? MID[unit.id] ?? CHUNK[unit.id];
   const talk = TALK[unit.id];
+  const text = TEXTS[unit.id];
   const byLetter = !PACKS[unit.id]; // 소리 단원은 배우는 글자(group)를 눈에 띄게 보여 줘요
-  const meaning = (en: string) => words?.find((w) => w.en === en)?.ko ?? talk?.find((l) => l.pic === en)?.ko;
+  const meaning = (en: string) => words?.find((w) => w.en === en)?.ko ?? talk?.find((l) => l.pic === en)?.ko ?? text?.pages.find((p) => p.pic === en)?.ko;
 
   const marks = picks.map((x, i) => x === questions[i].answer);
+
+  const packHead = (
+    <section className="pack-head">
+      <div>
+        <h1>{unit.title}</h1>
+        <p>{round.how}</p>
+      </div>
+      <div className="head-buttons">
+        <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
+        <SheetLink id={unit.id} />
+      </div>
+    </section>
+  );
+
+  if (!questions.length && text)
+    return (
+      <div className="play">
+        {back}
+        {packHead}
+        {noSound}
+        <Reader text={text} onSound={(ok) => setSilent(!ok)} />
+      </div>
+    );
 
   if (!questions.length && talk)
     return (
       <div className="play">
         {back}
-        <section className="pack-head">
-          <div>
-            <h1>{unit.title}</h1>
-            <p>{round.how}</p>
-          </div>
-          <div className="head-buttons">
-            <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
-            <SheetLink id={unit.id} />
-          </div>
-        </section>
+        {packHead}
         {noSound}
         <ul className="lines">
           {talk.map((l) => (
@@ -126,16 +143,7 @@ export function Quiz({ unit, onFinish }: Props) {
     return (
       <div className="play">
         {back}
-        <section className="pack-head">
-          <div>
-            <h1>{unit.title}</h1>
-            <p>{round.how}</p>
-          </div>
-          <div className="head-buttons">
-            <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
-            <SheetLink id={unit.id} />
-          </div>
-        </section>
+        {packHead}
         {noSound}
         <ul className={byLetter ? 'cards by-letter' : 'cards'}>
           {words.map((w) => (
@@ -182,10 +190,10 @@ export function Quiz({ unit, onFinish }: Props) {
           {stars === 0 && <p>6문제를 맞히면 별을 받아요. 한 번 더 들어 봐요.</p>}
           {missed.length > 0 && (
             <>
-              <p>틀린 {talk ? '문장을' : words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
+              <p>틀린 {talk || text ? '문장을' : words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
               <ul className="missed">
                 {missed.map((x) => (
-                  <li key={x.after ?? x.say}>
+                  <li key={questions.indexOf(x)}>
                     <button type="button" onClick={() => say(x.after ?? x.say)}>
                       <span className="en" lang="en">{x.show && !x.ko && `${x.show} `}{x.word ?? x.answer}</span>
                       {x.ko && <span className="ko">{x.ko}</span>}
@@ -226,6 +234,7 @@ export function Quiz({ unit, onFinish }: Props) {
           <SpeakerIcon />{aloud(q) ? '다시 듣기' : '소리 듣기'}
         </button>
       </div>
+      {q.line && <p className="line en" lang="en">{q.line}</p>}
       {q.tiles && <Tiles key={at} q={q} picked={picked} onDone={pick} />}
       <ul className={`choices ${q.choices.some((c) => c.includes(' ')) ? 'sentences' : `n${q.choices.length}`}`} hidden={!!q.tiles}>
         {q.choices.map((c) => {
@@ -245,7 +254,7 @@ export function Quiz({ unit, onFinish }: Props) {
         <p role="status">
           {picked && (right ? '맞았어요!' : '정답:')}
           {picked && (q.ko || !right) && <> <span className="en" lang="en">{q.word ?? q.answer}</span> {q.ko}</>}
-          {picked && !right && aloud(q) && '. 다시 들어 봐요.'}
+          {picked && !right && aloud(q) && `${/[.!?]$/.test(q.ko ?? q.word ?? q.answer) ? '' : '.'} 다시 들어 봐요.`}
         </p>
         {picked && (
           <button ref={next} type="button" className="main-button" onClick={go}>

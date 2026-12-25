@@ -6,6 +6,8 @@ export interface Question {
   show?: string;
   /** show를 글자 대신 그림으로 보여 줘요 */
   showPicture?: boolean;
+  /** 그림 아래에 글자로도 보여 줄 영어 (글 단원) */
+  line?: string;
   /** show가 있어도 문제가 나올 때 바로 읽어 줘요 */
   listen?: boolean;
   /** 답이 낱말의 한 글자일 때, 답을 고른 뒤에 보여 줄 온 낱말 */

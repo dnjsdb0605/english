@@ -22,8 +22,8 @@ function pickVoice(): SpeechSynthesisVoice | undefined {
   return us.find((v) => v.default) ?? (us.length ? undefined : en[0]);
 }
 
-/** 영어를 읽어요. 소리가 나기 시작하면 onResult(true), 나지 않으면 onResult(false)를 불러요. */
-export function speak(text: string, onResult: (ok: boolean) => void): void {
+/** 영어를 읽어요. 소리가 나기 시작하면 onResult(true), 나지 않으면 onResult(false)를 불러요. 끝까지 읽으면 onEnd(true), 읽다가 끊기면 onEnd(false)를 불러요. 다른 소리로 바뀐 때는 부르지 않아요. */
+export function speak(text: string, onResult: (ok: boolean) => void, onEnd?: (whole: boolean) => void): void {
   if (!synth) return onResult(false);
   // 같은 소리가 나는 중이면 그대로 둬요. 크롬은 끊고 다시 읽으면 몇 초씩 늦어질 때가 있어요.
   if (current?.text === text && Date.now() - since < 4000) return;
@@ -40,23 +40,31 @@ export function speak(text: string, onResult: (ok: boolean) => void): void {
   u.rate = RATE;
 
   let told = false;
+  let started = false;
   const tell = (ok: boolean) => {
     if (told || current !== u) return;
     told = true;
     clearTimeout(timer);
     onResult(ok);
   };
-  u.onstart = () => tell(true);
+  u.onstart = () => {
+    started = true;
+    tell(true);
+  };
   const done = () => {
     if (current === u) current = null;
   };
   u.onend = () => {
+    const whole = started && current === u;
     tell(false); // 시작한 적 없이 끝난 때만 전해져요
     done();
+    if (whole) onEnd?.(true);
   };
   u.onerror = (e) => {
     if (e.error !== 'canceled' && e.error !== 'interrupted') tell(false);
+    const cut = current === u;
     done();
+    if (cut) onEnd?.(false);
   };
   timer = window.setTimeout(() => tell(false), 6000);
 

@@ -254,6 +254,23 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .lines .card .en { margin: 0; font-size: 25px; line-height: 1.35; overflow-wrap: normal; }
 .lines .card .asks { margin-bottom: 4px; color: var(--deep); font-size: 20px; }
 
+.read-bar { margin: 0 0 16px; }
+.back:disabled, .main-button:disabled { opacity: .35; cursor: default; }
+.read-bar .back, .book .back { gap: 8px; }
+.read-bar svg, .book .back svg { width: 24px; height: 24px; flex: none; }
+.chant .card .en { font-weight: 400; }
+.chant .card .en span { display: inline; color: inherit; }
+.chant .card .en b { font-weight: 700; text-decoration: underline; text-decoration-color: var(--edge); text-decoration-thickness: 5px; text-underline-offset: 6px; }
+.chant .card.now { outline: 5px solid var(--deep); }
+.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 36px; max-width: 1080px; margin: 0 auto; padding: 28px; border-radius: 32px; background: #fff; box-shadow: 0 8px 0 var(--edge); }
+.play .book > .picture { width: min(100%, 56vh); max-width: none; height: auto; margin: 0 auto; }
+.book-page p { margin: 0 0 10px; font-size: 21px; color: var(--muted); }
+.book-page .en { min-height: 2.8em; color: var(--ink); font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; line-height: 1.4; }
+.book-listen, .book-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.book .back { background: var(--z); }
+.book-turn { justify-content: space-between; }
+.line { margin: -8px 0 16px; font-size: 26px; font-weight: 700; text-align: center; }
+
 /* 짝 맞추기 */
 .match-start { padding-top: 22px; }
 .packs button { display: grid; justify-items: center; align-content: center; gap: 6px; width: 210px; padding: 16px 10px 14px; font-size: 21px; }
@@ -495,6 +512,14 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .p-right { width: calc(var(--mm) * 29); }
 .p-left:has(b) ~ .p-right { width: calc(var(--mm) * 20); }
 
+.p-read { display: grid; flex: 1; grid-template-columns: 1fr 1fr; gap: calc(var(--mm) * 3) calc(var(--mm) * 8); align-content: space-evenly; }
+.p-read li { display: flex; align-items: center; gap: calc(var(--mm) * 4); }
+.p-read .picture { flex: none; width: calc(var(--mm) * 37); }
+.p-read b { display: block; margin-bottom: calc(var(--mm) * 1.5); font-size: calc(var(--mm) * 5.4); font-weight: 700; line-height: 1.35; }
+.p-number { display: grid; flex: 1; grid-template-columns: repeat(3, 1fr); gap: calc(var(--mm) * 4) calc(var(--mm) * 10); align-content: space-evenly; }
+.p-number li { display: grid; justify-items: center; gap: calc(var(--mm) * 2); }
+.p-number .picture { width: calc(var(--mm) * 46); }
+
 .p-copy, .p-letters { display: flex; flex: 1; flex-direction: column; justify-content: space-evenly; }
 .p-copy li { display: flex; align-items: center; gap: calc(var(--mm) * 4); }
 .p-copy .p-pic { width: calc(var(--mm) * 23); white-space: normal; text-wrap: balance; line-height: 1.15; }
@@ -546,4 +571,12 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .sentences .choice.word { min-height: 62px; padding: 8px 34px 8px 14px; font-size: 21px; }
   .build.line .slots, .build.line .tiles { gap: 8px; }
   .build.line .slot, .build.line .tile { min-width: 60px; height: 58px; padding: 0 12px; font-size: 23px; }
+  .book { grid-template-columns: 1fr; gap: 14px; padding: 14px; border-radius: 24px; }
+  .play .book > .picture { width: min(100%, 38vh); }
+  .book-page .en { font-size: 24px; }
+  .book-page p { font-size: 18px; }
+  .book-listen, .book-turn { gap: 8px; margin-top: 12px; }
+  .book-listen .back { flex: 1; justify-content: center; padding: 0 12px; }
+  .book-turn .back, .book-turn .main-button { padding: 0 18px; font-size: 18px; }
+  .line { margin: 0 0 12px; font-size: 21px; }
 }

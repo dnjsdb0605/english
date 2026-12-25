@@ -73,10 +73,10 @@ export const UNITS: Unit[] = [
     ['where', '물건 위치 말하기', "It's on the table.", 'ready'],
   ]),
   ...make('34', 'text', [
-    ['chant1', '찬트: 색깔과 동물', 'Red bird, blue fish'],
-    ['story1', '그림 이야기: 잃어버린 모자', 'Where is my hat?'],
-    ['chant2', '찬트: 하루 시간', 'Good morning!'],
-    ['story2', '그림 이야기: 동물 친구들의 운동회', 'Run, rabbit, run!'],
+    ['chant1', '찬트: 색깔과 동물', 'Red bird, blue fish', 'ready'],
+    ['story1', '그림 이야기: 잃어버린 모자', 'Where is my hat?', 'ready'],
+    ['chant2', '찬트: 하루 시간', 'Good morning!', 'ready'],
+    ['story2', '그림 이야기: 동물 친구들의 운동회', 'Run, rabbit, run!', 'ready'],
   ]),
   ...make('56', 'sound', [
     ['stress', '낱말에서 세게 읽는 곳', 'banana, tomato'],

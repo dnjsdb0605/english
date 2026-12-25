@@ -5,6 +5,7 @@ import { FOODS } from './pictures-food.ts';
 import { LIFE } from './pictures-life.ts';
 import { aged, cake, calendar, clockAt, placed } from './pictures-make.ts';
 import { MORE } from './pictures-more.ts';
+import { scenes } from './pictures-scene.ts';
 import { SPEAK } from './pictures-talk.ts';
 import { PEOPLE } from './pictures-people.ts';
 import { THINGS } from './pictures-things.ts';
@@ -63,6 +64,8 @@ export const PICTURES: Record<string, string> = {
     '<circle cx="30" cy="36" r="7" fill="#E53935"/><circle cx="50" cy="27" r="7" fill="#FFDD33"/><circle cx="71" cy="36" r="7" fill="#2E9E4F"/><circle cx="25" cy="57" r="7" fill="#2F6FE4"/>',
 };
 
+const SCENES = scenes(PICTURES);
+
 const BADGE: Record<string, string> = {
   love: '<path d="M80 94C52 74 64 54 80 68c16-14 28 6 0 26z" fill="#EA4335" stroke="#fff" stroke-width="4" paint-order="stroke"/>',
   yes: '<circle cx="80" cy="80" r="17" fill="#fff"/><circle cx="80" cy="80" r="11.5" fill="none" stroke="#1E7E3A" stroke-width="6.5"/>',
@@ -79,7 +82,7 @@ const PLACES: Record<number, [number, number, number][]> = {
 };
 
 /** 그림 이름으로 SVG 조각을 만들어요. 'cup*3'은 컵 세 개, 'milk+no'는 우유에 엑스 표시(love 하트, yes 동그라미)예요.
- * 'cake#7'은 일곱 살 케이크, 'brother#5'는 다섯 살, 'time#4.5'는 네 시 반, 'day#월'은 월요일, 'cap@on-table'은 탁자 위 모자예요. */
+ * 'cake#7'은 일곱 살 케이크, 'brother#5'는 다섯 살, 'time#4.5'는 네 시 반, 'day#월'은 월요일, 'cap@on-table'은 탁자 위 모자, 's1-3'은 이야기의 세 번째 장면이에요. */
 export function pictureOf(name: string): string | undefined {
   const [thing, mark] = name.split(/[+*#@]/);
   if (name.includes('#')) {
@@ -88,7 +91,7 @@ export function pictureOf(name: string): string | undefined {
     return thing === 'cake' ? cake(mark) : PICTURES[thing] && aged(PICTURES[thing], mark);
   }
   if (name.includes('@')) return PICTURES[thing] && placed(PICTURES[thing], mark);
-  const one = PICTURES[thing];
+  const one = PICTURES[thing] ?? SCENES[thing];
   if (!one || !mark) return one;
   if (name.includes('*')) return PLACES[Number(mark)]?.map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">${one}</g>`).join('');
   return BADGE[mark] && one + BADGE[mark];

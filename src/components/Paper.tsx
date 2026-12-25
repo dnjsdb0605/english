@@ -82,6 +82,23 @@ function Activity({ s }: { s: Section }) {
         ))}
       </ul>
     );
+  if (s.kind === 'read')
+    return (
+      <ol className="p-read">
+        {s.pages.map((p, i) => (
+          <li key={i}>
+            <Picture word={p.pic} />
+            <span><b className="en" lang="en">{p.en}</b><small>{p.ko}</small></span>
+          </li>
+        ))}
+      </ol>
+    );
+  if (s.kind === 'number')
+    return (
+      <ul className="p-number">
+        {s.items.map((x, i) => <li key={i}><Picture word={x.pic!} /><Boxes n={1} /></li>)}
+      </ul>
+    );
   if (s.kind === 'letters')
     return (
       <ul className="p-letters">
