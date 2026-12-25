@@ -1,6 +1,6 @@
 # 1you 영어교실
 
-초등 3~6학년이 영어를 듣고, 말하고, 읽고, 쓰며 익히는 무료 웹 앱이에요. 지금은 3~4학년 단원 11개(알파벳 3개, 첫소리 3개, 가운데 소리 2개, 낱말 3개)가 열려 있어요.
+초등 3~6학년이 영어를 듣고, 말하고, 읽고, 쓰며 익히는 무료 웹 앱이에요. 지금은 3~4학년 단원 14개(알파벳 3개, 첫소리 3개, 가운데 소리 2개, 낱말 6개)가 열려 있어요.
 만든 사람 1you (https://www.1you.kr/)
 
 - 사이트: https://dnjsdb0605.github.io/english/
@@ -21,7 +21,7 @@
 | `src/data/words.ts` | 낱말 묶음(20개씩)과 낱말 문제. 새 묶음은 여기와 `pictures.ts`에 더하고 단원에 `'ready'`를 넣으면 돼요 |
 | `src/data/first.ts` | 첫소리 단원 세 개의 낱말(18개씩)과 문제. c와 k처럼 소리가 같은 글자는 한 단원에 넣지 않아요 |
 | `src/data/mid.ts` | 가운데 소리 단원 두 개의 낱말(18개씩)과 문제. 모음이 하나뿐인 3~4글자 낱말만 넣어요 |
-| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts`, 물건과 사람은 `pictures-things.ts` |
+| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts`, 물건은 `pictures-things.ts`, 가족·사람·몸은 `pictures-people.ts`. 함께 쓰는 그리기 도구는 `pictures-draw.ts` |
 | `src/utils/deck.ts` | 섞기, 골고루 뽑기 |
 | `src/data/question.ts` | 고르기 문제 모양 |
 | `src/utils/speech.ts` | 영어 읽어 주기 `speak()`. 기기에 든 목소리만 써요 |

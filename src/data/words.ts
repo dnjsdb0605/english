@@ -35,6 +35,33 @@ export const PACKS: Record<string, Word[]> = {
     ['milk', '우유'], ['water', '물'], ['juice', '주스'], ['soup', '수프'], ['salad', '샐러드'],
     ['pizza', '피자'], ['hamburger', '햄버거'], ['sandwich', '샌드위치'], ['cookie', '쿠키'], ['candy', '사탕'],
   ]),
+  '34-word-class': make('class', [
+    ['book', '책'], ['pencil', '연필'], ['pen', '펜'], ['crayon', '크레용'], ['brush', '붓'],
+    ['scissors', '가위'], ['paper', '종이'], ['notebook', '공책'], ['bag', '가방'], ['box', '상자'],
+    ['desk', '책상'], ['chair', '의자'], ['board', '칠판'], ['clock', '시계'], ['map', '지도'],
+    ['picture', '그림'], ['ball', '공'], ['door', '문'], ['window', '창문'], ['school', '학교'],
+  ]),
+  // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
+  '34-word-family': [
+    ...make('family', [
+      ['family', '가족'], ['father', '아버지'], ['mother', '어머니'], ['parent', '부모'],
+      ['brother', '형, 오빠, 남동생'], ['sister', '누나, 언니, 여동생'], ['baby', '아기'], ['grandfather', '할아버지'],
+    ]),
+    ...make('people', [
+      ['friend', '친구'], ['girl', '여자아이'], ['boy', '남자아이'], ['teacher', '선생님'], ['doctor', '의사'], ['nurse', '간호사'],
+      ['cook', '요리사'], ['police', '경찰'], ['pilot', '조종사'], ['king', '왕'], ['queen', '여왕'], ['prince', '왕자'],
+    ]),
+  ],
+  // 입과 입술, 머리와 얼굴도 무리를 나눠요.
+  '34-word-body': [
+    ...make('head', [
+      ['head', '머리'], ['hair', '머리카락'], ['eye', '눈'], ['ear', '귀'], ['nose', '코'], ['mouth', '입'], ['tooth', '이'], ['neck', '목'],
+    ]),
+    ...make('body', [
+      ['body', '몸'], ['face', '얼굴'], ['lip', '입술'], ['arm', '팔'], ['hand', '손'], ['finger', '손가락'],
+      ['leg', '다리'], ['foot', '발'], ['back', '등'], ['heart', '심장'], ['bone', '뼈'], ['blood', '피'],
+    ]),
+  ],
 };
 
 const decks = Object.fromEntries(Object.entries(PACKS).map(([id, words]) => [id, makeDeck(words)]));

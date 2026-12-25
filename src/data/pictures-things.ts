@@ -1,20 +1,6 @@
 // 물건과 사람 그림이에요. 가로세로 100 칸 안에 그려요. 테두리는 모두 같은 굵기예요.
 import { ANIMALS } from './pictures-animal.ts';
-
-const INK = '#1B2433';
-const SKIN = '#FFD9B8';
-
-const draw = (inner: string) =>
-  `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
-const shape = (d: string, fill: string) => `<path d="${d}" fill="${fill}"/>`;
-const oval = (x: number, y: number, rx: number, ry: number, fill: string) =>
-  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"/>`;
-const box = (x: number, y: number, w: number, h: number, r: number, fill: string) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
-const lines = (d: string, width = 3, color = INK) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}"/>`;
-const plain = (inner: string) => `<g stroke="none">${inner}</g>`;
-const turn = (angle: number, inner: string) => `<g transform="rotate(${angle} 50 50)">${inner}</g>`;
-const eyes = (a: number, b: number, y: number) => lines(`M${a} ${y}v.1M${b} ${y}v.1`, 7);
+import { box, draw, eyes, lines, oval, plain, shape, turn, INK, SKIN } from './pictures-draw.ts';
 
 /** 테두리가 있는 팔다리 */
 const limb = (d: string, color: string) => lines(d, 14) + lines(d, 8.5, color);
@@ -174,4 +160,16 @@ export const THINGS: Record<string, string> = {
     shape('M12 44v34c0 8 17 14 38 14s38-6 38-14V44z', '#EA4335') + lines('M12 50l13 36 12-28 13 34 13-34 12 28 13-36', 3, '#fff') + shape('M12 44v34c0 8 17 14 38 14s38-6 38-14V44z', 'none') + oval(50, 44, 38, 13, '#FFF3D6') +
       lines('M50 42 22 10M58 44 84 12', 8) + lines('M50 42 22 10M58 44 84 12', 3.5, '#E0B27C') + oval(51, 43, 4, 4, '#E0B27C') + oval(58, 44, 4, 4, '#E0B27C'),
   ),
+  book: draw(shape('M50 26C40 16 22 14 6 18v62c16-4 34-2 44 8 10-10 28-12 44-8V18c-16-4-34-2-44 8z', '#EA4335') + shape('M50 26C41 18 26 15 12 18v54c14-3 29 0 38 9 9-9 24-12 38-9V18c-14-3-29 0-38 8z', '#fff') + lines('M50 26v55') + lines('M20 30q12-1 22 5M20 42q12-1 22 5M20 54q12-1 22 5M80 30q-12-1-22 5M80 42q-12-1-22 5M80 54q-12-1-22 5', 3, '#8894A8')),
+  pencil: draw(turn(45, shape('M40 22h20v52L50 94 40 74z', '#FFC21A') + shape('M40 74h20L50 94z', '#F6D9B0') + shape('M46.5 87h7L50 94z', INK) + lines('M47 24v48M53 24v48', 2) + box(40, 14, 20, 9, 0, '#C6CEDB') + box(40, 3, 20, 12, 4, '#F28B9B'))),
+  chair: draw(lines('M28 56v38M70 62v32M42 54v28', 7) + lines('M28 56v38M70 62v32M42 54v28', 2, '#C99A62') + shape('M24 6h12v50H24z', '#C99A62') + shape('M34 10h34q4 0 4 4v18q0 4-4 4H34z', '#E0B27C') + lines('M68 36v20', 7) + lines('M68 36v20', 2, '#C99A62') + shape('M22 56 38 48h42l-6 14H22z', '#E0B27C') + shape('M22 62h52v7H22z', '#C99A62')),
+  crayon: draw(turn(40, shape('M42 22 47 6h6l5 16z', '#EA4335') + box(36, 20, 28, 74, 3, '#EA4335') + shape('M36 32h28v48H36z', '#FF9C94') + lines('M36 38q7 5 14 0t14 0M36 74q7-5 14 0t14 0', 3)) + lines('M54 8q10-6 18 0t18 0', 7, '#EA4335')),
+  scissors: draw(lines('M36 60 70 8M64 60 30 8', 13) + lines('M36 60 70 8M64 60 30 8', 7.5, '#C6CEDB') + lines('M34 64 42 52M66 64 58 52', 15) + lines('M34 64 42 52M66 64 58 52', 9, '#4C8BF5') + `<g fill="none" stroke-width="13">${oval(27, 77, 13, 13, 'none')}${oval(73, 77, 13, 13, 'none')}</g><g fill="none" stroke-width="7" stroke="#4C8BF5">${oval(27, 77, 13, 13, 'none')}${oval(73, 77, 13, 13, 'none')}</g>` + oval(50, 39, 3.5, 3.5, '#fff')),
+  paper: draw(turn(8, box(24, 10, 58, 76, 2, '#E3E7EE')) + shape('M18 10h42l18 18v64H18z', '#fff') + shape('M60 10v18h18z', '#CFE1FF')),
+  board: draw(box(5, 14, 90, 60, 3, '#C99A62') + box(11, 20, 78, 48, 1, '#2E7D55') + lines('M22 32l7 16 7-16M25 42h8M46 34h30M46 45h20', 4, '#fff') + box(14, 72, 72, 7, 2, '#A8643A') + lines('M26 71h10', 5, '#fff') + box(60, 66, 16, 7, 2, '#4C8BF5')),
+  clock: draw(oval(50, 50, 43, 43, '#4C8BF5') + oval(50, 50, 34, 34, '#fff') + lines('M50 22v4M50 74v4M22 50h4M74 50h4', 4) + lines('M50 50V31', 5) + lines('M50 50l15 9', 5) + oval(50, 50, 4, 4, '#EA4335')),
+  brush: draw(turn(42, shape('M43 40 46 4h8l3 36z', '#C99A62') + box(39, 38, 22, 17, 2, '#C6CEDB') + shape('M39 55h22c5 14-3 24-11 40-8-16-16-26-11-40z', '#F0CC9C') + shape('M41 73q9 6 18 0c-2 7-6 13-9 22-3-9-7-15-9-22z', '#34A853')) + lines('M46 90q14 6 26-2t20 0', 8, '#34A853')),
+  school: draw(lines('M50 26V4', 4) + shape('M51 5h20l-5 6 5 6H51z', '#EA4335') + box(5, 46, 90, 44, 1, '#F6D9B0') + shape('M30 90V42l20-18 20 18v48z', '#E9A15B') + oval(50, 46, 8, 8, '#fff') + lines('M50 46v-4M50 46h3', 2.5) + box(42, 66, 16, 24, 1, '#8A4C28') + [11, 74].map((x) => box(x, 54, 15, 11, 1, '#9CCBFF') + box(x, 72, 15, 11, 1, '#9CCBFF')).join('') + lines('M3 91h94', 4)),
+  ball: draw(oval(50, 50, 42, 42, '#fff') + shape('M50 33l16 12-6 19H40l-6-19z', INK) + lines('M50 33V9M66 45l23-8M60 64l14 20M40 64 26 84M34 45l-23-8') + plain(shape('M36 11q14-7 28 0l-14 9zM91 40q3 16-6 29l-7-16zM9 40q-3 16 6 29l7-16zM30 87l12-9h16l12 9q-20 9-40 0z', INK)) + oval(50, 50, 42, 42, 'none')),
+  picture: draw(lines('M50 4 34 16M50 4l16 12') + box(6, 15, 88, 72, 3, '#C99A62') + box(15, 24, 70, 54, 1, '#BFE0FF') + oval(70, 37, 7, 7, '#FFC21A') + shape('M15 68 36 40l16 20 10-10 23 22v6H15z', '#34A853') + box(15, 24, 70, 54, 1, 'none')),
 };
