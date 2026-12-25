@@ -2,6 +2,7 @@
 // 색깔이 아닌 그림은 보라색으로 칠해요. purple은 배우는 낱말이 아니라서 색깔 낱말과 헷갈리지 않아요.
 import { ANIMALS } from './pictures-animal.ts';
 import { FOODS } from './pictures-food.ts';
+import { MORE } from './pictures-more.ts';
 import { PEOPLE } from './pictures-people.ts';
 import { THINGS } from './pictures-things.ts';
 
@@ -32,6 +33,7 @@ export const PICTURES: Record<string, string> = {
   ...FOODS,
   ...THINGS,
   ...PEOPLE,
+  ...MORE,
   red: splat('#E53935'),
   blue: splat('#2F6FE4'),
   yellow: splat('#FFDD33'),

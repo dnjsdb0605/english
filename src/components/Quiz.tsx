@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Unit } from '../data/curriculum.ts';
 import { ROUNDS } from '../data/rounds.ts';
 import { FIRST } from '../data/first.ts';
+import { CHUNK } from '../data/chunk.ts';
 import { MID } from '../data/mid.ts';
 import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
@@ -19,9 +20,9 @@ interface Props {
   onFinish: (correct: number, solved: number) => void;
 }
 
-/** 낱말의 한 글자 자리에 children을 넣어 보여 줘요 */
-const Split = ({ text, at, children }: { text: string; at: number; children: ReactNode }) => (
-  <>{text.slice(0, at)}{children}{text.slice(at + 1)}</>
+/** 낱말의 한 자리(size 글자)에 children을 넣어 보여 줘요 */
+const Split = ({ text, at, size = 1, children }: { text: string; at: number; size?: number; children: ReactNode }) => (
+  <>{text.slice(0, at)}{children}{text.slice(at + size)}</>
 );
 
 const aloud = (q: Question) => !q.show || !!q.listen;
@@ -62,7 +63,7 @@ export function Quiz({ unit, onFinish }: Props) {
     if (!q || picked) return;
     const all = [...picks, choice];
     setPicks(all);
-    if (q.show || choice !== q.answer) say(q.say);
+    if (q.show || choice !== q.answer) say(q.after ?? q.say);
     if (all.length === questions.length) onFinish(all.filter((x, i) => x === questions[i].answer).length, all.length);
   };
 
@@ -81,7 +82,7 @@ export function Quiz({ unit, onFinish }: Props) {
     </p>
   );
 
-  const words = PACKS[unit.id] ?? FIRST[unit.id] ?? MID[unit.id];
+  const words = PACKS[unit.id] ?? FIRST[unit.id] ?? MID[unit.id] ?? CHUNK[unit.id];
   const byLetter = !PACKS[unit.id]; // 소리 단원은 배우는 글자(group)를 눈에 띄게 보여 줘요
   const meaning = (en: string) => words?.find((w) => w.en === en)?.ko;
 
@@ -104,7 +105,7 @@ export function Quiz({ unit, onFinish }: Props) {
             <li key={w.en}>
               <button type="button" className="card" onClick={() => say(w.en)}>
                 <Picture word={w.en} />
-                <span className="en" lang="en">{byLetter ? <Split text={w.en} at={w.en.indexOf(w.group)}><b>{w.group}</b></Split> : w.en}</span>
+                <span className="en" lang="en">{byLetter ? <Split text={w.en} at={w.en.indexOf(w.group)} size={w.group.length}><b>{w.group}</b></Split> : w.en}</span>
                 <span>{w.ko}</span>
               </button>
             </li>
@@ -146,8 +147,8 @@ export function Quiz({ unit, onFinish }: Props) {
               <p>틀린 {words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
               <ul className="missed">
                 {missed.map((x) => (
-                  <li key={x.say}>
-                    <button type="button" onClick={() => say(x.say)}>
+                  <li key={x.after ?? x.say}>
+                    <button type="button" onClick={() => say(x.after ?? x.say)}>
                       <span className="en" lang="en">{x.show && !x.ko && `${x.show} `}{x.word ?? x.answer}</span>
                       {x.ko && <span className="ko">{x.ko}</span>}
                     </button>
@@ -180,7 +181,7 @@ export function Quiz({ unit, onFinish }: Props) {
           ? <Picture word={q.show} label={meaning(q.show)} />
           : <p className={`show en ${q.ko ? 'word' : ''}`} lang="en">
               {q.show.includes('_')
-                ? <Split text={q.show} at={q.show.indexOf('_')}><span className="blank">{picked ? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span></Split>
+                ? <Split text={q.show} at={q.show.indexOf('_')}><span className={q.answer.length > 1 ? 'blank wide' : 'blank'}>{picked ? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span></Split>
                 : q.show}
             </p>)}
         <button ref={listen} type="button" className={q.show ? 'listen' : 'listen big'} onClick={() => say(q.say)}>
@@ -188,7 +189,7 @@ export function Quiz({ unit, onFinish }: Props) {
         </button>
       </div>
       {q.tiles && <Tiles key={at} q={q} picked={picked} onDone={pick} />}
-      <ul className="choices" hidden={!!q.tiles}>
+      <ul className={`choices n${q.choices.length}`} hidden={!!q.tiles}>
         {q.choices.map((c) => {
           const state = !picked ? '' : c === q.answer ? 'right' : c === picked ? 'wrong' : 'rest';
           return (

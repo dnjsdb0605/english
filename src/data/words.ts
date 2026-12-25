@@ -41,6 +41,26 @@ export const PACKS: Record<string, Word[]> = {
     ['desk', '책상'], ['chair', '의자'], ['board', '칠판'], ['clock', '시계'], ['map', '지도'],
     ['picture', '그림'], ['ball', '공'], ['door', '문'], ['window', '창문'], ['school', '학교'],
   ]),
+  '34-word-wear': [
+    ...make('clothes', [
+      ['hat', '모자'], ['cap', '야구 모자'], ['shirt', '셔츠'], ['pants', '바지'], ['skirt', '치마'],
+      ['dress', '원피스'], ['coat', '외투'], ['jacket', '재킷'], ['shoe', '신발'], ['sock', '양말'],
+    ]),
+    ...make('thing', [
+      ['belt', '허리띠'], ['button', '단추'], ['ribbon', '리본'], ['ring', '반지'], ['watch', '손목시계'],
+      ['umbrella', '우산'], ['phone', '전화기'], ['camera', '카메라'], ['doll', '인형'], ['cup', '컵'],
+    ]),
+  ],
+  '34-word-weather': [
+    ...make('weather', [
+      ['sun', '해'], ['rain', '비'], ['snow', '눈'], ['wind', '바람'], ['cloud', '구름'], ['hot', '더운'], ['cold', '추운'],
+    ]),
+    ...make('season', [['spring', '봄'], ['summer', '여름'], ['fall', '가을'], ['winter', '겨울']]),
+    ...make('nature', [
+      ['sky', '하늘'], ['moon', '달'], ['tree', '나무'], ['flower', '꽃'], ['mountain', '산'],
+      ['river', '강'], ['sea', '바다'], ['rock', '바위'], ['ice', '얼음'],
+    ]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -64,12 +84,20 @@ export const PACKS: Record<string, Word[]> = {
   ],
 };
 
+/** 그림만 보면 헷갈리는 낱말이에요. 한 문제의 보기나 짝 맞추기 한 판에 함께 넣지 않아요. */
+export const CLASH = [
+  ['mouth', 'lip'], ['head', 'face'], ['boy', 'brother'], ['girl', 'sister'], ['parent', 'family'], ['circle', 'ball'],
+  ['hat', 'cap'], ['coat', 'jacket'], ['clock', 'watch'], ['sky', 'cloud'], ['snow', 'winter'], ['snow', 'cold'],
+  ['tree', 'spring'], ['tree', 'summer'], ['tree', 'fall'], ['tree', 'winter'],
+];
+export const clashes = (en: string): string[] => CLASH.filter((c) => c.includes(en)).flat();
+
 const decks = Object.fromEntries(Object.entries(PACKS).map(([id, words]) => [id, makeDeck(words)]));
 
 /** 한 판: 듣고 그림 고르기 4문제, 읽고 그림 고르기 3문제, 그림 보고 낱말 고르기 3문제. 두 판이면 20개를 모두 만나요. */
 export function wordRound(id: string): Question[] {
   return decks[id](10).map((w, i): Question => {
-    const others = shuffle(PACKS[id].filter((x) => x.group === w.group && x !== w)).slice(0, 3);
+    const others = shuffle(PACKS[id].filter((x) => x.group === w.group && x !== w && !clashes(w.en).includes(x.en))).slice(0, 3);
     const q = { say: w.en, ko: w.ko, answer: w.en, choices: shuffle([w, ...others]).map((x) => x.en) };
     if (i < 4) return { ...q, ask: '잘 듣고 그림을 골라요', pictures: true };
     if (i < 7) return { ...q, ask: '낱말을 읽고 그림을 골라요', show: w.en, pictures: true };

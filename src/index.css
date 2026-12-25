@@ -175,6 +175,7 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .picture { display: block; width: 100%; max-width: 124px; height: auto; margin: 0 auto; }
 .prompt .picture { width: 148px; max-width: none; padding: 14px; margin: 0; border-radius: 28px; background: #fff; }
 .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.choices.n3 { grid-template-columns: repeat(3, 1fr); max-width: 760px; margin: 0 auto; }
 .choice { position: relative; display: block; width: 100%; min-height: 188px; border: 4px solid transparent; border-radius: 26px; background: #fff; box-shadow: 0 7px 0 var(--edge); color: var(--ink); font-size: 100px; font-weight: 700; line-height: 1.2; transition: transform .1s, box-shadow .1s; }
 .choice:enabled:hover, .card:hover, .unit:hover, .groups button:hover { transform: translateY(-3px); box-shadow: 0 10px 0 var(--edge); }
 .choice:disabled { cursor: default; box-shadow: none; }
@@ -226,6 +227,7 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .by-letter .en { font-size: 25px; }
 .by-letter b { color: var(--deep); text-decoration: underline; text-underline-offset: 5px; }
 .blank { display: inline-block; width: 1em; height: 1.2em; margin-right: .1em; border-radius: .2em; background: #fff; color: var(--deep); line-height: 1.2; text-align: center; }
+.blank.wide { width: auto; min-width: 1.5em; padding: 0 .1em; }
 
 /* 글자 놓기 */
 .choices[hidden] { display: none; }
@@ -341,6 +343,7 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .show { min-width: 104px; padding: 0 20px; font-size: 68px; }
   .show.word { font-size: 40px; }
   .choices { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .choices.n3 { gap: 8px; }
   .choice { min-height: 122px; font-size: 76px; }
   .choice .picture { width: 92px; }
   .choice.word { min-height: 84px; padding: 8px 4px; font-size: 24px; }

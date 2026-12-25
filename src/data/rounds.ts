@@ -2,6 +2,7 @@
 import { letterRound, pairRound } from './letters.ts';
 import { FIRST, firstRound, lettersIn } from './first.ts';
 import { MID, midRound, vowelsIn } from './mid.ts';
+import { blendRound, endRound } from './chunk.ts';
 import { PACKS, wordRound } from './words.ts';
 import type { Question } from './question.ts';
 
@@ -20,6 +21,8 @@ export const ROUNDS: Record<string, { how: string; make: () => Question[] }> = {
       { how: `가운데에서 ${vowelsIn(id).join(', ')} 소리가 나는 낱말이에요. 카드를 눌러 잘 들어 봐요. 문제는 한 판에 10개가 나와요.`, make: () => midRound(id) },
     ]),
   ),
+  '34-sound-end': { how: 'cat, hat, bat은 끝소리가 같아요. 카드를 눌러 끝소리를 잘 들어 봐요. 문제는 한 판에 10개가 나와요.', make: () => endRound('34-sound-end') },
+  '34-sound-blend': { how: 'sh, ch, th는 두 글자가 만나 한 소리가 나요. 카드를 눌러 잘 들어 봐요. 문제는 한 판에 10개가 나와요.', make: () => blendRound('34-sound-blend') },
   ...Object.fromEntries(
     Object.keys(PACKS).map((id) => [
       id,

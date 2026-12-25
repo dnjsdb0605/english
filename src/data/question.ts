@@ -17,6 +17,8 @@ export interface Question {
   /** 문제 안내 */
   ask: string;
   answer: string;
+  /** 고른 뒤에 들려줄 소리. 없으면 say를 다시 들려줘요 */
+  after?: string;
   /** 글자 놓기: 놓을 글자들. 이것이 있으면 choices는 비워 둬요 */
   tiles?: string[];
   /** 보기 (answer가 꼭 들어 있어요) */

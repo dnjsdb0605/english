@@ -1,6 +1,6 @@
 // 낱말 카드 짝 맞추기예요. 낱말 묶음에서 여섯 낱말을 뽑아 그림 카드와 낱말 카드를 한 장씩 만들어요.
 import { UNITS } from './curriculum.ts';
-import { PACKS } from './words.ts';
+import { clashes, PACKS } from './words.ts';
 import type { Word } from './words.ts';
 import { makeDeck, shuffle } from '../utils/deck.ts';
 
@@ -18,17 +18,13 @@ export const MATCH_PACKS = [
   { id: 'all', title: '모두 섞어서', words: Object.values(PACKS).flat() },
 ];
 
-/** 그림만 보면 헷갈리는 낱말은 한 판에 함께 넣지 않아요. */
-export const CLASH = [['mouth', 'lip'], ['head', 'face'], ['boy', 'brother'], ['girl', 'sister'], ['parent', 'family'], ['circle', 'ball']];
-const clashes = (w: Word) => CLASH.filter((c) => c.includes(w.en)).flat();
-
 const decks = Object.fromEntries(MATCH_PACKS.map((p) => [p.id, makeDeck(p.words)]));
 
 export function matchRound(id: string): Card[] {
   const { words } = MATCH_PACKS.find((p) => p.id === id)!;
   const chosen: Word[] = [];
   while (chosen.length < PAIRS) {
-    const no = chosen.flatMap(clashes);
+    const no = chosen.flatMap((w) => clashes(w.en));
     chosen.push(...decks[id](1, words.filter((w) => chosen.includes(w) || no.includes(w.en))));
   }
   return shuffle(chosen.flatMap((word): Card[] => [{ word, face: 'picture' }, { word, face: 'word' }]));
