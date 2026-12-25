@@ -7,6 +7,7 @@ import { CHUNK } from '../data/chunk.ts';
 import { MID } from '../data/mid.ts';
 import { answerOf, TALK } from '../data/talk.ts';
 import { TEXTS } from '../data/text.ts';
+import { STRESS } from '../data/stress.ts';
 import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
@@ -85,7 +86,7 @@ export function Quiz({ unit, onFinish }: Props) {
     </p>
   );
 
-  const words = PACKS[unit.id] ?? FIRST[unit.id] ?? MID[unit.id] ?? CHUNK[unit.id];
+  const words = PACKS[unit.id] ?? FIRST[unit.id] ?? MID[unit.id] ?? CHUNK[unit.id] ?? STRESS[unit.id];
   const talk = TALK[unit.id];
   const text = TEXTS[unit.id];
   const byLetter = !PACKS[unit.id]; // 소리 단원은 배우는 글자(group)를 눈에 띄게 보여 줘요
@@ -214,6 +215,7 @@ export function Quiz({ unit, onFinish }: Props) {
   }
 
   const right = picked === q.answer;
+  const beat = !!q.show?.includes('·'); // 강세 단원: 덩이로 나눈 낱말은 길어서 한 줄을 다 써요
   return (
     <div className="play">
       <div className="quiz-top">
@@ -222,7 +224,7 @@ export function Quiz({ unit, onFinish }: Props) {
         <p><b>{at + 1}</b> / {questions.length}</p>
       </div>
       <h1 className="ask">{q.ask}</h1>
-      <div className="prompt">
+      <div className={beat ? 'prompt beat' : 'prompt'}>
         {q.show && (q.showPicture
           ? <Picture word={q.show} label={meaning(q.show)} />
           : <p className={`show en ${q.ko ? 'word' : ''}`} lang="en">
@@ -236,7 +238,7 @@ export function Quiz({ unit, onFinish }: Props) {
       </div>
       {q.line && <p className="line en" lang="en">{q.line}</p>}
       {q.tiles && <Tiles key={at} q={q} picked={picked} onDone={pick} />}
-      <ul className={`choices ${q.choices.some((c) => c.includes(' ')) ? 'sentences' : `n${q.choices.length}`}`} hidden={!!q.tiles}>
+      <ul className={`choices ${beat || q.choices.some((c) => c.includes(' ')) ? 'sentences' : `n${q.choices.length}`}`} hidden={!!q.tiles}>
         {q.choices.map((c) => {
           const state = !picked ? '' : c === q.answer ? 'right' : c === picked ? 'wrong' : 'rest';
           return (

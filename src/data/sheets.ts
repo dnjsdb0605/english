@@ -6,6 +6,7 @@ import { LETTERS, letterRound, TWINS } from './letters.ts';
 import { matchRound } from './match.ts';
 import type { Card } from './match.ts';
 import { MID } from './mid.ts';
+import { partsOf, sameBeat, shapesOf, STRESS, STRESS_ID, stressed } from './stress.ts';
 import { buildable, mixWords, repliesFor, statementsFor, TALK } from './talk.ts';
 import { TEXTS } from './text.ts';
 import { clashes, PACKS } from './words.ts';
@@ -222,6 +223,19 @@ function word(id: string): Sheet {
   ];
 }
 
+/** 강세: 세게 읽는 곳에 ○표, 세게 읽는 곳이 같은 낱말에 ○표, 따라 쓰기 */
+function stress(): Sheet {
+  const list = shuffle(STRESS[STRESS_ID]);
+  const long = list.filter((w) => partsOf(w.en).length === 3);
+  const same = long.slice(0, 5);
+  return [
+    [{ kind: 'circle', ask: '소리 내어 읽어 보고, 세게 읽는 곳을 바르게 나타낸 것에 ○표 해요', items: some(list, 10).map((w) => ({ ...pic(w), choices: shapesOf(w.en), answer: stressed(w.en) })) }],
+    [{ kind: 'circle', wide: true, ask: '파란 낱말과 세게 읽는 곳이 같은 낱말에 ○표 해요', items: same.map((w) => ({ pic: w.en, text: stressed(w.en), ...sameBeat(w.en) })) }],
+    [{ kind: 'copy', ask: '세게 읽는 곳을 힘주어 읽으며 따라 써요', words: STRESS[STRESS_ID].slice(0, 9) }],
+    [{ kind: 'copy', ask: '세게 읽는 곳을 힘주어 읽으며 따라 써요', words: STRESS[STRESS_ID].slice(9) }],
+  ];
+}
+
 function talk(id: string): Sheet {
   const wide = id.startsWith('56');
   const all = shuffle(TALK[id]);
@@ -281,6 +295,7 @@ export const SHEETS: Record<string, (pack: string) => Sheet> = {
   ...Object.fromEntries(Object.keys(MID).map((id) => [id, () => mid(id)])),
   '34-sound-end': () => end('34-sound-end'),
   '34-sound-blend': () => blend('34-sound-blend'),
+  [STRESS_ID]: stress,
   ...Object.fromEntries(Object.keys(PACKS).map((id) => [id, () => word(id)])),
   ...Object.fromEntries(Object.keys(TALK).map((id) => [id, () => talk(id)])),
   ...Object.fromEntries(Object.keys(TEXTS).map((id) => [id, () => text(id)])),

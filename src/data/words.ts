@@ -133,6 +133,27 @@ export const PACKS: Record<string, Word[]> = {
       ['build', '쌓아 만들다'], ['win', '이기다'], ['join', '함께하다'], ['hit', '치다'],
     ]),
   ],
+  '56-word-shop': [
+    ...make('thing', [
+      ['shop', '가게'], ['money', '돈'], ['sale', '할인 판매'], ['size', '크기'], ['cost', '값'],
+      ['cheap', '값이 싼'], ['customer', '손님'], ['card', '카드'], ['present', '선물'], ['bill', '계산서'],
+    ]),
+    ...make('act', [
+      ['buy', '사다'], ['sell', '팔다'], ['pay', '돈을 내다'], ['choose', '고르다'], ['carry', '나르다'],
+      ['wear', '입다'], ['open', '열다'], ['close', '닫다'], ['need', '필요하다'], ['change', '바꾸다'],
+    ]),
+  ],
+  '56-word-travel': [
+    ...make('thing', [
+      ['trip', '여행'], ['beach', '바닷가'], ['holiday', '휴일'], ['country', '나라'],
+      ['world', '세계'], ['lake', '호수'], ['sand', '모래'], ['album', '사진첩'],
+    ]),
+    ...make('way', [['north', '북쪽'], ['south', '남쪽'], ['east', '동쪽'], ['west', '서쪽']]),
+    ...make('act', [
+      ['travel', '여행하다'], ['visit', '방문하다'], ['plan', '계획하다'], ['arrive', '도착하다'],
+      ['stay', '머무르다'], ['wait', '기다리다'], ['find', '찾다'], ['help', '돕다'],
+    ]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -165,6 +186,8 @@ export const CLASH = [
   ['ship', 'boat'], ['train', 'subway'], ['walk', 'cross'], ['road', 'cross'], ['car', 'taxi'], ['car', 'drive'], ['bottle', 'water'], ['glass', 'water'], ['garden', 'flower'],
   ['hot', 'sick'], ['girl', 'friend'], ['window', 'curtain'], ['tennis', 'badminton'], ['bridge', 'river'],
   ['morning', 'early'], ['evening', 'night'], ['study', 'read'], ['study', 'write'], ['ask', 'answer'], ['ask', 'speak'], ['answer', 'speak'], ['ask', 'think'], ['math', 'number'], ['art', 'draw'],
+  ['buy', 'sell'], ['buy', 'pay'], ['sale', 'cheap'], ['cost', 'cheap'], ['sale', 'cost'], ['cost', 'size'], ['wear', 'change'], ['bill', 'cost'],
+  ['beach', 'sand'], ['country', 'world'], ['trip', 'holiday'], ['travel', 'arrive'], ['travel', 'plan'],
   ['street', 'city'], ['street', 'corner'], ['street', 'road'], ['near', 'front'], ['camp', 'tent'], ['movie', 'show'], ['race', 'run'], ['paint', 'picture'],
   ['wake', 'morning'], ['sleep', 'night'], ['bed', 'sleep'], ['clean', 'wash'], ['listen', 'ear'], ['teacher', 'teach'], ['book', 'read'], ['color', 'art'],
 ];
