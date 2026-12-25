@@ -5,7 +5,7 @@ import { dayKey, finish, load, save, streak } from './utils/progress.ts';
 import type { Progress } from './utils/progress.ts';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { StrandScreen } from './components/StrandScreen.tsx';
-import { ListenQuiz } from './components/ListenQuiz.tsx';
+import { Quiz } from './components/Quiz.tsx';
 import { Star } from './components/icons.tsx';
 
 // 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면
@@ -56,7 +56,7 @@ export default function App() {
       </header>
       <main ref={main} tabIndex={-1}>
         {route?.unit ? (
-          <ListenQuiz
+          <Quiz
             key={route.unit.id}
             unit={route.unit}
             onFinish={(correct, solved) => keep(finish(progress, route.unit.id, correct, solved))}

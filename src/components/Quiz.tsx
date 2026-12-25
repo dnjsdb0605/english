@@ -12,8 +12,8 @@ interface Props {
   onFinish: (correct: number, solved: number) => void;
 }
 
-/** 듣고 고르기: 시작 → 10문제 → 결과 */
-export function ListenQuiz({ unit, onFinish }: Props) {
+/** 고르기 틀(듣고 고르기, 보고 고르기): 시작 → 10문제 → 결과 */
+export function Quiz({ unit, onFinish }: Props) {
   const round = ROUNDS[unit.id];
   const [questions, setQuestions] = useState<Question[]>([]);
   const [at, setAt] = useState(0);
@@ -41,20 +41,21 @@ export function ListenQuiz({ unit, onFinish }: Props) {
     setQuestions(list);
     setAt(0);
     setPicks([]);
-    say(list[0].say);
+    if (!list[0].show) say(list[0].say);
   };
 
   const pick = (choice: string) => {
     if (!q || picked) return;
     const all = [...picks, choice];
     setPicks(all);
-    if (choice !== q.answer) say(q.say);
+    if (q.show || choice !== q.answer) say(q.say);
     if (all.length === questions.length) onFinish(all.filter((x, i) => x === questions[i].answer).length, all.length);
   };
 
   const go = () => {
     setAt(at + 1);
-    if (questions[at + 1]) say(questions[at + 1].say);
+    const following = questions[at + 1];
+    if (following && !following.show) say(following.say);
     else hush();
   };
 
@@ -75,7 +76,7 @@ export function ListenQuiz({ unit, onFinish }: Props) {
           <h1>{unit.title}</h1>
           <p>{round.how}</p>
           <button type="button" className="main-button" onClick={start}>시작해요</button>
-          <p className="hint">누르면 바로 소리가 나요. 기기의 소리를 켜 주세요.</p>
+          <p className="hint">소리가 나와요. 기기의 소리를 켜 주세요.</p>
         </section>
       </>
     );
@@ -99,7 +100,7 @@ export function ListenQuiz({ unit, onFinish }: Props) {
               <ul className="missed">
                 {missed.map((x) => (
                   <li key={x.answer}>
-                    <button type="button" className="en" lang="en" onClick={() => say(x.say)}>{x.answer}</button>
+                    <button type="button" className="en" lang="en" onClick={() => say(x.say)}>{x.show && `${x.show} `}{x.answer}</button>
                   </li>
                 ))}
               </ul>
@@ -123,9 +124,12 @@ export function ListenQuiz({ unit, onFinish }: Props) {
         <p><b>{at + 1}</b> / {questions.length}</p>
       </div>
       <h1 className="ask">{q.ask}</h1>
-      <button ref={listen} type="button" className="listen" onClick={() => say(q.say)}>
-        <SpeakerIcon />다시 듣기
-      </button>
+      <div className="prompt">
+        {q.show && <p className="show en" lang="en">{q.show}</p>}
+        <button ref={listen} type="button" className="listen" onClick={() => say(q.say)}>
+          <SpeakerIcon />{q.show ? '소리 듣기' : '다시 듣기'}
+        </button>
+      </div>
       <ul className="choices">
         {q.choices.map((c) => {
           const state = !picked ? '' : c === q.answer ? 'right' : c === picked ? 'wrong' : 'rest';
@@ -142,7 +146,7 @@ export function ListenQuiz({ unit, onFinish }: Props) {
       {noSound}
       <div className="answer">
         <p role="status">
-          {picked && (right ? '맞았어요!' : <>정답: <span className="en" lang="en">{q.answer}</span> 다시 들어 봐요.</>)}
+          {picked && (right ? '맞았어요!' : <>정답: <span className="en" lang="en">{q.answer}</span>{!q.show && ' 다시 들어 봐요.'}</>)}
         </p>
         {picked && (
           <button ref={next} type="button" className="main-button" onClick={go}>

@@ -33,7 +33,7 @@ const make = (grade: Grade, strand: Strand, rows: [string, string, string, 'read
 export const UNITS: Unit[] = [
   ...make('34', 'sound', [
     ['abc', '알파벳 이름 듣고 찾기', 'A B C', 'ready'],
-    ['pair', '대문자와 소문자 짝 찾기', 'A a  B b'],
+    ['pair', '대문자와 소문자 짝 찾기', 'A a  B b', 'ready'],
     ['trace', '알파벳 따라 쓰기', 'a b c'],
     ['first1', '첫소리 1', 'bag, cat, dog'],
     ['first2', '첫소리 2', 'jam, king, leg'],
