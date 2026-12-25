@@ -12,7 +12,7 @@ import { starsFor } from '../utils/progress.ts';
 import { Picture } from './Picture.tsx';
 import { Tiles } from './Tiles.tsx';
 import { Ride } from './street.tsx';
-import { Mark, SpeakerIcon, Star } from './icons.tsx';
+import { Mark, SheetLink, SpeakerIcon, Star } from './icons.tsx';
 
 interface Props {
   unit: Unit;
@@ -97,7 +97,10 @@ export function Quiz({ unit, onFinish }: Props) {
             <h1>{unit.title}</h1>
             <p>{round.how}</p>
           </div>
-          <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
+          <div className="head-buttons">
+            <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
+            <SheetLink id={unit.id} />
+          </div>
         </section>
         {noSound}
         <ul className={byLetter ? 'cards by-letter' : 'cards'}>
@@ -124,6 +127,7 @@ export function Quiz({ unit, onFinish }: Props) {
           <p>{round.how}</p>
           <button type="button" className="main-button" onClick={start}>시작해요</button>
           <p className="hint">소리가 나와요. 기기의 소리를 켜 주세요.</p>
+          <SheetLink id={unit.id} />
         </section>
       </div>
     );

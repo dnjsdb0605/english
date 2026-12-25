@@ -1,6 +1,6 @@
 import { GRADES, STRANDS, unitsOf } from '../data/curriculum.ts';
 import type { Grade, Strand } from '../data/curriculum.ts';
-import { Star } from './icons.tsx';
+import { PrintIcon, Star } from './icons.tsx';
 import { Shop, UnitArt } from './street.tsx';
 
 interface Props {
@@ -44,6 +44,14 @@ export function StrandScreen({ grade, strand, stars }: Props) {
             );
           })}
         </ul>
+      )}
+      {ready.length > 0 && (
+        <section className="soon print-list">
+          <h2><PrintIcon />인쇄해서 푸는 학습지</h2>
+          <ul>
+            {ready.map((u) => <li key={u.id}><a href={`#/sheet/${u.id}`}>{u.title}</a></li>)}
+          </ul>
+        </section>
       )}
       {soon.length > 0 && (
         <section className="soon">

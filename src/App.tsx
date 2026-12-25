@@ -7,18 +7,19 @@ import { Account } from './components/Account.tsx';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { StrandScreen } from './components/StrandScreen.tsx';
 import { Quiz } from './components/Quiz.tsx';
+import { SheetScreen } from './components/SheetScreen.tsx';
 import { MatchScreen } from './components/MatchScreen.tsx';
 import { TraceScreen } from './components/TraceScreen.tsx';
 import { Star } from './components/icons.tsx';
 
-// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면
+// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/sheet/34-sound-abc 학습지
 function readRoute() {
-  const id = location.hash.match(/^#\/play\/([\w-]+)$/)?.[1];
+  const [, kind, id] = location.hash.match(/^#\/(play|sheet)\/([\w-]+)$/) ?? [];
   const unit = UNITS.find((u) => u.id === id && u.ready);
-  if (unit) return { unit };
+  if (unit) return { unit, sheet: kind === 'sheet' };
   const [, g, s] = location.hash.match(/^#\/(34|56)\/(\w+)$/) ?? [];
   const strand = STRANDS.find((x) => x.id === s)?.id;
-  return strand ? { grade: g as Grade, strand } : null;
+  return strand ? { grade: g as Grade, strand, sheet: false } : null;
 }
 
 export default function App() {
@@ -47,7 +48,7 @@ export default function App() {
   const today = progress.days[dayKey()] ?? 0;
 
   return (
-    <div className={`app ${tone}`}>
+    <div className={`app ${tone} ${route?.sheet ? 'printing' : ''}`}>
       <header className="top">
         <a className="brand" href="#/">
           <img src="./icon.svg" alt="" width="36" height="36" />
@@ -63,7 +64,9 @@ export default function App() {
         </div>
       </header>
       <main ref={main} tabIndex={-1}>
-        {route?.unit ? (
+        {route?.unit && route.sheet ? (
+          <SheetScreen key={route.unit.id} unit={route.unit} />
+        ) : route?.unit ? (
           <Activity
             key={route.unit.id}
             unit={route.unit}

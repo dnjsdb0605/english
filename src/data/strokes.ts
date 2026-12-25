@@ -102,6 +102,9 @@ export const STROKES: Record<string, Pt[][]> = Object.fromEntries(
   ]),
 );
 
+/** 글자마다의 너비. 낱말로 이어 쓸 때 써요. */
+export const WIDTHS: Record<string, number> = Object.fromEntries(Object.entries(RAW).map(([ch, [width]]) => [ch, width]));
+
 /** 다섯 묶음. 고르면 묶음 안의 글자를 대문자, 소문자 순서로 써요. */
 export const GROUPS = ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVWXYZ'];
 

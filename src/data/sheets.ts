@@ -1,0 +1,244 @@
+// 인쇄해서 푸는 학습지예요. 단원마다 A4 문제 쪽을 만들고, 정답은 문제와 함께 들고 있어요.
+// 종이에서는 소리를 들을 수 없어서 그림, 글자, 쓰기 활동으로 내요. (알파벳 이름 듣기만 어른이 읽어 줘요)
+import { CHUNK, chunksIn } from './chunk.ts';
+import { FIRST, lettersIn } from './first.ts';
+import { LETTERS, letterRound, TWINS } from './letters.ts';
+import { matchRound } from './match.ts';
+import type { Card } from './match.ts';
+import { MID } from './mid.ts';
+import { clashes, PACKS } from './words.ts';
+import type { Word } from './words.ts';
+import { shuffle } from '../utils/deck.ts';
+
+/** 문제 하나. answer가 비어 있으면 문제가 아니라 보여 주기만 하는 칸이에요. */
+export interface Item {
+  /** 그림 낱말 */
+  pic?: string;
+  /** 그림 아래에 적을 우리말 뜻 */
+  ko?: string;
+  /** 보여 줄 영어. _는 답을 쓰는 칸이에요 */
+  text?: string;
+  choices?: string[];
+  answer: string;
+}
+
+export type Section =
+  /** circle 보기에 ○표 · write 빈칸 쓰기 · mixed 섞인 글자로 낱말 쓰기 · odd 다른 낱말 찾기 · find 같은 글자 모두 찾기
+   *  order 알파벳 차례 · partner 짝 글자 쓰기 · color 색칠하기 */
+  | { kind: 'circle' | 'write' | 'mixed' | 'odd' | 'find' | 'order' | 'partner' | 'color'; ask: string; items: Item[] }
+  /** 줄 잇기. 묶음마다 왼쪽 문제와, 섞어 놓은 오른쪽 */
+  | { kind: 'match'; ask: string; blocks: { items: Item[]; right: string[] }[] }
+  /** 낱말 따라 쓰기 */
+  | { kind: 'copy'; ask: string; words: Word[] }
+  /** 알파벳 따라 쓰기 */
+  | { kind: 'letters'; ask: string; letters: string[] }
+  /** 오려서 쓰는 카드 */
+  | { kind: 'cards'; ask: string; cards: Card[] };
+
+/** 학습지 한 벌: 쪽마다 활동 한두 가지 */
+export type Sheet = Section[][];
+
+/** 흑백으로 인쇄하면 알 수 없는 색깔 낱말. 색깔 단원 밖에서는 내지 않아요. */
+const COLORS = PACKS['34-word-color'].filter((w) => w.group === 'color').map((w) => w.en);
+const inBlack = (list: Word[]) => list.filter((w) => !COLORS.includes(w.en));
+
+const some = <T,>(list: readonly T[], n: number) => shuffle(list).slice(0, n);
+const pic = (w: Word) => ({ pic: w.en, ko: w.ko });
+
+/** 무리(group)가 골고루 들어가게 n개를 골라요 */
+function spread(list: Word[], n: number): Word[] {
+  const groups = shuffle([...new Set(list.map((w) => w.group))]).map((g) => shuffle(list.filter((w) => w.group === g)));
+  const out: Word[] = [];
+  for (let i = 0; out.length < Math.min(n, list.length); i++) {
+    const w = groups[i % groups.length].pop();
+    if (w) out.push(w);
+  }
+  return shuffle(out);
+}
+
+const match = (ask: string, blocks: Item[][]): Section => ({
+  kind: 'match',
+  ask,
+  blocks: blocks.map((items) => {
+    let right = shuffle(items.map((x) => x.answer));
+    // 줄이 모두 나란하면 문제가 되지 않아요
+    while (right.every((x, i) => x === items[i].answer)) right = shuffle(right);
+    return { items, right };
+  }),
+});
+
+const copyPages = (list: Word[]): Sheet => {
+  const ask = '흐린 글자를 따라 쓰고, 옆에 한 번 더 써요';
+  return [list.slice(0, 10), list.slice(10)].map((words) => [{ kind: 'copy', ask, words }]);
+};
+
+function abc(): Sheet {
+  const order = (up: boolean): Section => {
+    const off = some(LETTERS.slice(1), 10);
+    return {
+      kind: 'order',
+      ask: `빈칸에 알맞은 ${up ? '대문자' : '소문자'}를 써요`,
+      items: LETTERS.map((x) => {
+        const c = up ? x : x.toLowerCase();
+        return off.includes(x) ? { answer: c } : { text: c, answer: '' };
+      }),
+    };
+  };
+  const listen = letterRound().map(({ choices, answer }): Item => ({ choices, answer }));
+  return [[{ kind: 'circle', ask: '읽어 주는 알파벳을 잘 듣고 ○표 해요', items: listen }], [order(true), order(false)]];
+}
+
+function pairs(): Sheet {
+  // 대문자 I와 소문자 l은 거의 똑같이 보여서 한 묶음에 넣지 않아요
+  let all = shuffle(LETTERS);
+  const same = (list: string[]) => list.includes('I') && list.includes('L');
+  while (same(all.slice(0, 6)) || same(all.slice(6, 12))) all = shuffle(LETTERS);
+  const line = (x: string): Item => ({ text: x, answer: x.toLowerCase() });
+  const find = (x: string): Item => {
+    const low = x.toLowerCase();
+    const n = 3 + Math.floor(Math.random() * 3);
+    const others = TWINS.filter((y) => y !== x).map((y) => y.toLowerCase());
+    const rest = Array.from({ length: 10 - n }, (_, i) => others[i % 3]);
+    return { text: low, choices: shuffle([...Array<string>(n).fill(low), ...rest]), answer: `${n}개` };
+  };
+  return [
+    [match('대문자와 소문자의 짝을 줄로 이어요', [all.slice(0, 6).map(line), all.slice(6, 12).map(line)])],
+    [
+      {
+        kind: 'partner',
+        ask: '대문자는 소문자로, 소문자는 대문자로 바꿔 써요',
+        items: all.slice(12).map((x, i) => (i < 7 ? { text: x, answer: x.toLowerCase() } : { text: x.toLowerCase(), answer: x })),
+      },
+      { kind: 'find', ask: '앞의 글자와 똑같은 글자를 모두 찾아 ○표 해요', items: shuffle(TWINS).map(find) },
+    ],
+  ];
+}
+
+function first(id: string): Sheet {
+  const list = inBlack(FIRST[id]);
+  const letters = lettersIn(id);
+  const a = spread(list, 10);
+  const b = list.filter((w) => !a.includes(w));
+  return [
+    [{
+      kind: 'circle',
+      ask: '그림을 영어로 말해 보고, 첫소리 글자에 ○표 해요',
+      items: a.map((w) => ({ ...pic(w), choices: shuffle([w.group, ...some(letters.filter((x) => x !== w.group), 3)]), answer: w.group })),
+    }],
+    [{
+      kind: 'write',
+      ask: '빈칸에 첫소리 글자를 써서 낱말을 완성해요',
+      items: some(b.length < 8 ? [...b, ...some(a, 8 - b.length)] : b, 8).map((w) => ({ ...pic(w), text: `_${w.en.slice(1)}`, answer: w.group })),
+    }],
+  ];
+}
+
+function mid(id: string): Sheet {
+  const list = inBlack(MID[id]);
+  const a = spread(list, 10);
+  const mix = (w: Word) => {
+    let x = shuffle([...w.en]);
+    while (x.join('') === w.en) x = shuffle(x);
+    return x;
+  };
+  const b = list.filter((w) => !a.includes(w)).slice(0, 7);
+  return [
+    [{ kind: 'write', ask: '빈칸에 가운데 글자를 써서 낱말을 완성해요', items: a.map((w) => ({ ...pic(w), text: w.en.replace(w.group, '_'), answer: w.group })) }],
+    [{ kind: 'mixed', ask: '섞인 글자를 차례로 놓아 낱말을 써요', items: b.map((w) => ({ ...pic(w), choices: mix(w), answer: w.en })) }],
+  ];
+}
+
+function end(id: string): Sheet {
+  const list = CHUNK[id];
+  const groups = shuffle(chunksIn(id));
+  const of = (g: string) => shuffle(list.filter((w) => w.group === g));
+  const line = groups.map(of);
+  return [
+    [
+      match('끝소리가 같은 낱말끼리 줄로 이어요', [line.slice(0, 3), line.slice(3)].map((half) => half.map(([a, b]) => ({ pic: a.en, text: a.en, answer: b.en })))),
+      {
+        kind: 'odd',
+        ask: '끝소리가 다른 낱말을 하나 찾아 ○표 해요',
+        items: groups.map((g) => {
+          const w = some(list.filter((x) => x.group !== g), 1)[0];
+          return { choices: shuffle([w, ...of(g)]).map((x) => x.en), answer: w.en };
+        }),
+      },
+    ],
+    [{ kind: 'write', ask: '빈칸에 끝소리를 써서 낱말을 완성해요', items: spread(list, 10).map((w) => ({ ...pic(w), text: w.en.replace(w.group, '_'), answer: w.group })) }],
+  ];
+}
+
+function blend(id: string): Sheet {
+  const list = CHUNK[id];
+  const a = spread(list, 10);
+  return [
+    [{ kind: 'circle', ask: '그림을 영어로 말해 보고, 들어 있는 소리에 ○표 해요', items: a.map((w) => ({ ...pic(w), choices: chunksIn(id), answer: w.group })) }],
+    [{ kind: 'write', ask: '빈칸에 sh, ch, th 가운데 알맞은 것을 써요', items: shuffle(list.filter((w) => !a.includes(w))).map((w) => ({ ...pic(w), text: w.en.replace(w.group, '_'), answer: w.group })) }],
+  ];
+}
+
+const clashFree = (list: Word[]) => list.every((w) => !clashes(w.en).some((x) => x !== w.en && list.some((y) => y.en === x)));
+
+const circleWords = (list: Word[], pack: Word[]): Section => ({
+  kind: 'circle',
+  ask: '그림에 맞는 낱말에 ○표 해요',
+  items: list.map((w) => {
+    const others = some(pack.filter((x) => x.group === w.group && x !== w && !clashes(w.en).includes(x.en)), 2);
+    return { pic: w.en, choices: shuffle([w, ...others]).map((x) => x.en), answer: w.en };
+  }),
+});
+
+function word(id: string): Sheet {
+  const pack = PACKS[id];
+  if (id === '34-word-color') {
+    // 흑백으로 인쇄해도 풀 수 있게 색깔은 직접 칠해요. 흰색과 회색은 색연필로 칠하기 어려워서 줄 잇기에만 내요.
+    const colors = pack.filter((w) => w.group === 'color');
+    const paint = colors.filter((w) => !['white', 'gray'].includes(w.en));
+    const hard = colors.filter((w) => !paint.includes(w));
+    return [
+      [
+        { kind: 'color', ask: '낱말을 읽고 알맞은 색으로 칠해요', items: shuffle(paint).map((w) => ({ text: w.en, answer: w.ko })) },
+        match('낱말과 뜻을 줄로 이어요', [0, 1].map((i) => shuffle([hard[i], ...paint.slice(i * 2, i * 2 + 2)]).map((w) => ({ text: w.en, answer: w.ko })))),
+      ],
+      [circleWords(shuffle(pack.filter((w) => w.group !== 'color')), pack)],
+      ...copyPages(pack),
+    ];
+  }
+  // 줄 잇기 한 묶음에는 그림이 헷갈리는 낱말이 함께 나오지 않아요
+  let all = shuffle(pack);
+  while (!clashFree(all.slice(0, 5)) || !clashFree(all.slice(5, 10))) all = shuffle(pack);
+  const line = (w: Word): Item => ({ pic: w.en, answer: w.en });
+  return [
+    [match('그림과 낱말을 줄로 이어요', [all.slice(0, 5).map(line), all.slice(5, 10).map(line)])],
+    [circleWords(all.slice(10), pack)],
+    ...copyPages(pack),
+  ];
+}
+
+const trace = (): Sheet =>
+  [[0, 7], [7, 14], [14, 20], [20, 26]].map(([from, to]) => [
+    { kind: 'letters', ask: '번호 차례대로 따라 쓰고, 남은 칸에 더 써요', letters: LETTERS.slice(from, to) },
+  ]);
+
+const cards = (pack: string): Sheet =>
+  [0, 1].map(() => [{ kind: 'cards', ask: '선을 따라 오려서 뒤집어 놓고, 그림과 낱말의 짝을 찾아요', cards: matchRound(pack) }]);
+
+/** 단원 id마다 학습지를 만드는 함수. 열린 단원은 모두 있어야 해요. 낱말 묶음은 저절로 들어가요. */
+export const SHEETS: Record<string, (pack: string) => Sheet> = {
+  '34-sound-abc': abc,
+  '34-sound-pair': pairs,
+  '34-sound-trace': trace,
+  ...Object.fromEntries(Object.keys(FIRST).map((id) => [id, () => first(id)])),
+  ...Object.fromEntries(Object.keys(MID).map((id) => [id, () => mid(id)])),
+  '34-sound-end': () => end('34-sound-end'),
+  '34-sound-blend': () => blend('34-sound-blend'),
+  ...Object.fromEntries(Object.keys(PACKS).map((id) => [id, () => word(id)])),
+  '34-word-match': cards,
+};
+
+/** 활동 하나의 정답 목록 */
+export const answersOf = (s: Section): string[] => {
+  const items = s.kind === 'match' ? s.blocks.flatMap((b) => b.items) : 'items' in s ? s.items : [];
+  return items.filter((x) => x.answer).map((x) => (s.kind === 'match' && x.text ? `${x.text} – ${x.answer}` : s.kind === 'color' ? `${x.text} – ${x.answer}` : x.answer));
+};

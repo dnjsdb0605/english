@@ -21,6 +21,19 @@ export function SpeakerIcon() {
   );
 }
 
+export function PrintIcon() {
+  return (
+    <svg className="speaker" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 13.5h10V21H7z" />
+    </svg>
+  );
+}
+
+/** 단원 화면에서 학습지로 가는 단추 */
+export function SheetLink({ id }: { id: string }) {
+  return <a className="back sheet-link" href={`#/sheet/${id}`}><PrintIcon />학습지 인쇄</a>;
+}
+
 /** 맞음(동그라미)·틀림(엑스) 표시 */
 export function Mark({ right }: { right: boolean }) {
   return (

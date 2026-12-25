@@ -7,7 +7,7 @@ import { drag, lift, newTrace, press, traceScore } from '../utils/trace.ts';
 import { starsFor } from '../utils/progress.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { Ride } from './street.tsx';
-import { SpeakerIcon, Star } from './icons.tsx';
+import { SheetLink, SpeakerIcon, Star } from './icons.tsx';
 
 interface Props {
   unit: Unit;
@@ -148,6 +148,7 @@ export function TraceScreen({ unit, onFinish }: Props) {
               </li>
             ))}
           </ul>
+          <SheetLink id={unit.id} />
         </section>
       </div>
     );

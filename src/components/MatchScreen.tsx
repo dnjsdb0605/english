@@ -7,7 +7,7 @@ import { starsFor } from '../utils/progress.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { Picture } from './Picture.tsx';
 import { Ride } from './street.tsx';
-import { Star } from './icons.tsx';
+import { SheetLink, Star } from './icons.tsx';
 
 interface Props {
   unit: Unit;
@@ -106,6 +106,7 @@ export function MatchScreen({ unit, onFinish }: Props) {
             ))}
           </div>
           <p className="hint">낱말 카드를 뒤집으면 소리가 나와요. 기기의 소리를 켜 주세요.</p>
+          <SheetLink id={unit.id} />
         </section>
       </div>
     );

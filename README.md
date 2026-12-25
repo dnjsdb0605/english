@@ -34,6 +34,7 @@
 | `src/components/TraceScreen.tsx` | 따라 쓰기 틀 (묶음 고르기, 긋기, 결과) |
 | `src/components/Quiz.tsx` | 고르기 틀 (듣고 고르기, 보고 고르기) (시작, 10문제, 결과) |
 | `src/data/match.ts`, `src/components/MatchScreen.tsx` | 낱말 카드 짝 맞추기. 새 낱말 묶음을 열면 고를 묶음에 저절로 들어가요 |
+| `src/data/sheets.ts`, `src/components/Paper.tsx`, `src/components/SheetScreen.tsx` | 인쇄해서 푸는 A4 학습지(`#/sheet/단원`)와 정답. 새 낱말 묶음을 열면 학습지도 저절로 생겨요. 다른 단원을 열 때는 `SHEETS`에 넣어요. 종이 안의 크기는 `--mm`로 정해요 |
 | `src/components/Tiles.tsx` | 글자 놓기. 문제에 `tiles`(놓을 글자)를 넣으면 Quiz가 보기 대신 이것을 보여 줘요 |
 | `src/components/street.tsx` | 영어 거리 그림 (가게, 버스, 하늘, 단원 그림) |
 | `src/components/` | 처음 화면, 갈래 화면, 작은 그림(SVG) |
