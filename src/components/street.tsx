@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import type { Strand } from '../data/curriculum.ts';
 import { TEXTS } from '../data/text.ts';
+import { TONE } from '../data/tone.ts';
 import { TALK } from '../data/talk.ts';
 import { pictureOf, PICTURES } from '../data/pictures.ts';
 
@@ -203,7 +204,7 @@ export function Ride({ marks, total }: { marks: boolean[]; total: number }) {
 
 /** 단원 카드의 그림 */
 export function UnitArt({ id, en }: { id: string; en: string }) {
-  const words = id === '34-word-match' ? [] : TALK[id]?.slice(0, 3).map((l) => l.pic) ?? TEXTS[id]?.pages.slice(0, 3).map((p) => p.pic) ?? en.split(', ').filter((w) => PICTURES[w]);
+  const words = id === '34-word-match' ? [] : TALK[id]?.slice(0, 3).map((l) => l.pic) ?? TEXTS[id]?.pages.slice(0, 3).map((p) => p.pic) ?? TONE[id]?.slice(0, 3).map((l) => l.pic) ?? en.split(', ').filter((w) => PICTURES[w]);
   return (
     <svg className="unit-art" viewBox="0 0 240 120" aria-hidden="true" stroke="#1B2433" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
       {id === '34-sound-abc' && (

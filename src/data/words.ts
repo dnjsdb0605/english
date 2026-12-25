@@ -154,6 +154,14 @@ export const PACKS: Record<string, Word[]> = {
       ['stay', '머무르다'], ['wait', '기다리다'], ['find', '찾다'], ['help', '돕다'],
     ]),
   ],
+  '56-word-health': [
+    ...make('thing', [
+      ['food', '음식'], ['fruit', '과일'], ['vegetable', '채소'], ['meat', '고기'], ['salt', '소금'],
+      ['sugar', '설탕'], ['oil', '기름'], ['weight', '몸무게'], ['bath', '목욕'],
+    ]),
+    ...make('look', [['fresh', '신선한'], ['safe', '안전한'], ['warm', '따뜻한'], ['dry', '마른'], ['full', '배부른']]),
+    ...make('act', [['exercise', '운동하다'], ['touch', '만지다'], ['smell', '냄새 맡다'], ['taste', '맛보다'], ['cut', '자르다'], ['break', '깨다']]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -186,6 +194,7 @@ export const CLASH = [
   ['ship', 'boat'], ['train', 'subway'], ['walk', 'cross'], ['road', 'cross'], ['car', 'taxi'], ['car', 'drive'], ['bottle', 'water'], ['glass', 'water'], ['garden', 'flower'],
   ['hot', 'sick'], ['girl', 'friend'], ['window', 'curtain'], ['tennis', 'badminton'], ['bridge', 'river'],
   ['morning', 'early'], ['evening', 'night'], ['study', 'read'], ['study', 'write'], ['ask', 'answer'], ['ask', 'speak'], ['answer', 'speak'], ['ask', 'think'], ['math', 'number'], ['art', 'draw'],
+  ['food', 'fruit'], ['food', 'vegetable'], ['food', 'meat'],
   ['buy', 'sell'], ['buy', 'pay'], ['sale', 'cheap'], ['cost', 'cheap'], ['sale', 'cost'], ['cost', 'size'], ['wear', 'change'], ['bill', 'cost'],
   ['beach', 'sand'], ['country', 'world'], ['trip', 'holiday'], ['travel', 'arrive'], ['travel', 'plan'],
   ['street', 'city'], ['street', 'corner'], ['street', 'road'], ['near', 'front'], ['camp', 'tent'], ['movie', 'show'], ['race', 'run'], ['paint', 'picture'],

@@ -267,6 +267,30 @@ export const TALK: Record<string, Line[]> = {
     { en: 'I need a present for my mother.', ko: '어머니께 드릴 선물이 필요해요', pic: 'shop-gift', ask: 'What do you need?', askKo: '무엇이 필요해요?', wrong: ['My mother is a teacher.', 'I need a present for my dog.'] },
     { en: 'Yes, here you are.', ko: '네, 여기 있어요', pic: 'shop-pay', ask: 'Do you have money?', askKo: '돈이 있어요?', wrong: ['Yes, I like it.', "No, I can't swim."] },
   ],
+  '56-talk-past': [
+    { en: 'I visited my aunt.', ko: '나는 이모를 찾아갔어요', pic: 'past-aunt', ask: 'What did you do yesterday?', askKo: '어제 무엇을 했어요?', wrong: ['I visit my aunt every week.', 'She is my aunt.'] },
+    { en: 'I went fishing.', ko: '나는 낚시하러 갔어요', pic: 'past-fish', ask: 'What did you do last weekend?', askKo: '지난 주말에 무엇을 했어요?', wrong: ['I like fish.', 'I went to bed.'] },
+    { en: 'We made a cake.', ko: '우리는 케이크를 만들었어요', pic: 'past-cake', ask: 'What did you do last Sunday?', askKo: '지난 일요일에 무엇을 했어요?', wrong: ["It's a big cake.", 'We made a robot.'] },
+    { en: 'I watched a movie.', ko: '나는 영화를 봤어요', pic: 'movie', ask: 'What did you do last night?', askKo: '어젯밤에 무엇을 했어요?', wrong: ["I'm watching a movie now.", 'I watched the birds.'] },
+    { en: 'I went to the beach.', ko: '나는 바닷가에 갔어요', pic: 'beach', ask: 'Where did you go last summer?', askKo: '지난여름에 어디에 갔어요?', wrong: ['I went to the mountain.', 'I go to school every day.'] },
+    { en: 'We played baseball.', ko: '우리는 야구를 했어요', pic: 'baseball', ask: 'What did you play yesterday?', askKo: '어제 무슨 놀이를 했어요?', wrong: ['We played the piano.', 'We can play baseball.'] },
+    { en: 'I ate pizza for lunch.', ko: '나는 점심으로 피자를 먹었어요', pic: 'pizza', ask: 'What did you eat for lunch?', askKo: '점심으로 무엇을 먹었어요?', wrong: ['I ate salad for lunch.', 'I like lunch time.'] },
+    { en: 'I cleaned my room.', ko: '나는 내 방을 청소했어요', pic: 'past-clean', ask: 'What did you do this morning?', askKo: '오늘 아침에 무엇을 했어요?', wrong: ['My room is small.', 'I cleaned the car.'] },
+    { en: 'I was sick yesterday.', ko: '나는 어제 아팠어요', pic: 'sick', ask: 'Why did you stay home?', askKo: '왜 집에 있었어요?', wrong: ['I was at school.', "I'm fine now."] },
+    { en: 'My trip was great.', ko: '여행이 아주 좋았어요', pic: 'trip', ask: 'How was your trip?', askKo: '여행은 어땠어요?', wrong: ["It's a red bag.", 'I will go next week.'] },
+  ],
+  '56-talk-sick': [
+    { en: 'I have a cold.', ko: '나는 감기에 걸렸어요', pic: 'sick-cold', ask: "What's wrong?", askKo: '어디가 아파요?', wrong: ["I'm very happy.", 'I have a dog.'] },
+    { en: 'My tooth hurts.', ko: '나는 이가 아파요', pic: 'sick-tooth', ask: "What's wrong?", askKo: '어디가 아파요?', wrong: ['My leg hurts.', 'I like candy.'] },
+    { en: 'My leg hurts.', ko: '나는 다리가 아파요', pic: 'sick-leg', ask: "What's wrong?", askKo: '어디가 아파요?', wrong: ['My tooth hurts.', 'I can run fast.'] },
+    { en: 'My head is very hot.', ko: '나는 머리가 아주 뜨거워요', pic: 'sick-hot', ask: "What's wrong?", askKo: '어디가 아파요?', wrong: ['My hands are clean.', "It's a hot day."] },
+    { en: 'I cut my finger.', ko: '나는 손가락을 베었어요', pic: 'sick-finger', ask: "What's wrong with your hand?", askKo: '손이 왜 그래요?', wrong: ['I washed my hands.', 'I cut the cake.'] },
+    { en: 'You should see a doctor.', ko: '의사에게 가 보는 게 좋겠어요', pic: 'doctor', ask: "I'm very sick.", askKo: '나는 많이 아파요', wrong: ['You should play soccer.', 'You are a doctor.'] },
+    { en: 'You should drink warm water.', ko: '따뜻한 물을 마시는 게 좋겠어요', pic: 'drink', ask: 'I have a cold.', askKo: '나는 감기에 걸렸어요', wrong: ['You should eat ice cream.', 'You should swim in the sea.'] },
+    { en: 'You should go to bed early.', ko: '일찍 자는 게 좋겠어요', pic: 'sleep', ask: "I'm very tired.", askKo: '나는 아주 피곤해요', wrong: ['You should play all night.', 'You should run fast.'] },
+    { en: 'I feel great now.', ko: '이제 아주 좋아요', pic: 'happy', ask: 'How do you feel now?', askKo: '지금은 몸이 어때요?', wrong: ['I was sick yesterday.', 'I have a cold.'] },
+    { en: 'I exercise every day.', ko: '나는 날마다 운동해요', pic: 'exercise', ask: 'How do you stay strong?', askKo: '어떻게 튼튼하게 지내요?', wrong: ['I eat candy every day.', 'I watch TV all day.'] },
+  ],
   '56-talk-why': [
     why(true, 'music', "it's fun", '음악을', '재미있어서'),
     why(true, 'art', 'I like colors', '미술을', '색깔을 좋아해서'),
@@ -286,6 +310,8 @@ export const TALK_HOW: Record<string, string> = {
   '56-talk-way': '길을 묻고 알려 주는 말이에요. 그림의 화살표를 따라가며 말해요.',
   '56-talk-now': '지금 하고 있는 일을 묻고 답하는 말이에요. 하는 일 뒤에 ing를 붙여요.',
   '56-talk-shop': '가게에서 값과 크기를 묻고 물건을 사는 말이에요. 하나면 How much is, 여럿이면 How much are로 물어요.',
+  '56-talk-past': '지난 일을 묻고 답하는 말이에요. visited, played처럼 ed를 붙이거나 went, made처럼 모양이 바뀌어요.',
+  '56-talk-sick': '아픈 곳을 묻고 답하고, 도움이 되는 말을 해 줘요. should 뒤에 하면 좋은 일을 말해요.',
   '56-talk-why': '좋아하는 과목과 그 까닭을 묻고 답하는 말이에요. because 뒤에 까닭을 말해요.',
   '34-talk-hello': '만나고 헤어질 때 하는 말이에요.',
   '34-talk-what': '무엇인지 묻고 답하는 말이에요.',
@@ -305,7 +331,7 @@ export const TALK_HOW: Record<string, string> = {
 export const answerOf = (l: Line): string => (l.reply ? `${l.reply} ${l.en}` : l.en);
 
 /** 헷갈리는 그림 짝(손을 흔드는 두 그림, 추운 날과 눈 오는 날)이에요. 한 문제에 함께 내지 않아요 */
-const NEAR = [['way-straight', 'way-left'], ['way-straight', 'way-right'], ['way-left', 'on-left'], ['way-right', 'on-right'], ['say-hello', 'say-bye'], ['say-hello', 'say-name'], ['say-hello', 'say-morning'],
+const NEAR = [['sick-cold', 'sick-hot'], ['sick-cold', 'drink'], ['trip', 'beach'], ['way-straight', 'way-left'], ['way-straight', 'way-right'], ['way-left', 'on-left'], ['way-right', 'on-right'], ['say-hello', 'say-bye'], ['say-hello', 'say-name'], ['say-hello', 'say-morning'],
   ['cold', 'winter'], ['snow', 'winter'], ['snow', 'cold'], ['sun', 'hot'], ['rain', 'cloud'], ['happy', 'sad+no'], ['family', 'father'], ['family', 'mother'], ['family', 'brother'], ['family', 'sister']];
 const near = (a: string, b: string) => NEAR.some((x) => x.includes(a) && x.includes(b));
 

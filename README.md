@@ -1,6 +1,6 @@
 # 1you 영어교실
 
-초등 3~6학년이 영어를 듣고, 말하고, 읽고, 쓰며 익히는 무료 웹 앱이에요. 지금은 5~6학년 단원 12개(소리 1개, 낱말 6개, 표현 5개)와 3~4학년 단원 39개(알파벳 3개, 소리 7개, 낱말 12개, 표현 12개, 글 4개, 짝 맞추기 놀이 1개)가 열려 있어요.
+초등 3~6학년이 영어를 듣고, 말하고, 읽고, 쓰며 익히는 무료 웹 앱이에요. 지금은 5~6학년 단원 16개(소리 2개, 낱말 7개, 표현 7개)와 3~4학년 단원 39개(알파벳 3개, 소리 7개, 낱말 12개, 표현 12개, 글 4개, 짝 맞추기 놀이 1개)가 열려 있어요.
 만든 사람 1you (https://www.1you.kr/)
 
 - 사이트: https://dnjsdb0605.github.io/english/
@@ -24,8 +24,9 @@
 | `src/data/chunk.ts` | 끝소리가 같은 낱말, 함께 나는 소리 sh·ch·th 단원의 낱말과 문제 |
 | `src/data/talk.ts` | 표현 단원의 문장(단원마다 10개)과 문제. 새 단원은 `TALK`와 `TALK_HOW`에 더하고 단원에 `'ready'`를 넣으면 돼요 |
 | `src/data/stress.ts` | 낱말에서 세게 읽는 곳(강세). 덩이를 나누는 곳과 세게 읽는 덩이는 영어 사전을 따라요 |
+| `src/data/tone.ts` | 문장 억양. Yes나 No로 답하는 물음은 끝을 올리고 나머지는 내려요 |
 | `src/data/text.ts` | 찬트와 그림 이야기 (여덟 쪽씩)와 문제. 장면 그림은 `pictures-scene.ts`, 읽는 화면은 `Reader.tsx` |
-| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 하루 일과와 학교는 `pictures-day.ts`, 장소와 길·취미는 `pictures-town.ts`, 물건 사기와 여행은 `pictures-shop.ts`, 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts`, 물건은 `pictures-things.ts`, 가족·사람·몸은 `pictures-people.ts`, 옷·날씨·자연은 `pictures-more.ts`, 운동·집·기분·탈것은 `pictures-life.ts`, 인사와 행동은 `pictures-talk.ts`. 개수·나이·시각·요일·위치처럼 합쳐서 만드는 그림은 `pictureOf`와 `pictures-make.ts`. 함께 쓰는 그리기 도구는 `pictures-draw.ts` |
+| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 하루 일과와 학교는 `pictures-day.ts`, 장소와 길·취미는 `pictures-town.ts`, 물건 사기와 여행은 `pictures-shop.ts`, 건강과 지난 일은 `pictures-health.ts`, 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts`, 물건은 `pictures-things.ts`, 가족·사람·몸은 `pictures-people.ts`, 옷·날씨·자연은 `pictures-more.ts`, 운동·집·기분·탈것은 `pictures-life.ts`, 인사와 행동은 `pictures-talk.ts`. 개수·나이·시각·요일·위치처럼 합쳐서 만드는 그림은 `pictureOf`와 `pictures-make.ts`. 함께 쓰는 그리기 도구는 `pictures-draw.ts` |
 | `src/utils/deck.ts` | 섞기, 골고루 뽑기 |
 | `src/data/question.ts` | 고르기 문제 모양 |
 | `src/utils/speech.ts` | 영어 읽어 주기 `speak()`. 기기에 든 목소리만 써요 |

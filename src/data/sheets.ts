@@ -6,6 +6,7 @@ import { LETTERS, letterRound, TWINS } from './letters.ts';
 import { matchRound } from './match.ts';
 import type { Card } from './match.ts';
 import { MID } from './mid.ts';
+import { DOWN, TONE, TONE_ID, toneOf, UP } from './tone.ts';
 import { partsOf, sameBeat, shapesOf, STRESS, STRESS_ID, stressed } from './stress.ts';
 import { buildable, mixWords, repliesFor, statementsFor, TALK } from './talk.ts';
 import { TEXTS } from './text.ts';
@@ -236,6 +237,18 @@ function stress(): Sheet {
   ];
 }
 
+/** 억양: 끝을 올리는지 내리는지, 묻는 말에 알맞은 대답, 따라 쓰기 */
+function tone(): Sheet {
+  const list = shuffle(TONE[TONE_ID]);
+  const copy = (from: number): Section[] => [{ kind: 'copy', ask: '끝을 올리거나 내려 읽으며 따라 써요', words: TONE[TONE_ID].slice(from, from + 6), again: true }];
+  return [
+    [{ kind: 'circle', ask: '소리 내어 읽어 보고, 문장 끝을 어떻게 읽는지 ○표 해요', items: some(list, 10).map((l) => ({ pic: l.pic, text: l.en, choices: [UP, DOWN], answer: toneOf(l) })) }],
+    [{ kind: 'circle', wide: true, ask: '묻는 말을 읽고, 알맞은 대답에 ○표 해요', items: some(list.filter((l) => l.reply), 5).map((l) => ({ pic: l.pic, text: l.en, choices: shuffle([l.reply!, ...l.wrong!]), answer: l.reply! })) }],
+    copy(0),
+    copy(6),
+  ];
+}
+
 function talk(id: string): Sheet {
   const wide = id.startsWith('56');
   const all = shuffle(TALK[id]);
@@ -296,6 +309,7 @@ export const SHEETS: Record<string, (pack: string) => Sheet> = {
   '34-sound-end': () => end('34-sound-end'),
   '34-sound-blend': () => blend('34-sound-blend'),
   [STRESS_ID]: stress,
+  [TONE_ID]: tone,
   ...Object.fromEntries(Object.keys(PACKS).map((id) => [id, () => word(id)])),
   ...Object.fromEntries(Object.keys(TALK).map((id) => [id, () => talk(id)])),
   ...Object.fromEntries(Object.keys(TEXTS).map((id) => [id, () => text(id)])),

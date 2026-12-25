@@ -6,6 +6,7 @@ import { blendRound, endRound } from './chunk.ts';
 import { TALK, TALK_HOW, talkRound } from './talk.ts';
 import { TEXT_HOW, textRound, TEXTS } from './text.ts';
 import { STRESS_ID, stressRound } from './stress.ts';
+import { TONE_ID, toneRound } from './tone.ts';
 import { PACKS, wordRound } from './words.ts';
 import type { Question } from './question.ts';
 
@@ -26,6 +27,7 @@ export const ROUNDS: Record<string, { how: string; make: () => Question[] }> = {
   ),
   '34-sound-end': { how: 'cat, hat, bat은 끝소리가 같아요. 카드를 눌러 끝소리를 잘 들어 봐요. 문제는 한 판에 10개가 나와요.', make: () => endRound('34-sound-end') },
   '34-sound-blend': { how: 'sh, ch, th는 두 글자가 만나 한 소리가 나요. 카드를 눌러 잘 들어 봐요. 문제는 한 판에 10개가 나와요.', make: () => blendRound('34-sound-blend') },
+  [TONE_ID]: { how: 'Yes나 No로 답하는 물음은 끝을 올려 읽어요. what, how, where로 묻는 말과 보통 문장은 끝을 내려 읽어요. 카드를 눌러 듣고 따라 말해요. 문제는 한 판에 10개가 나와요.', make: toneRound },
   [STRESS_ID]: { how: '긴 낱말은 한 곳을 더 세고 길게 읽어요. 색깔이 있는 곳을 힘주어 따라 말해 봐요. 문제는 한 판에 10개가 나와요.', make: stressRound },
   ...Object.fromEntries(
     Object.keys(TALK).map((id) => [
