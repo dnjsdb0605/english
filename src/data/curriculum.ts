@@ -86,8 +86,8 @@ export const UNITS: Unit[] = [
   ...make('56', 'word', [
     ['day', '하루 일과', 'morning, breakfast, sleep', 'ready'],
     ['school', '학교와 과목', 'science, music, library', 'ready'],
-    ['town', '장소와 길', 'bank, street, corner'],
-    ['hobby', '취미와 여가', 'movie, guitar, camp'],
+    ['town', '장소와 길', 'bank, street, corner', 'ready'],
+    ['hobby', '취미와 여가', 'movie, ticket, camp', 'ready'],
     ['shop', '물건 사기', 'buy, money, size'],
     ['travel', '여행', 'trip, beach, mountain'],
     ['health', '건강', 'doctor, exercise, tooth'],
@@ -100,8 +100,8 @@ export const UNITS: Unit[] = [
   ...make('56', 'talk', [
     ['day', '하루 일과 말하기', 'I walk to school every day.', 'ready'],
     ['why', '좋아하는 과목과 까닭 말하기', "I like music because it's fun.", 'ready'],
-    ['way', '길 묻고 알려 주기', 'Where is the bank?'],
-    ['now', '지금 하는 일 말하기', 'What are you doing?'],
+    ['way', '길 묻고 알려 주기', 'Where is the bank?', 'ready'],
+    ['now', '지금 하는 일 말하기', 'What are you doing?', 'ready'],
     ['shop', '물건 사기', 'How much is it?'],
     ['past', '지난 일 말하기', 'I visited my aunt.'],
     ['sick', '아픈 곳 말하기', "What's wrong?"],

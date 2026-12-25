@@ -114,6 +114,25 @@ export const PACKS: Record<string, Word[]> = {
       ['teach', '가르치다'], ['ask', '묻다'], ['answer', '대답하다'], ['draw', '그리다'], ['listen', '듣다'], ['speak', '말하다'], ['think', '생각하다'],
     ]),
   ],
+  '56-word-town': [
+    ...make('place', [
+      ['bank', '은행'], ['hospital', '병원'], ['restaurant', '식당'], ['church', '교회'], ['office', '사무실'], ['market', '시장'],
+      ['park', '공원'], ['zoo', '동물원'], ['farm', '농장'], ['street', '거리'], ['corner', '모퉁이'], ['city', '도시'],
+    ]),
+    ...make('way', [
+      ['left', '왼쪽'], ['right', '오른쪽'], ['up', '위로'], ['down', '아래로'], ['near', '가까이'], ['front', '앞'], ['behind', '뒤에'], ['between', '사이에'],
+    ]),
+  ],
+  '56-word-hobby': [
+    ...make('thing', [
+      ['hobby', '취미'], ['movie', '영화'], ['song', '노래'], ['ticket', '표'], ['toy', '장난감'], ['story', '이야기'],
+      ['comic', '만화'], ['team', '팀'], ['show', '공연'], ['race', '달리기 시합'], ['weekend', '주말'], ['tent', '텐트'],
+    ]),
+    ...make('act', [
+      ['hike', '산길을 걷다'], ['camp', '야영하다'], ['paint', '물감으로 그리다'], ['collect', '모으다'],
+      ['build', '쌓아 만들다'], ['win', '이기다'], ['join', '함께하다'], ['hit', '치다'],
+    ]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -146,6 +165,7 @@ export const CLASH = [
   ['ship', 'boat'], ['train', 'subway'], ['walk', 'cross'], ['road', 'cross'], ['car', 'taxi'], ['car', 'drive'], ['bottle', 'water'], ['glass', 'water'], ['garden', 'flower'],
   ['hot', 'sick'], ['girl', 'friend'], ['window', 'curtain'], ['tennis', 'badminton'], ['bridge', 'river'],
   ['morning', 'early'], ['evening', 'night'], ['study', 'read'], ['study', 'write'], ['ask', 'answer'], ['ask', 'speak'], ['answer', 'speak'], ['ask', 'think'], ['math', 'number'], ['art', 'draw'],
+  ['street', 'city'], ['street', 'corner'], ['street', 'road'], ['near', 'front'], ['camp', 'tent'], ['movie', 'show'], ['race', 'run'], ['paint', 'picture'],
   ['wake', 'morning'], ['sleep', 'night'], ['bed', 'sleep'], ['clean', 'wash'], ['listen', 'ear'], ['teacher', 'teach'], ['book', 'read'], ['color', 'art'],
 ];
 export const clashes = (en: string): string[] => CLASH.filter((c) => c.includes(en)).flat();
