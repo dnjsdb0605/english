@@ -7,6 +7,7 @@ import { Account } from './components/Account.tsx';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { StrandScreen } from './components/StrandScreen.tsx';
 import { Quiz } from './components/Quiz.tsx';
+import { MatchScreen } from './components/MatchScreen.tsx';
 import { TraceScreen } from './components/TraceScreen.tsx';
 import { Star } from './components/icons.tsx';
 
@@ -37,7 +38,8 @@ export default function App() {
 
   const setGrade = (grade: Grade) => change((p) => ({ ...p, grade }));
 
-  const Activity = route?.unit?.id === '34-sound-trace' ? TraceScreen : Quiz;
+  const id = route?.unit?.id;
+  const Activity = id === '34-sound-trace' ? TraceScreen : id === '34-word-match' ? MatchScreen : Quiz;
   const starCount = Object.values(progress.stars).reduce((a, b) => a + b, 0);
 
   // 화면마다 바탕색이 달라요 (index.css의 .day, .night, .sound …)

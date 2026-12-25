@@ -201,7 +201,7 @@ export function Ride({ marks, total }: { marks: boolean[]; total: number }) {
 
 /** 단원 카드의 그림 */
 export function UnitArt({ id, en }: { id: string; en: string }) {
-  const words = en.split(', ').filter((w) => PICTURES[w]);
+  const words = id === '34-word-match' ? [] : en.split(', ').filter((w) => PICTURES[w]);
   return (
     <svg className="unit-art" viewBox="0 0 240 120" aria-hidden="true" stroke="#1B2433" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
       {id === '34-sound-abc' && (
@@ -225,6 +225,13 @@ export function UnitArt({ id, en }: { id: string; en: string }) {
           <path d="M112 66a15 14 0 1 0 0 17M114 60v28" fill="none" stroke="#C9D3E3" strokeWidth="9" />
           <path d="M112 66a15 14 0 1 0 0 17" fill="none" strokeWidth="9" />
           <path d="M122 84l8-22 52-52 16 16-52 52z" fill="#FFC21A" /><path d="M122 84l8-22 16 16z" fill="#F4DDBB" /><path d="M172 20l16 16 10-10-16-16z" fill="#F79AC0" />
+        </>
+      )}
+      {id === '34-word-match' && (
+        <>
+          <g transform="rotate(-6 44 60)"><rect x="12" y="16" width="64" height="88" rx="10" fill="#B0400A" /><path d="M44 42l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="#FBBC04" /></g>
+          <rect x="88" y="14" width="66" height="90" rx="10" fill="#fff" /><Put word="rabbit" x={94} y={32} size={54} />
+          <g transform="rotate(5 196 60)"><rect x="164" y="16" width="66" height="88" rx="10" fill="#fff" /><text x="197" y="67" textAnchor="middle" className="match-word">rabbit</text></g>
         </>
       )}
       {words.slice(0, 3).map((w, i) => (

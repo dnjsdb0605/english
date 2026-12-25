@@ -56,6 +56,7 @@ export const UNITS: Unit[] = [
     ['house', '집과 방', 'house, door, kitchen'],
     ['feel', '기분과 상태', 'happy, sad, tired'],
     ['move', '탈것과 움직이기', 'car, bus, walk'],
+    ['match', '낱말 카드 짝 맞추기', 'rabbit', 'ready'],
   ]),
   ...make('34', 'talk', [
     ['hello', '인사하고 이름 말하기', "Hello, I'm Mina."],
