@@ -1,11 +1,18 @@
 // 단원 id마다 한 판(10문제)을 만드는 함수를 연결해요. 단원을 ready로 열 때 여기에도 넣어요.
 import { letterRound, pairRound } from './letters.ts';
+import { FIRST, firstRound, lettersIn } from './first.ts';
 import { PACKS, wordRound } from './words.ts';
 import type { Question } from './question.ts';
 
 export const ROUNDS: Record<string, { how: string; make: () => Question[] }> = {
   '34-sound-abc': { how: '알파벳 이름을 듣고 알맞은 글자를 골라요. 대문자 5문제, 소문자 5문제가 나와요.', make: letterRound },
   '34-sound-pair': { how: '크게 보이는 글자의 짝을 찾아요. 마지막 3문제에는 헷갈리기 쉬운 b, d, p, q가 나와요.', make: pairRound },
+  ...Object.fromEntries(
+    Object.keys(FIRST).map((id) => [
+      id,
+      { how: `${lettersIn(id).join(', ')}로 시작하는 낱말이에요. 카드를 눌러 첫소리를 잘 들어 봐요. 문제는 한 판에 10개가 나와요.`, make: () => firstRound(id) },
+    ]),
+  ),
   ...Object.fromEntries(
     Object.keys(PACKS).map((id) => [
       id,

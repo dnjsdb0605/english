@@ -2,10 +2,14 @@
 export interface Question {
   /** 읽어 줄 영어. 보고 고르기에서는 답을 고른 뒤에 들려줘요. */
   say: string;
-  /** 크게 보여 줄 영어 (보고 고르기) */
+  /** 크게 보여 줄 영어 (보고 고르기). 맨 앞의 _는 빈칸이고, 답을 고르면 채워져요 */
   show?: string;
   /** show를 글자 대신 그림으로 보여 줘요 */
   showPicture?: boolean;
+  /** show가 있어도 문제가 나올 때 바로 읽어 줘요 */
+  listen?: boolean;
+  /** 답이 낱말의 한 글자일 때, 답을 고른 뒤에 보여 줄 온 낱말 */
+  word?: string;
   /** 보기를 글자 대신 그림으로 보여 줘요 */
   pictures?: boolean;
   /** 답의 우리말 뜻. 답을 고른 뒤에 보여 줘요 (낱말 문제) */

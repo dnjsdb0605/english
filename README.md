@@ -1,6 +1,6 @@
 # 1you 영어교실
 
-초등 3~6학년이 영어를 듣고, 말하고, 읽고, 쓰며 익히는 무료 웹 앱이에요. 지금은 3~4학년 단원 6개(알파벳 3개, 낱말 3개)가 열려 있어요.
+초등 3~6학년이 영어를 듣고, 말하고, 읽고, 쓰며 익히는 무료 웹 앱이에요. 지금은 3~4학년 단원 9개(알파벳 3개, 첫소리 3개, 낱말 3개)가 열려 있어요.
 만든 사람 1you (https://www.1you.kr/)
 
 - 사이트: https://dnjsdb0605.github.io/english/
@@ -19,7 +19,8 @@
 | `src/data/strokes.ts` | 알파벳 52개의 획과 획순, 글자 묶음 다섯 개 |
 | `src/utils/trace.ts` | 획을 바르게 따라 긋는지 살피는 계산 |
 | `src/data/words.ts` | 낱말 묶음(20개씩)과 낱말 문제. 새 묶음은 여기와 `pictures.ts`에 더하고 단원에 `'ready'`를 넣으면 돼요 |
-| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts` |
+| `src/data/first.ts` | 첫소리 단원 세 개의 낱말(18개씩)과 문제. c와 k처럼 소리가 같은 글자는 한 단원에 넣지 않아요 |
+| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts`, 물건과 사람은 `pictures-things.ts` |
 | `src/utils/deck.ts` | 섞기, 골고루 뽑기 |
 | `src/data/question.ts` | 고르기 문제 모양 |
 | `src/utils/speech.ts` | 영어 읽어 주기 `speak()`. 기기에 든 목소리만 써요 |
@@ -36,7 +37,7 @@
 - 이 사이트는 **영어 거리**예요. 네 갈래가 가게 네 곳(SOUNDS, WORDS, TALK, BOOKS)이고, 그림이 곧 메뉴예요. 그림은 모두 `src/components/street.tsx`에 있어요.
 - 3~4학년은 낮 거리(`.day`), 5~6학년은 저녁 거리(`.night`)예요.
 - 한 문제를 풀면 동물 친구가 버스에 타요. 처음 화면은 `Bus`(오늘 푼 문제), 활동 화면은 `Ride`(이번 판에서 맞힌 문제)예요. 진행을 보여 줄 때는 새로 만들지 말고 이것을 써요.
-- 화면 색은 `index.css`의 `--z`(바탕)·`--deep`(버튼, 간판)·`--edge`(누르는 것의 옆면)로만 정해요. 갈래 이름(`.sound`, `.word`, `.talk`, `.text`)이 색을 바꿔요. 빨간색은 버스에만 크게 써요.
+- 화면 색은 `index.css`의 `--z`(바탕)·`--deep`(버튼, 간판)·`--edge`(누르는 것의 옆면)로만 정해요. 갈래 이름(`.app.sound`, `.word`, `.talk`, `.text`)이 색을 바꿔요. 빨간색은 버스에만 크게 써요.
 - 옆면 두께는 누를 수 있는 것에만 줘요. 정답을 고르고 나면 두께가 사라져요.
 - 새 단원을 열면 `UnitArt`에 그림이 있는지 봐요. 낱말 단원은 카드에 적은 낱말 그림 세 개가 저절로 나와요.
 - 영어 공부 글자는 Andika(`.en`), 거리 간판만 Fredoka를 써요.

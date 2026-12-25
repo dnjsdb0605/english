@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Unit } from '../data/curriculum.ts';
 import { ROUNDS } from '../data/rounds.ts';
+import { FIRST } from '../data/first.ts';
 import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
@@ -14,6 +15,8 @@ interface Props {
   /** 마지막 문제를 풀면 한 번 불러요 */
   onFinish: (correct: number, solved: number) => void;
 }
+
+const aloud = (q: Question) => !q.show || !!q.listen;
 
 /** 고르기 틀(듣고 고르기, 보고 고르기): 시작 → 10문제 → 결과 */
 export function Quiz({ unit, onFinish }: Props) {
@@ -44,7 +47,7 @@ export function Quiz({ unit, onFinish }: Props) {
     setQuestions(list);
     setAt(0);
     setPicks([]);
-    if (!list[0].show) say(list[0].say);
+    if (aloud(list[0])) say(list[0].say);
   };
 
   const pick = (choice: string) => {
@@ -58,7 +61,7 @@ export function Quiz({ unit, onFinish }: Props) {
   const go = () => {
     setAt(at + 1);
     const following = questions[at + 1];
-    if (following && !following.show) say(following.say);
+    if (following && aloud(following)) say(following.say);
     else hush();
   };
 
@@ -70,7 +73,8 @@ export function Quiz({ unit, onFinish }: Props) {
     </p>
   );
 
-  const words = PACKS[unit.id];
+  const words = PACKS[unit.id] ?? FIRST[unit.id];
+  const byLetter = !!FIRST[unit.id];
   const meaning = (en: string) => words?.find((w) => w.en === en)?.ko;
 
   const marks = picks.map((x, i) => x === questions[i].answer);
@@ -87,12 +91,12 @@ export function Quiz({ unit, onFinish }: Props) {
           <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
         </section>
         {noSound}
-        <ul className="cards">
+        <ul className={byLetter ? 'cards by-letter' : 'cards'}>
           {words.map((w) => (
             <li key={w.en}>
               <button type="button" className="card" onClick={() => say(w.en)}>
                 <Picture word={w.en} />
-                <span className="en" lang="en">{w.en}</span>
+                <span className="en" lang="en">{byLetter ? <><b>{w.en[0]}</b>{w.en.slice(1)}</> : w.en}</span>
                 <span>{w.ko}</span>
               </button>
             </li>
@@ -134,9 +138,9 @@ export function Quiz({ unit, onFinish }: Props) {
               <p>틀린 {words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
               <ul className="missed">
                 {missed.map((x) => (
-                  <li key={x.answer}>
+                  <li key={x.say}>
                     <button type="button" onClick={() => say(x.say)}>
-                      <span className="en" lang="en">{x.show && !x.ko && `${x.show} `}{x.answer}</span>
+                      <span className="en" lang="en">{x.show && !x.ko && `${x.show} `}{x.word ?? x.answer}</span>
                       {x.ko && <span className="ko">{x.ko}</span>}
                     </button>
                   </li>
@@ -166,9 +170,11 @@ export function Quiz({ unit, onFinish }: Props) {
       <div className="prompt">
         {q.show && (q.showPicture
           ? <Picture word={q.show} label={meaning(q.show)} />
-          : <p className={`show en ${q.ko ? 'word' : ''}`} lang="en">{q.show}</p>)}
+          : <p className={`show en ${q.ko ? 'word' : ''}`} lang="en">
+              {q.show[0] === '_' ? <><span className="blank">{picked ? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span>{q.show.slice(1)}</> : q.show}
+            </p>)}
         <button ref={listen} type="button" className={q.show ? 'listen' : 'listen big'} onClick={() => say(q.say)}>
-          <SpeakerIcon />{q.show ? '소리 듣기' : '다시 듣기'}
+          <SpeakerIcon />{aloud(q) ? '다시 듣기' : '소리 듣기'}
         </button>
       </div>
       <ul className="choices">
@@ -176,7 +182,7 @@ export function Quiz({ unit, onFinish }: Props) {
           const state = !picked ? '' : c === q.answer ? 'right' : c === picked ? 'wrong' : 'rest';
           return (
             <li key={c}>
-              <button type="button" className={`choice en ${q.ko && !q.pictures ? 'word' : ''} ${state}`} lang="en" disabled={!!picked} onClick={() => pick(c)}>
+              <button type="button" className={`choice en ${c.length > 1 && !q.pictures ? 'word' : ''} ${state}`} lang="en" disabled={!!picked} onClick={() => pick(c)}>
                 {q.pictures ? <Picture word={c} label={meaning(c)} /> : c}
                 {(state === 'right' || state === 'wrong') && <Mark right={state === 'right'} />}
               </button>
@@ -188,8 +194,8 @@ export function Quiz({ unit, onFinish }: Props) {
       <div className="answer">
         <p role="status">
           {picked && (right ? '맞았어요!' : '정답:')}
-          {picked && (q.ko || !right) && <> <span className="en" lang="en">{q.answer}</span> {q.ko}</>}
-          {picked && !right && !q.show && ' 다시 들어 봐요.'}
+          {picked && (q.ko || !right) && <> <span className="en" lang="en">{q.word ?? q.answer}</span> {q.ko}</>}
+          {picked && !right && aloud(q) && '. 다시 들어 봐요.'}
         </p>
         {picked && (
           <button ref={next} type="button" className="main-button" onClick={go}>
