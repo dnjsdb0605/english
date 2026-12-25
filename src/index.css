@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light; /* 브라우저가 색을 어둡게 바꾸면 색깔 낱말을 배울 수 없어요 */
   --paper: #F2F5FA;
   --paper-2: #E6EBF3;
   --ink: #1B2433;
@@ -171,7 +172,7 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .unit { min-height: 84px; padding: 12px 18px; }
   .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
   .pack-head { flex-direction: column; align-items: stretch; margin: 12px 0; }
-  .choice.word { min-height: 84px; font-size: 27px; }
+  .choice.word { min-height: 84px; padding: 8px 4px; font-size: 24px; }
   .choice .picture { width: 92px; }
   .prompt .picture { width: 104px; }
   .show.word { font-size: 40px; line-height: 1.6; }
@@ -188,4 +189,5 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .trace-tools .listen { padding: 8px 18px 8px 12px; }
   .answer { flex-direction: column; align-items: stretch; text-align: center; min-height: 107px; gap: 12px; margin: 14px 0 28px; }
 }
+@media (max-width: 360px) { .choice.word { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

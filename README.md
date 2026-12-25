@@ -18,7 +18,7 @@
 | `src/data/strokes.ts` | 알파벳 52개의 획과 획순, 글자 묶음 다섯 개 |
 | `src/utils/trace.ts` | 획을 바르게 따라 긋는지 살피는 계산 |
 | `src/data/words.ts` | 낱말 묶음(20개씩)과 낱말 문제. 새 묶음은 여기와 `pictures.ts`에 더하고 단원에 `'ready'`를 넣으면 돼요 |
-| `src/data/pictures.ts` | 낱말 그림 (SVG 조각) |
+| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts` |
 | `src/utils/deck.ts` | 섞기, 골고루 뽑기 |
 | `src/data/question.ts` | 고르기 문제 모양 |
 | `src/utils/speech.ts` | 영어 읽어 주기 `speak()`. 기기에 든 목소리만 써요 |

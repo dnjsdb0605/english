@@ -23,6 +23,18 @@ export const PACKS: Record<string, Word[]> = {
       ['dark', '어두운'], ['circle', '동그라미'], ['star', '별'], ['line', '선'], ['color', '색깔'],
     ]),
   ],
+  '34-word-animal': make('animal', [
+    ['dog', '개'], ['cat', '고양이'], ['rabbit', '토끼'], ['mouse', '쥐'], ['pig', '돼지'],
+    ['cow', '소'], ['horse', '말'], ['chicken', '닭'], ['duck', '오리'], ['bird', '새'],
+    ['fish', '물고기'], ['bee', '벌'], ['bat', '박쥐'], ['fox', '여우'], ['bear', '곰'],
+    ['lion', '사자'], ['tiger', '호랑이'], ['monkey', '원숭이'], ['elephant', '코끼리'], ['tail', '꼬리'],
+  ]),
+  '34-word-food': make('food', [
+    ['apple', '사과'], ['banana', '바나나'], ['grape', '포도'], ['watermelon', '수박'], ['tomato', '토마토'],
+    ['potato', '감자'], ['carrot', '당근'], ['bread', '빵'], ['egg', '달걀'], ['cheese', '치즈'],
+    ['milk', '우유'], ['water', '물'], ['juice', '주스'], ['soup', '수프'], ['salad', '샐러드'],
+    ['pizza', '피자'], ['hamburger', '햄버거'], ['sandwich', '샌드위치'], ['cookie', '쿠키'], ['candy', '사탕'],
+  ]),
 };
 
 const decks = Object.fromEntries(Object.entries(PACKS).map(([id, words]) => [id, makeDeck(words)]));

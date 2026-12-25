@@ -1,5 +1,8 @@
 // 낱말 그림이에요. 가로세로 100 칸 안에 그린 SVG 조각이고, 이모지는 쓰지 않아요.
 // 색깔이 아닌 그림은 보라색으로 칠해요. purple은 배우는 낱말이 아니라서 색깔 낱말과 헷갈리지 않아요.
+import { ANIMALS } from './pictures-animal.ts';
+import { FOODS } from './pictures-food.ts';
+
 const INK = '#1B2433';
 const MAIN = '#7E57C2';
 const PALE = '#D9DEE8';
@@ -23,6 +26,8 @@ const bulb = (on: boolean) =>
   `<path d="M42 78h16M45 84h10" stroke="${on ? INK : '#77819A'}" stroke-width="4" stroke-linecap="round"/>`;
 
 export const PICTURES: Record<string, string> = {
+  ...ANIMALS,
+  ...FOODS,
   red: splat('#E53935'),
   blue: splat('#2F6FE4'),
   yellow: splat('#FFDD33'),

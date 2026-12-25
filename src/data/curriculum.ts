@@ -45,8 +45,8 @@ export const UNITS: Unit[] = [
   ]),
   ...make('34', 'word', [
     ['color', '색깔과 모양', 'red, blue, big', 'ready'],
-    ['animal', '동물', 'dog, cat, rabbit'],
-    ['food', '음식과 과일', 'apple, milk, bread'],
+    ['animal', '동물', 'dog, cat, rabbit', 'ready'],
+    ['food', '음식과 과일', 'apple, milk, bread', 'ready'],
     ['class', '학용품과 교실', 'book, pencil, desk'],
     ['family', '가족과 사람', 'mother, brother, friend'],
     ['body', '몸', 'head, eye, hand'],
