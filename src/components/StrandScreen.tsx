@@ -1,6 +1,7 @@
 import { GRADES, STRANDS, unitsOf } from '../data/curriculum.ts';
 import type { Grade, Strand } from '../data/curriculum.ts';
-import { Star, StrandIcon } from './icons.tsx';
+import { Star } from './icons.tsx';
+import { Shop, UnitArt } from './street.tsx';
 
 interface Props {
   grade: Grade;
@@ -8,47 +9,55 @@ interface Props {
   stars: Record<string, number>;
 }
 
+/** 가게 안: 열린 단원은 그림 카드로, 아직 없는 단원은 아래에 목록으로 보여 줘요 */
 export function StrandScreen({ grade, strand, stars }: Props) {
   const s = STRANDS.find((x) => x.id === strand)!;
   const g = GRADES.find((x) => x.id === grade)!;
+  const units = unitsOf(grade, strand);
+  const ready = units.filter((u) => u.ready);
+  const soon = units.filter((u) => !u.ready);
   return (
     <>
-      <a className="back" href="#/">← 처음으로</a>
-      <div className="strand-head">
-        <StrandIcon strand={strand} />
+      <div className="front">
         <div>
+          <a className="back" href="#/">← 거리로 나가기</a>
           <p>{g.name}</p>
           <h1>{s.name}</h1>
+          <p className="front-note">{s.note[grade]}</p>
         </div>
+        <Shop strand={strand} />
       </div>
-      <ul className="units">
-        {unitsOf(grade, strand).map((u) => {
-          const n = stars[u.id] ?? 0;
-          const text = (
-            <span className="unit-text">
-              <span className="en" lang="en">{u.en}</span>
-              <span>{u.title}</span>
-            </span>
-          );
-          return (
-            <li key={u.id}>
-              {u.ready ? (
+      {ready.length > 0 && (
+        <ul className="units">
+          {ready.map((u) => {
+            const n = stars[u.id] ?? 0;
+            return (
+              <li key={u.id}>
                 <a className="unit" href={`#/play/${u.id}`}>
-                  {text}
+                  <UnitArt id={u.id} en={u.en} />
+                  <b>{u.title}</b>
                   <span className="unit-stars" role="img" aria-label={`별 3개 가운데 ${n}개`}>
                     {[1, 2, 3].map((i) => <Star key={i} on={i <= n} />)}
                   </span>
                 </a>
-              ) : (
-                <div className="unit soon">
-                  {text}
-                  <span className="soon-tag">곧 나와요</span>
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {soon.length > 0 && (
+        <section className="soon">
+          <h2>곧 나와요</h2>
+          <ul>
+            {soon.map((u) => (
+              <li key={u.id}>
+                <b>{u.title}</b>
+                <span className="en" lang="en">{u.en}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

@@ -6,6 +6,7 @@ import type { Pt } from '../data/strokes.ts';
 import { drag, lift, newTrace, press, traceScore } from '../utils/trace.ts';
 import { starsFor } from '../utils/progress.ts';
 import { hush, speak } from '../utils/speech.ts';
+import { Ride } from './street.tsx';
 import { SpeakerIcon, Star } from './icons.tsx';
 
 interface Props {
@@ -130,12 +131,14 @@ export function TraceScreen({ unit, onFinish }: Props) {
   const list = `#/${unit.grade}/${unit.strand}`;
   const back = <a className="back" href={list}>← 목록으로</a>;
 
+  const rides = marks.map((m) => m !== 'skip');
+
   if (!group)
     return (
-      <>
+      <div className="play">
         {back}
         <section className="quiz-start">
-          <p className="en" lang="en">{unit.en}</p>
+          <p className="board-sign en" lang="en">{unit.en}</p>
           <h1>{unit.title}</h1>
           <p>초록 점에서 시작해 화살표를 따라 그어요. 대문자와 소문자를 차례로 써요.</p>
           <ul className="groups" aria-label="쓸 글자 고르기">
@@ -146,7 +149,7 @@ export function TraceScreen({ unit, onFinish }: Props) {
             ))}
           </ul>
         </section>
-      </>
+      </div>
     );
 
   if (!letter) {
@@ -154,9 +157,10 @@ export function TraceScreen({ unit, onFinish }: Props) {
     const stars = starsFor(traceScore(clean, written, marks.length));
     const following = GROUPS[GROUPS.indexOf(group) + 1];
     return (
-      <>
+      <div className="play">
         {back}
         <section className="quiz-end">
+          <Ride marks={rides} total={marks.length} />
           <div className="big-stars" role="img" aria-label={`별 3개 가운데 ${stars}개`}>
             {[1, 2, 3].map((i) => <Star key={i} on={i <= stars} />)}
           </div>
@@ -168,7 +172,7 @@ export function TraceScreen({ unit, onFinish }: Props) {
             <button type="button" className="back" onClick={() => setGroup('')}>다른 글자 고르기</button>
           </div>
         </section>
-      </>
+      </div>
     );
   }
 
@@ -180,9 +184,10 @@ export function TraceScreen({ unit, onFinish }: Props) {
   const big = letter !== letter.toLowerCase();
 
   return (
-    <>
+    <div className="play">
       <div className="quiz-top">
         {back}
+        <Ride marks={rides} total={letters.length} />
         <p><b>{at + 1}</b> / {letters.length}</p>
       </div>
       <div className="trace">
@@ -251,6 +256,6 @@ export function TraceScreen({ unit, onFinish }: Props) {
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 }

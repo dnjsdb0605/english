@@ -6,6 +6,7 @@ import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { starsFor } from '../utils/progress.ts';
 import { Picture } from './Picture.tsx';
+import { Ride } from './street.tsx';
 import { Mark, SpeakerIcon, Star } from './icons.tsx';
 
 interface Props {
@@ -72,9 +73,11 @@ export function Quiz({ unit, onFinish }: Props) {
   const words = PACKS[unit.id];
   const meaning = (en: string) => words?.find((w) => w.en === en)?.ko;
 
+  const marks = picks.map((x, i) => x === questions[i].answer);
+
   if (!questions.length && words)
     return (
-      <>
+      <div className="play">
         {back}
         <section className="pack-head">
           <div>
@@ -95,31 +98,32 @@ export function Quiz({ unit, onFinish }: Props) {
             </li>
           ))}
         </ul>
-      </>
+      </div>
     );
 
   if (!questions.length)
     return (
-      <>
+      <div className="play">
         {back}
         <section className="quiz-start">
-          <p className="en" lang="en">{unit.en}</p>
+          <p className="board-sign en" lang="en">{unit.en}</p>
           <h1>{unit.title}</h1>
           <p>{round.how}</p>
           <button type="button" className="main-button" onClick={start}>시작해요</button>
           <p className="hint">소리가 나와요. 기기의 소리를 켜 주세요.</p>
         </section>
-      </>
+      </div>
     );
 
   if (!q) {
-    const correct = picks.filter((x, i) => x === questions[i].answer).length;
+    const correct = marks.filter(Boolean).length;
     const missed = questions.filter((x, i) => picks[i] !== x.answer);
     const stars = starsFor(correct);
     return (
-      <>
+      <div className="play">
         {back}
         <section className="quiz-end">
+          <Ride marks={marks} total={questions.length} />
           <div className="big-stars" role="img" aria-label={`별 3개 가운데 ${stars}개`}>
             {[1, 2, 3].map((i) => <Star key={i} on={i <= stars} />)}
           </div>
@@ -146,15 +150,16 @@ export function Quiz({ unit, onFinish }: Props) {
             <a className="back" href={list}>다른 단원 보기</a>
           </div>
         </section>
-      </>
+      </div>
     );
   }
 
   const right = picked === q.answer;
   return (
-    <>
+    <div className="play">
       <div className="quiz-top">
         {back}
+        <Ride marks={marks} total={questions.length} />
         <p><b>{at + 1}</b> / {questions.length}</p>
       </div>
       <h1 className="ask">{q.ask}</h1>
@@ -162,7 +167,7 @@ export function Quiz({ unit, onFinish }: Props) {
         {q.show && (q.showPicture
           ? <Picture word={q.show} label={meaning(q.show)} />
           : <p className={`show en ${q.ko ? 'word' : ''}`} lang="en">{q.show}</p>)}
-        <button ref={listen} type="button" className="listen" onClick={() => say(q.say)}>
+        <button ref={listen} type="button" className={q.show ? 'listen' : 'listen big'} onClick={() => say(q.say)}>
           <SpeakerIcon />{q.show ? '소리 듣기' : '다시 듣기'}
         </button>
       </div>
@@ -192,6 +197,6 @@ export function Quiz({ unit, onFinish }: Props) {
           </button>
         )}
       </div>
-    </>
+    </div>
   );
 }

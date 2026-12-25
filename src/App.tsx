@@ -43,8 +43,12 @@ export default function App() {
   const Activity = route?.unit?.id === '34-sound-trace' ? TraceScreen : Quiz;
   const starCount = Object.values(progress.stars).reduce((a, b) => a + b, 0);
 
+  // 화면마다 바탕색이 달라요 (index.css의 .day, .night, .sound …)
+  const tone = route ? (route.unit?.strand ?? route.strand) : progress.grade === '34' ? 'day' : 'night';
+  const today = progress.days[dayKey()] ?? 0;
+
   return (
-    <>
+    <div className={`app ${tone}`}>
       <header className="top">
         <a className="brand" href="#/">
           <img src="./icon.svg" alt="" width="36" height="36" />
@@ -52,7 +56,7 @@ export default function App() {
         </a>
         <ul className="stats" aria-label="내 기록">
           <li>연속 <b>{streak(progress.days)}</b>일</li>
-          <li>오늘 <b>{progress.days[dayKey()] ?? 0}</b>문제</li>
+          <li>오늘 <b>{today}</b>문제</li>
           <li><Star on />별 <b>{starCount}</b>개</li>
         </ul>
       </header>
@@ -66,13 +70,13 @@ export default function App() {
         ) : route ? (
           <StrandScreen grade={route.grade} strand={route.strand} stars={progress.stars} />
         ) : (
-          <HomeScreen grade={progress.grade} onGrade={setGrade} stars={progress.stars} />
+          <HomeScreen grade={progress.grade} onGrade={setGrade} stars={progress.stars} today={today} />
         )}
       </main>
       <footer>
         <p>기록은 이 기기에만 저장돼요.</p>
         <p>만든 사람 <a href="https://www.1you.kr/">1you</a></p>
       </footer>
-    </>
+    </div>
   );
 }

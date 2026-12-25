@@ -1,5 +1,3 @@
-import type { Strand } from '../data/curriculum.ts';
-
 export function Star({ on }: { on: boolean }) {
   return (
     <svg className="star" viewBox="0 0 24 24" aria-hidden="true">
@@ -10,44 +8,6 @@ export function Star({ on }: { on: boolean }) {
         strokeWidth="1.6"
         strokeLinejoin="round"
       />
-    </svg>
-  );
-}
-
-/** 네 갈래 그림 */
-export function StrandIcon({ strand }: { strand: Strand }) {
-  return (
-    <svg className="strand-icon" viewBox="0 0 96 96" aria-hidden="true" strokeLinecap="round" strokeLinejoin="round">
-      {strand === 'sound' && (
-        <g fill="none" stroke="#1B2433" strokeWidth="6">
-          <path d="M12 72 30 24l18 48M18.5 56h23" />
-          <circle cx="66" cy="60" r="12" />
-          <path d="M78 46v26" />
-          <path d="M66 32q8-8 16 0M60 24q14-14 28 0" stroke="#4285F4" />
-        </g>
-      )}
-      {strand === 'word' && (
-        <>
-          <path d="M48 32c-8-7-30-6-30 18 0 18 13 34 22 34 4 0 5-2 8-2s4 2 8 2c9 0 22-16 22-34 0-24-22-25-30-18z" fill="#EA4335" />
-          <path d="M48 32q-1-12 6-20" fill="none" stroke="#1B2433" strokeWidth="6" />
-          <path d="M57 21q8-11 20-7-6 12-20 7z" fill="#34A853" />
-          <path d="M28 50q0-10 8-11" fill="none" stroke="#fff" strokeWidth="5" />
-        </>
-      )}
-      {strand === 'talk' && (
-        <>
-          <path d="M22 14h40a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H36L22 64V52a10 10 0 0 1-10-10V24a10 10 0 0 1 10-10z" fill="#34A853" />
-          <path d="M80 40a8 8 0 0 1 6 8v18a8 8 0 0 1-8 8v11L66 74H50a8 8 0 0 1-8-8" fill="none" stroke="#1B2433" strokeWidth="6" />
-          <path d="M27 28h30M27 39h19" stroke="#fff" strokeWidth="5" />
-        </>
-      )}
-      {strand === 'text' && (
-        <>
-          <path d="M48 26C38 18 24 17 12 20v52c12-3 26-2 36 6 10-8 24-9 36-6V20c-12-3-26-2-36 6z" fill="#FBBC04" />
-          <path d="M48 26v52" stroke="#1B2433" strokeWidth="6" />
-          <path d="M22 34q9-1 16 3M22 47q9-1 16 3M74 34q-9-1-16 3M74 47q-9-1-16 3" fill="none" stroke="#1B2433" strokeWidth="4" />
-        </>
-      )}
     </svg>
   );
 }
