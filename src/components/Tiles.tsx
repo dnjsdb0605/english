@@ -25,7 +25,7 @@ export function Tiles({ q, picked, onDone }: Props) {
   };
 
   return (
-    <div className={line ? 'build line' : 'build'}>
+    <div className={line ? 'build line' : rights.length > 3 ? 'build spell' : 'build'}>
       <ol className="slots" aria-label={line ? '문장 칸' : '낱말 칸'}>
         {rights.map((right, n) => {
           const letter = used[n] === undefined ? '' : tiles[used[n]];

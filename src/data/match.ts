@@ -12,10 +12,10 @@ export interface Card {
   face: 'picture' | 'word';
 }
 
-/** 고를 수 있는 묶음. 새 낱말 묶음을 열면 저절로 늘어나요. 마지막은 모두 섞은 묶음이에요. */
+/** 고를 수 있는 묶음. 3~4학년 낱말 묶음을 열면 저절로 늘어나요. 마지막은 모두 섞은 묶음이에요. */
 export const MATCH_PACKS = [
-  ...Object.keys(PACKS).map((id) => ({ id, title: UNITS.find((u) => u.id === id)!.title, words: PACKS[id] })),
-  { id: 'all', title: '모두 섞어서', words: Object.values(PACKS).flat() },
+  ...Object.keys(PACKS).filter((id) => id.startsWith('34')).map((id) => ({ id, title: UNITS.find((u) => u.id === id)!.title, words: PACKS[id] })),
+  { id: 'all', title: '모두 섞어서', words: Object.keys(PACKS).filter((id) => id.startsWith('34')).flatMap((id) => PACKS[id]) },
 ];
 
 const decks = Object.fromEntries(MATCH_PACKS.map((p) => [p.id, makeDeck(p.words)]));

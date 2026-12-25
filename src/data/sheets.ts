@@ -29,7 +29,7 @@ export interface Item {
 export type Section =
   /** circle 보기에 ○표 · write 빈칸 쓰기 · mixed 섞인 글자로 낱말 쓰기 · odd 다른 낱말 찾기 · find 같은 글자 모두 찾기
    *  build 낱말로 문장 만들기 · order 알파벳 차례 · partner 짝 글자 쓰기 · color 색칠하기 · number 차례대로 번호 쓰기 */
-  | { kind: 'circle' | 'write' | 'mixed' | 'build' | 'odd' | 'find' | 'order' | 'partner' | 'color' | 'number'; ask: string; items: Item[] }
+  | { kind: 'circle' | 'write' | 'mixed' | 'build' | 'odd' | 'find' | 'order' | 'partner' | 'color' | 'number'; ask: string; items: Item[]; /** 문장이 길어서 한 줄에 한 문제씩 놓아요 */ wide?: boolean }
   /** 줄 잇기. 묶음마다 왼쪽 문제와, 섞어 놓은 오른쪽 */
   | { kind: 'match'; ask: string; blocks: { items: Item[]; right: string[] }[] }
   /** 낱말이나 문장 따라 쓰기. again이면 아래에 빈 줄이 한 줄 더 있어요 */
@@ -223,22 +223,24 @@ function word(id: string): Sheet {
 }
 
 function talk(id: string): Sheet {
+  const wide = id.startsWith('56');
   const all = shuffle(TALK[id]);
   const asked = all.filter((l) => l.ask).slice(0, 4);
   const rest = all.filter((l) => !asked.includes(l));
   const copy = (list: typeof all): Section[] => [{ kind: 'copy', ask: '흐린 문장을 따라 쓰고, 아래에 한 번 더 써요', words: list, again: true }];
-  const say: Section = { kind: 'circle', ask: '그림에 맞는 문장에 ○표 해요', items: rest.map((l) => ({ pic: l.pic, choices: statementsFor(id, l), answer: l.en })) };
+  const say: Section = { kind: 'circle', wide, ask: '그림에 맞는 문장에 ○표 해요', items: rest.map((l) => ({ pic: l.pic, choices: statementsFor(id, l), answer: l.en })) };
   const reply: Section = {
-    kind: 'circle',
+    kind: 'circle', wide,
     ask: '그림을 보고, 알맞은 대답에 ○표 해요',
     items: asked.map((l) => ({ pic: l.pic, text: l.ask, choices: repliesFor(id, l), answer: l.reply ?? l.en })),
   };
   return [
-    asked.length ? [say, reply] : [say],
+    // 5~6학년은 문장이 길어서 활동마다 한 쪽씩 써요
+    ...(wide ? [[say], [reply]] : [asked.length ? [say, reply] : [say]]),
     [{
       kind: 'build',
       ask: '낱말을 차례로 놓아 문장을 써요',
-      items: some(all.filter(buildable), 6).map((l) => ({ pic: l.pic, ko: l.ko, words: mixWords(l.en), answer: l.en })),
+      items: some(all.filter(buildable), wide ? 5 : 6).map((l) => ({ pic: l.pic, ko: l.ko, words: mixWords(l.en), answer: l.en })),
     }],
     copy(TALK[id].slice(0, 5)),
     copy(TALK[id].slice(5)),

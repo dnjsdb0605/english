@@ -1,6 +1,7 @@
 // 낱말 그림이에요. 가로세로 100 칸 안에 그린 SVG 조각이고, 이모지는 쓰지 않아요.
 // 색깔이 아닌 그림은 보라색으로 칠해요. purple은 배우는 낱말이 아니라서 색깔 낱말과 헷갈리지 않아요.
 import { ANIMALS } from './pictures-animal.ts';
+import { days } from './pictures-day.ts';
 import { FOODS } from './pictures-food.ts';
 import { LIFE } from './pictures-life.ts';
 import { aged, cake, calendar, clockAt, placed } from './pictures-make.ts';
@@ -64,6 +65,7 @@ export const PICTURES: Record<string, string> = {
     '<circle cx="30" cy="36" r="7" fill="#E53935"/><circle cx="50" cy="27" r="7" fill="#FFDD33"/><circle cx="71" cy="36" r="7" fill="#2E9E4F"/><circle cx="25" cy="57" r="7" fill="#2F6FE4"/>',
 };
 
+Object.assign(PICTURES, days(PICTURES));
 const SCENES = scenes(PICTURES);
 
 const BADGE: Record<string, string> = {

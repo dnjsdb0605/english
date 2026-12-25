@@ -8,15 +8,15 @@ const GREEN = '#34A853';
 const GOLD = '#FFC21A';
 const WOOD = '#A8643A';
 
-const limb = (d: string, color = SKIN) => lines(d, 13) + lines(d, 7.5, color);
+export const limb = (d: string, color = SKIN) => lines(d, 13) + lines(d, 7.5, color);
 /** 가슴까지 보이는 아이. (x, y)는 얼굴 가운데, k는 크기 */
-const kid = (x: number, y: number, k: number, girl: boolean, shirt: string, mouth = 'M-6 8q6 6 12 0', eyes = 'M-7 0v.1M7 0v.1') =>
+export const kid = (x: number, y: number, k: number, girl: boolean, shirt: string, mouth = 'M-6 8q6 6 12 0', eyes = 'M-7 0v.1M7 0v.1') =>
   `<g transform="translate(${x} ${y}) scale(${k})" stroke-width="${3 / k}">` +
   (girl ? oval(-20, 6, 7, 11, HAIR) + oval(20, 6, 7, 11, HAIR) : '') + shape('M-22 46q0-24 16-26H6q16 2 16 26z', shirt) + oval(0, 0, 19, 20, SKIN) +
   shape(girl ? 'M-19 2C-22-18-8-22 0-22s22 4 19 24c-8-2-15-7-19-14-4 7-11 12-19 14z' : 'M-19 0C-23-20-10-24 2-24s21 6 17 24c-3-3-5-6-6-10-8 3-17 3-25-1-2 4-4 8-7 11z', HAIR) +
   lines(eyes, 5) + lines(mouth, 3 / k) + '</g>';
 const wave = (d: string) => lines(d, 3.5, '#E0A800');
-const hand = (x: number, y: number) => oval(x, y, 7, 8, SKIN);
+export const hand = (x: number, y: number) => oval(x, y, 7, 8, SKIN);
 
 export const SPEAK: Record<string, string> = {
   'say-hello': draw(kid(42, 42, 1.15, true, RED) + limb('M66 88 82 64') + hand(83, 50) + lines('M79 44v-7M84 43v-8M89 45l2-7', 5) + lines('M79 44v-7M84 43v-8M89 45l2-7', 2, SKIN) + wave('M70 40q-3-6 0-12M97 58q3-6 0-12')),

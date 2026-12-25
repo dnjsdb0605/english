@@ -1,6 +1,6 @@
 # 1you 영어교실
 
-초등 3~6학년이 영어를 듣고, 말하고, 읽고, 쓰며 익히는 무료 웹 앱이에요. 지금은 3~4학년 단원 39개(알파벳 3개, 소리 7개, 낱말 12개, 표현 12개, 글 4개, 짝 맞추기 놀이 1개)가 열려 있어요.
+초등 3~6학년이 영어를 듣고, 말하고, 읽고, 쓰며 익히는 무료 웹 앱이에요. 지금은 5~6학년 단원 4개(낱말 2개, 표현 2개)와 3~4학년 단원 39개(알파벳 3개, 소리 7개, 낱말 12개, 표현 12개, 글 4개, 짝 맞추기 놀이 1개)가 열려 있어요.
 만든 사람 1you (https://www.1you.kr/)
 
 - 사이트: https://dnjsdb0605.github.io/english/
@@ -24,7 +24,7 @@
 | `src/data/chunk.ts` | 끝소리가 같은 낱말, 함께 나는 소리 sh·ch·th 단원의 낱말과 문제 |
 | `src/data/talk.ts` | 표현 단원의 문장(단원마다 10개)과 문제. 새 단원은 `TALK`와 `TALK_HOW`에 더하고 단원에 `'ready'`를 넣으면 돼요 |
 | `src/data/text.ts` | 찬트와 그림 이야기 (여덟 쪽씩)와 문제. 장면 그림은 `pictures-scene.ts`, 읽는 화면은 `Reader.tsx` |
-| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts`, 물건은 `pictures-things.ts`, 가족·사람·몸은 `pictures-people.ts`, 옷·날씨·자연은 `pictures-more.ts`, 운동·집·기분·탈것은 `pictures-life.ts`, 인사와 행동은 `pictures-talk.ts`. 개수·나이·시각·요일·위치처럼 합쳐서 만드는 그림은 `pictureOf`와 `pictures-make.ts`. 함께 쓰는 그리기 도구는 `pictures-draw.ts` |
+| `src/data/pictures.ts` | 낱말 그림 (SVG 조각). 하루 일과와 학교는 `pictures-day.ts`, 동물은 `pictures-animal.ts`, 음식은 `pictures-food.ts`, 물건은 `pictures-things.ts`, 가족·사람·몸은 `pictures-people.ts`, 옷·날씨·자연은 `pictures-more.ts`, 운동·집·기분·탈것은 `pictures-life.ts`, 인사와 행동은 `pictures-talk.ts`. 개수·나이·시각·요일·위치처럼 합쳐서 만드는 그림은 `pictureOf`와 `pictures-make.ts`. 함께 쓰는 그리기 도구는 `pictures-draw.ts` |
 | `src/utils/deck.ts` | 섞기, 골고루 뽑기 |
 | `src/data/question.ts` | 고르기 문제 모양 |
 | `src/utils/speech.ts` | 영어 읽어 주기 `speak()`. 기기에 든 목소리만 써요 |
@@ -35,7 +35,7 @@
 | `src/App.tsx` | 머리, 주소(`#/`, `#/34/word`, `#/play/34-sound-abc`) |
 | `src/components/TraceScreen.tsx` | 따라 쓰기 틀 (묶음 고르기, 긋기, 결과) |
 | `src/components/Quiz.tsx` | 고르기 틀 (듣고 고르기, 보고 고르기) (시작, 10문제, 결과) |
-| `src/data/match.ts`, `src/components/MatchScreen.tsx` | 낱말 카드 짝 맞추기. 새 낱말 묶음을 열면 고를 묶음에 저절로 들어가요 |
+| `src/data/match.ts`, `src/components/MatchScreen.tsx` | 낱말 카드 짝 맞추기. 3~4학년 낱말 묶음을 열면 고를 묶음에 저절로 들어가요 |
 | `src/data/sheets.ts`, `src/components/Paper.tsx`, `src/components/SheetScreen.tsx` | 인쇄해서 푸는 A4 학습지(`#/sheet/단원`)와 정답. 새 낱말 묶음을 열면 학습지도 저절로 생겨요. 다른 단원을 열 때는 `SHEETS`에 넣어요. 종이 안의 크기는 `--mm`로 정해요 |
 | `src/components/Tiles.tsx` | 글자 놓기. 문제에 `tiles`(놓을 글자)를 넣으면 Quiz가 보기 대신 이것을 보여 줘요 |
 | `src/components/street.tsx` | 영어 거리 그림 (가게, 버스, 하늘, 단원 그림) |

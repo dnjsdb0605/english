@@ -140,7 +140,7 @@ function Activity({ s }: { s: Section }) {
     );
   const letters = s.items[0].choices?.every((c) => c.length < 3);
   return (
-    <ol className={`p-list p-${s.kind} ${s.items[0].choices?.some((c) => c.includes(' ')) ? 'p-long' : ''} ${letters ? 'p-short' : ''} ${s.items[0].pic ? '' : 'p-plain'}`}>
+    <ol className={`p-list p-${s.kind} ${s.items[0].choices?.some((c) => c.includes(' ')) ? 'p-long' : ''} ${s.wide ? 'p-wide' : ''} ${letters ? 'p-short' : ''} ${s.items[0].pic ? '' : 'p-plain'}`}>
       {s.items.map((x, i) => (
         <li key={i}>
           <i>{i + 1}</i>
@@ -201,7 +201,7 @@ export function Papers({ unit, sheet, no, answers }: { unit: Unit; sheet: Sheet;
           {solved.map(({ s, at, list }, i) => (
             <div key={i} className="p-act p-answers">
               <h2>{at}. {s.ask}</h2>
-              <ol className={list.some((x) => x.length > 24) ? 'wide' : list.some((x) => x.length > 12 || (x.length > 7 && x.includes('–'))) ? 'long' : ''}>{list.map((x, k) => <li key={k}><i>{k + 1}</i><b className="en" lang="en">{x}</b></li>)}</ol>
+              <ol className={list.some((x) => x.length > 34) ? 'one' : list.some((x) => x.length > 24) ? 'wide' : list.some((x) => x.length > 12 || (x.length > 7 && x.includes('–'))) ? 'long' : ''}>{list.map((x, k) => <li key={k}><i>{k + 1}</i><b className="en" lang="en">{x}</b></li>)}</ol>
             </div>
           ))}
         </Page>

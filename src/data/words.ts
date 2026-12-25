@@ -96,6 +96,24 @@ export const PACKS: Record<string, Word[]> = {
       ['turn', '돌다'], ['push', '밀다'], ['cross', '건너다'], ['road', '길'], ['bridge', '다리(건너는 곳)'],
     ]),
   ],
+  '56-word-day': [
+    ...make('when', [['morning', '아침'], ['afternoon', '오후'], ['evening', '저녁'], ['night', '밤'], ['early', '이른, 일찍'], ['late', '늦은, 늦게']]),
+    ...make('thing', [['breakfast', '아침 식사'], ['lunch', '점심'], ['dinner', '저녁 식사'], ['homework', '숙제']]),
+    ...make('act', [
+      ['wake', '잠에서 깨다'], ['wash', '씻다'], ['eat', '먹다'], ['drink', '마시다'], ['study', '공부하다'],
+      ['read', '읽다'], ['write', '쓰다'], ['play', '놀다'], ['work', '일하다'], ['sleep', '자다'],
+    ]),
+  ],
+  '56-word-school': [
+    ...make('subject', [['science', '과학'], ['math', '수학'], ['music', '음악'], ['art', '미술'], ['history', '역사']]),
+    ...make('thing', [
+      ['library', '도서관'], ['club', '동아리'], ['bell', '종'], ['textbook', '교과서'],
+      ['test', '시험'], ['computer', '컴퓨터'], ['letter', '편지'], ['number', '숫자'],
+    ]),
+    ...make('act', [
+      ['teach', '가르치다'], ['ask', '묻다'], ['answer', '대답하다'], ['draw', '그리다'], ['listen', '듣다'], ['speak', '말하다'], ['think', '생각하다'],
+    ]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -127,16 +145,33 @@ export const CLASH = [
   ['ball', 'soccer'], ['happy', 'smile'], ['sad', 'cry'], ['strong', 'heavy'], ['room', 'floor'], ['room', 'bed'], ['room', 'wall'], ['house', 'apartment'],
   ['ship', 'boat'], ['train', 'subway'], ['walk', 'cross'], ['road', 'cross'], ['car', 'taxi'], ['car', 'drive'], ['bottle', 'water'], ['glass', 'water'], ['garden', 'flower'],
   ['hot', 'sick'], ['girl', 'friend'], ['window', 'curtain'], ['tennis', 'badminton'], ['bridge', 'river'],
+  ['morning', 'early'], ['evening', 'night'], ['study', 'read'], ['study', 'write'], ['ask', 'answer'], ['ask', 'speak'], ['answer', 'speak'], ['ask', 'think'], ['math', 'number'], ['art', 'draw'],
+  ['wake', 'morning'], ['sleep', 'night'], ['bed', 'sleep'], ['clean', 'wash'], ['listen', 'ear'], ['teacher', 'teach'], ['book', 'read'], ['color', 'art'],
 ];
 export const clashes = (en: string): string[] => CLASH.filter((c) => c.includes(en)).flat();
 
 const decks = Object.fromEntries(Object.entries(PACKS).map(([id, words]) => [id, makeDeck(words)]));
 
+/** 5~6학년은 마지막 두 문제에서 글자를 놓아 낱말을 써요. 여섯 글자까지만 내요 */
+const SPELL = 6;
+const mixLetters = (en: string) => {
+  let mixed = shuffle([...en]);
+  while (mixed.join('') === en) mixed = shuffle([...en]);
+  return mixed;
+};
+
 /** 한 판: 듣고 그림 고르기 4문제, 읽고 그림 고르기 3문제, 그림 보고 낱말 고르기 3문제. 두 판이면 20개를 모두 만나요. */
 export function wordRound(id: string): Question[] {
-  return decks[id](10).map((w, i): Question => {
+  const older = id.startsWith('56');
+  let list = decks[id](10);
+  if (older) {
+    const spell = list.filter((w) => w.en.length <= SPELL).slice(-2);
+    list = [...list.filter((w) => !spell.includes(w)), ...spell];
+  }
+  return list.map((w, i): Question => {
     const others = shuffle(PACKS[id].filter((x) => x.group === w.group && x !== w && !clashes(w.en).includes(x.en))).slice(0, 3);
     const q = { say: w.en, ko: w.ko, answer: w.en, choices: shuffle([w, ...others]).map((x) => x.en) };
+    if (older && i > 7) return { say: w.en, ko: w.ko, answer: w.en, choices: [], ask: '글자를 차례로 놓아 낱말을 써요', show: w.en, showPicture: true, listen: true, tiles: mixLetters(w.en) };
     if (i < 4) return { ...q, ask: '잘 듣고 그림을 골라요', pictures: true };
     if (i < 7) return { ...q, ask: '낱말을 읽고 그림을 골라요', show: w.en, pictures: true };
     return { ...q, ask: '그림에 맞는 낱말을 골라요', show: w.en, showPicture: true };

@@ -66,6 +66,13 @@ const where = (thing: string, place: string, en: string, ko: string): Line => ({
   en, ko, pic: `${thing}@${place}`, tricks: PLACE_NAMES.filter((x) => x !== place).map((x) => `${thing}@${x}`), ask: `Where is my ${thing}?`, askKo: '내 물건은 어디에 있어요?',
 });
 
+/** 까닭 말하기 */
+const why = (yes: boolean, thing: string, because: string, ko: string, becauseKo: string): Line => ({
+  en: `I ${yes ? '' : "don't "}like ${thing} because ${because}.`, ko: `나는 ${becauseKo} ${ko} ${yes ? '좋아해요' : '좋아하지 않아요'}`,
+  pic: `${thing.toLowerCase().split(' ').at(-1)}+${yes ? 'love' : 'no'}`,
+  ask: `Why ${yes ? 'do' : "don't"} you like ${thing.replace('my ', 'your ')}?`, askKo: `왜 ${ko} ${yes ? '좋아해요' : '좋아하지 않아요'}?`,
+});
+
 /** 단원마다 문장 10개 */
 export const TALK: Record<string, Line[]> = {
   '34-talk-hello': [
@@ -212,9 +219,35 @@ export const TALK: Record<string, Line[]> = {
     where('apple', 'in-basket', "It's in the basket.", '바구니 안에 있어요'),
     where('umbrella', 'by-door', "It's by the door.", '문 옆에 있어요'),
   ],
+  '56-talk-day': [
+    { en: 'I wake up at seven.', ko: '나는 일곱 시에 일어나요', pic: 'wake', ask: 'What time do you wake up?', askKo: '몇 시에 일어나요?', wrong: ['I wake up at school.', 'I go to bed at ten.'] },
+    { en: 'I eat breakfast at eight.', ko: '나는 여덟 시에 아침을 먹어요', pic: 'breakfast', ask: 'When do you eat breakfast?', askKo: '언제 아침을 먹어요?', wrong: ['I eat dinner at seven.', 'I eat bread and eggs.'] },
+    { en: 'I walk to school every day.', ko: '나는 날마다 학교에 걸어가요', pic: 'walk', ask: 'How do you go to school?', askKo: '학교에 어떻게 가요?', wrong: ['I go to school at eight.', 'I like my school.'] },
+    { en: 'I have lunch at school.', ko: '나는 학교에서 점심을 먹어요', pic: 'lunch', ask: 'Where do you have lunch?', askKo: '어디에서 점심을 먹어요?', wrong: ['I have lunch at twelve.', 'I have dinner at home.'] },
+    { en: 'I play soccer after school.', ko: '나는 학교가 끝나고 축구를 해요', pic: 'soccer', ask: 'What do you do after school?', askKo: '학교가 끝나고 무엇을 해요?', wrong: ['I wake up early.', 'I play soccer with Jun.'] },
+    { en: 'I do my homework at five.', ko: '나는 다섯 시에 숙제를 해요', pic: 'homework', ask: 'When do you do your homework?', askKo: '언제 숙제를 해요?', wrong: ['I do my homework at home.', 'I have dinner at six.'] },
+    { en: 'My father cooks dinner.', ko: '우리 아버지가 저녁을 요리해요', pic: 'dinner', ask: 'Who cooks dinner?', askKo: '누가 저녁을 요리해요?', wrong: ['We eat dinner at seven.', 'My mother is a teacher.'] },
+    { en: 'I read books in the evening.', ko: '나는 저녁에 책을 읽어요', pic: 'read', ask: 'What do you do in the evening?', askKo: '저녁에 무엇을 해요?', wrong: ['I eat breakfast at eight.', 'It is a good book.'] },
+    { en: 'I always wash my hands.', ko: '나는 언제나 손을 씻어요', pic: 'do-wash' },
+    { en: 'I go to bed at ten.', ko: '나는 열 시에 자요', pic: 'sleep', ask: 'What time do you go to bed?', askKo: '몇 시에 자요?', wrong: ['I wake up at seven.', 'I am very tired.'] },
+  ],
+  '56-talk-why': [
+    why(true, 'music', "it's fun", '음악을', '재미있어서'),
+    why(true, 'art', 'I like colors', '미술을', '색깔을 좋아해서'),
+    why(true, 'science', 'I love robots', '과학을', '로봇을 아주 좋아해서'),
+    why(true, 'math', "I'm good at it", '수학을', '잘해서'),
+    why(true, 'history', 'I like old things', '역사를', '오래된 것을 좋아해서'),
+    why(true, 'English', 'I want to travel', '영어를', '여행하고 싶어서'),
+    why(true, 'the library', "it's quiet", '도서관을', '조용해서'),
+    why(true, 'my school', 'I have many friends', '우리 학교를', '친구가 많아서'),
+    why(false, 'math', "it's difficult", '수학을', '어려워서'),
+    why(false, 'art', "I can't draw well", '미술을', '그림을 잘 못 그려서'),
+  ],
 };
 
 export const TALK_HOW: Record<string, string> = {
+  '56-talk-day': '날마다 하는 일을 묻고 답하는 말이에요. at 뒤에는 시각이 와요.',
+  '56-talk-why': '좋아하는 과목과 그 까닭을 묻고 답하는 말이에요. because 뒤에 까닭을 말해요.',
   '34-talk-hello': '만나고 헤어질 때 하는 말이에요.',
   '34-talk-what': '무엇인지 묻고 답하는 말이에요.',
   '34-talk-like': '좋아하는 것을 묻고 답하는 말이에요. 하트는 좋아하는 것, 엑스는 좋아하지 않는 것이에요.',
@@ -252,7 +285,7 @@ export function picturesFor(id: string, l: Line): string[] {
     return shuffle([l.pic, ...more, `${others[0].split('*')[0]}*${n}`]);
   }
   if (l.pic.includes('+') && id !== '34-talk-do') {
-    const yes = id === '34-talk-like' ? 'love' : 'yes';
+    const yes = ['34-talk-like', '56-talk-why'].includes(id) ? 'love' : 'yes';
     const [a, b] = others.map((x) => x.split('+')[0]);
     return shuffle([l.pic, `${thing}+${mark === 'no' ? yes : 'no'}`, `${a}+${mark}`, `${b}+${mark === 'no' ? yes : 'no'}`]);
   }
