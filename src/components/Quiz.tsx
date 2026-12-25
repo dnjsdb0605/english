@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Unit } from '../data/curriculum.ts';
 import { ROUNDS } from '../data/rounds.ts';
+import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { starsFor } from '../utils/progress.ts';
+import { Picture } from './Picture.tsx';
 import { Mark, SpeakerIcon, Star } from './icons.tsx';
 
 interface Props {
@@ -67,6 +69,35 @@ export function Quiz({ unit, onFinish }: Props) {
     </p>
   );
 
+  const words = PACKS[unit.id];
+  const meaning = (en: string) => words?.find((w) => w.en === en)?.ko;
+
+  if (!questions.length && words)
+    return (
+      <>
+        {back}
+        <section className="pack-head">
+          <div>
+            <h1>{unit.title}</h1>
+            <p>{round.how}</p>
+          </div>
+          <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
+        </section>
+        {noSound}
+        <ul className="cards">
+          {words.map((w) => (
+            <li key={w.en}>
+              <button type="button" className="card" onClick={() => say(w.en)}>
+                <Picture word={w.en} />
+                <span className="en" lang="en">{w.en}</span>
+                <span>{w.ko}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+
   if (!questions.length)
     return (
       <>
@@ -96,11 +127,14 @@ export function Quiz({ unit, onFinish }: Props) {
           {stars === 0 && <p>6문제를 맞히면 별을 받아요. 한 번 더 들어 봐요.</p>}
           {missed.length > 0 && (
             <>
-              <p>틀린 글자를 눌러서 다시 들어 봐요.</p>
+              <p>틀린 {words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
               <ul className="missed">
                 {missed.map((x) => (
                   <li key={x.answer}>
-                    <button type="button" className="en" lang="en" onClick={() => say(x.say)}>{x.show && `${x.show} `}{x.answer}</button>
+                    <button type="button" onClick={() => say(x.say)}>
+                      <span className="en" lang="en">{x.show && !x.ko && `${x.show} `}{x.answer}</span>
+                      {x.ko && <span className="ko">{x.ko}</span>}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -125,7 +159,9 @@ export function Quiz({ unit, onFinish }: Props) {
       </div>
       <h1 className="ask">{q.ask}</h1>
       <div className="prompt">
-        {q.show && <p className="show en" lang="en">{q.show}</p>}
+        {q.show && (q.showPicture
+          ? <Picture word={q.show} label={meaning(q.show)} />
+          : <p className={`show en ${q.ko ? 'word' : ''}`} lang="en">{q.show}</p>)}
         <button ref={listen} type="button" className="listen" onClick={() => say(q.say)}>
           <SpeakerIcon />{q.show ? '소리 듣기' : '다시 듣기'}
         </button>
@@ -135,8 +171,8 @@ export function Quiz({ unit, onFinish }: Props) {
           const state = !picked ? '' : c === q.answer ? 'right' : c === picked ? 'wrong' : 'rest';
           return (
             <li key={c}>
-              <button type="button" className={`choice en ${state}`} lang="en" disabled={!!picked} onClick={() => pick(c)}>
-                {c}
+              <button type="button" className={`choice en ${q.ko && !q.pictures ? 'word' : ''} ${state}`} lang="en" disabled={!!picked} onClick={() => pick(c)}>
+                {q.pictures ? <Picture word={c} label={meaning(c)} /> : c}
                 {(state === 'right' || state === 'wrong') && <Mark right={state === 'right'} />}
               </button>
             </li>
@@ -146,7 +182,9 @@ export function Quiz({ unit, onFinish }: Props) {
       {noSound}
       <div className="answer">
         <p role="status">
-          {picked && (right ? '맞았어요!' : <>정답: <span className="en" lang="en">{q.answer}</span>{!q.show && ' 다시 들어 봐요.'}</>)}
+          {picked && (right ? '맞았어요!' : '정답:')}
+          {picked && (q.ko || !right) && <> <span className="en" lang="en">{q.answer}</span> {q.ko}</>}
+          {picked && !right && !q.show && ' 다시 들어 봐요.'}
         </p>
         {picked && (
           <button ref={next} type="button" className="main-button" onClick={go}>

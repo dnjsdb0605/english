@@ -4,6 +4,12 @@ export interface Question {
   say: string;
   /** 크게 보여 줄 영어 (보고 고르기) */
   show?: string;
+  /** show를 글자 대신 그림으로 보여 줘요 */
+  showPicture?: boolean;
+  /** 보기를 글자 대신 그림으로 보여 줘요 */
+  pictures?: boolean;
+  /** 답의 우리말 뜻. 답을 고른 뒤에 보여 줘요 (낱말 문제) */
+  ko?: string;
   /** 문제 안내 */
   ask: string;
   answer: string;

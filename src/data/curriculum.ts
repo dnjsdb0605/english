@@ -44,7 +44,7 @@ export const UNITS: Unit[] = [
     ['blend', '함께 나는 소리 sh, ch, th', 'ship, chair, three'],
   ]),
   ...make('34', 'word', [
-    ['color', '색깔과 모양', 'red, blue, big'],
+    ['color', '색깔과 모양', 'red, blue, big', 'ready'],
     ['animal', '동물', 'dog, cat, rabbit'],
     ['food', '음식과 과일', 'apple, milk, bread'],
     ['class', '학용품과 교실', 'book, pencil, desk'],
