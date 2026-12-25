@@ -1,7 +1,9 @@
-// 진도는 이 기기(localStorage)에만 저장해요. 키와 형식은 바꾸지 않고 더하기만 해요.
+// 진도는 이 기기(localStorage)에 저장해요. 키와 형식은 바꾸지 않고 더하기만 해요.
+// 로그인하지 않은 진도는 english_v1, 로그인한 사람의 진도는 english_v1:<계정 번호>에 따로 둬요.
 import type { Grade } from '../data/curriculum.ts';
 
 const KEY = 'english_v1';
+const keyOf = (userId?: string) => (userId ? `${KEY}:${userId}` : KEY);
 
 export interface Progress {
   v: 1;
@@ -32,21 +34,41 @@ export function parse(raw: string | null): Progress {
   }
 }
 
-export function load(): Progress {
+export function load(userId?: string): Progress {
   try {
-    return parse(localStorage.getItem(KEY));
+    return parse(localStorage.getItem(keyOf(userId)));
   } catch {
     return blank();
   }
 }
 
-export function save(p: Progress): void {
+export function save(p: Progress, userId?: string): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(p));
+    localStorage.setItem(keyOf(userId), JSON.stringify(p));
   } catch {
     // 저장이 막힌 브라우저에서도 공부는 할 수 있어요.
   }
 }
+
+/** 로그아웃하면 그 사람의 진도를 이 기기에서 지워요. */
+export function drop(userId: string): void {
+  try {
+    localStorage.removeItem(keyOf(userId));
+  } catch {
+    // 저장이 막힌 브라우저예요.
+  }
+}
+
+const larger = (a: Record<string, number>, b: Record<string, number>) => {
+  const out = { ...a };
+  for (const [k, n] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, n);
+  return out;
+};
+
+/** 두 진도를 합쳐요. 별과 날짜별 문제 수는 큰 쪽, 고른 학년은 b의 것. 여러 번 합쳐도 결과가 같아요. */
+export const merge = (a: Progress, b: Progress): Progress => ({
+  ...a, ...b, stars: larger(a.stars, b.stars), days: larger(a.days, b.days),
+});
 
 /** 그 기기 시각으로 오늘 날짜 */
 export const dayKey = (d = new Date()): string => d.toLocaleDateString('sv-SE');

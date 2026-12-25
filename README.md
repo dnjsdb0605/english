@@ -25,7 +25,10 @@
 | `src/utils/deck.ts` | 섞기, 골고루 뽑기 |
 | `src/data/question.ts` | 고르기 문제 모양 |
 | `src/utils/speech.ts` | 영어 읽어 주기 `speak()`. 기기에 든 목소리만 써요 |
-| `src/utils/progress.ts` | 별·연속 출석 저장(localStorage `english_v1`), 한 판을 마치면 `finish()` |
+| `src/utils/progress.ts` | 별·연속 출석 저장(localStorage `english_v1`, 로그인한 사람은 `english_v1:계정번호`), 두 진도 합치기 `merge()`, 한 판을 마치면 `finish()` |
+| `src/utils/account.ts` | 구글 로그인과 서버(Supabase `english_progress` 표)에 읽고 쓰기 |
+| `src/utils/useProgress.ts` | 이 기기의 진도와 서버의 진도를 합치고 올리는 순서 |
+| `src/components/Account.tsx` | 맨 위 로그인 단추와 로그인 창 |
 | `src/App.tsx` | 머리, 주소(`#/`, `#/34/word`, `#/play/34-sound-abc`) |
 | `src/components/TraceScreen.tsx` | 따라 쓰기 틀 (묶음 고르기, 긋기, 결과) |
 | `src/components/Quiz.tsx` | 고르기 틀 (듣고 고르기, 보고 고르기) (시작, 10문제, 결과) |
@@ -49,7 +52,7 @@
 2. 요청한 범위의 파일만 고쳐요. `.github/`, OG 태그, `vite.config.ts`, `public/sound-test/`는 바꾸지 않아요.
 3. 안내는 초등학생이 읽을 수 있는 쉬운 존댓말로 써요. 영어는 `.en` 글꼴(Andika)로 보여 줘요.
 4. 버튼은 48px 이상, 그림은 이모지 대신 SVG로 그려요.
-5. 서버나 AI API를 쓰지 않아요. 학생 목소리나 이름을 바깥으로 보내지 않아요.
+5. AI API를 쓰지 않아요. 서버는 로그인한 사람의 진도를 저장할 때만 써요. 로그인하지 않으면 아무것도 보내지 않아요. 학생 목소리는 보내지 않아요. 저장하는 내용이 늘어나면 개인정보처리방침(`1you-home/privacy/`)도 함께 고쳐요.
 6. 문장과 이야기는 직접 지어요. 교과서나 노래 가사를 옮기지 않아요.
 
 ## 개발

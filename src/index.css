@@ -48,6 +48,25 @@ h1:focus { outline: none; }
 .brand img { flex: none; padding: 5px; border-radius: 50%; background: #fff; }
 .stats { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 20px; border-radius: 999px; background: #fff; color: var(--muted); font-size: 16px; }
 .stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.top-right { display: flex; align-items: center; gap: 10px; }
+.account { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 48px; min-height: 48px; padding: 4px 18px 4px 14px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; }
+.account svg { flex: none; width: 24px; height: 24px; }
+.account span { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account i { position: absolute; top: 3px; right: 3px; width: 13px; height: 13px; border: 2px solid #fff; border-radius: 50%; background: #C5281C; }
+.login { width: min(480px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: 28px; background: #fff; color: var(--ink); }
+.login::backdrop { background: rgb(20 26 40 / .55); }
+.login h2 { margin: 0 0 12px; font-size: 28px; font-weight: 900; line-height: 1.3; }
+.login p { margin: 0 0 12px; font-size: 18px; line-height: 1.6; }
+.login .small, .login small { color: var(--muted); font-size: 15px; }
+.login :focus-visible { outline-color: var(--ink); }
+.login-care { padding: 10px 16px; border-radius: 14px; background: #FFF3CD; }
+.login-alert { color: #B3261E; font-weight: 700; }
+.login-move { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-bottom: 16px; font-size: 17px; line-height: 1.45; }
+.login-move input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--deep); }
+.login-move small { display: block; }
+.login-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 10px; }
+.login-buttons .main-button { flex: 1 1 auto; }
+.login-buttons .back { min-height: 62px; padding: 0 24px; background: #EEF1F6; }
 .star { width: 22px; height: 22px; vertical-align: -4px; }
 .night .brand, .night .hello { color: #fff; }
 
@@ -262,6 +281,12 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .brand { gap: 8px; font-size: 19px; white-space: nowrap; }
   .stats { flex-wrap: nowrap; gap: 10px; padding: 6px 13px; font-size: 15px; white-space: nowrap; }
   .stats li:nth-child(2) { display: none; } /* 오늘 푼 문제는 버스가 알려 줘요 */
+  .top-right { gap: 8px; }
+  .account { justify-content: center; width: 48px; padding: 0; }
+  .account span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .login { padding: 22px 20px; }
+  .login h2 { font-size: 24px; }
+  .login p { font-size: 17px; }
   .hello { padding-top: 2px; }
   .hello p { font-size: 17px; }
   .grades { width: 100%; }
@@ -325,6 +350,12 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .trace-status { min-height: 0; font-size: 18px; }
   .trace-tools { justify-content: center; }
   .trace-tools .listen { padding: 8px 18px 8px 12px; }
+}
+@media (max-width: 480px) {
+  .stats li:first-child { display: none; } /* 연속 며칠인지는 로그인 창이 알려 줘요 */
+}
+@media (max-width: 400px) {
+  .brand-1you { display: none; }
 }
 @media (max-width: 360px) { .show.word { padding: 0 14px; font-size: 32px; } .prompt .listen { white-space: nowrap; padding-right: 14px; } .by-letter .card .en { font-size: 15px; } .brand { font-size: 17px; } .stats li:first-child { display: none; } .shop-text small { font-size: 14px; letter-spacing: -.03em; } .choice.word { padding: 8px 0; font-size: 19px; } .front .shop-art { width: 104px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

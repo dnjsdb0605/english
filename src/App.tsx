@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { STRANDS, UNITS } from './data/curriculum.ts';
 import type { Grade } from './data/curriculum.ts';
-import { dayKey, finish, load, save, streak } from './utils/progress.ts';
-import type { Progress } from './utils/progress.ts';
+import { dayKey, finish, streak } from './utils/progress.ts';
+import { useProgress } from './utils/useProgress.ts';
+import { Account } from './components/Account.tsx';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { StrandScreen } from './components/StrandScreen.tsx';
 import { Quiz } from './components/Quiz.tsx';
@@ -20,7 +21,7 @@ function readRoute() {
 }
 
 export default function App() {
-  const [progress, setProgress] = useState<Progress>(load);
+  const { user, progress, change, saveState, message, clearMessage, signOut } = useProgress();
   const [route, setRoute] = useState(readRoute);
   const main = useRef<HTMLElement>(null);
 
@@ -34,11 +35,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const keep = (next: Progress) => {
-    save(next);
-    setProgress(next);
-  };
-  const setGrade = (grade: Grade) => keep({ ...progress, grade });
+  const setGrade = (grade: Grade) => change((p) => ({ ...p, grade }));
 
   const Activity = route?.unit?.id === '34-sound-trace' ? TraceScreen : Quiz;
   const starCount = Object.values(progress.stars).reduce((a, b) => a + b, 0);
@@ -52,20 +49,23 @@ export default function App() {
       <header className="top">
         <a className="brand" href="#/">
           <img src="./icon.svg" alt="" width="36" height="36" />
-          1you 영어교실
+          <span><span className="brand-1you">1you </span>영어교실</span>
         </a>
+        <div className="top-right">
         <ul className="stats" aria-label="내 기록">
           <li>연속 <b>{streak(progress.days)}</b>일</li>
           <li>오늘 <b>{today}</b>문제</li>
           <li><Star on />별 <b>{starCount}</b>개</li>
         </ul>
+        <Account user={user} saveState={saveState} streak={streak(progress.days)} message={message} onClose={clearMessage} onSignOut={signOut} />
+        </div>
       </header>
       <main ref={main} tabIndex={-1}>
         {route?.unit ? (
           <Activity
             key={route.unit.id}
             unit={route.unit}
-            onFinish={(correct, solved) => keep(finish(progress, route.unit.id, correct, solved))}
+            onFinish={(correct, solved) => change((p) => finish(p, route.unit.id, correct, solved), true)}
           />
         ) : route ? (
           <StrandScreen grade={route.grade} strand={route.strand} stars={progress.stars} />
@@ -74,7 +74,7 @@ export default function App() {
         )}
       </main>
       <footer>
-        <p>기록은 이 기기에만 저장돼요.</p>
+        <p>{user ? '기록은 내 계정에 저장돼요.' : '기록은 이 기기에만 저장돼요. 로그인하면 다른 기기에서도 이어서 해요.'}</p>
         <p>만든 사람 <a href="https://www.1you.kr/">1you</a></p>
       </footer>
     </div>
