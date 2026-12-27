@@ -162,6 +162,20 @@ export const PACKS: Record<string, Word[]> = {
     ...make('look', [['fresh', '신선한'], ['safe', '안전한'], ['warm', '따뜻한'], ['dry', '마른'], ['full', '배부른']]),
     ...make('act', [['exercise', '운동하다'], ['touch', '만지다'], ['smell', '냄새 맡다'], ['taste', '맛보다'], ['cut', '자르다'], ['break', '깨다']]),
   ],
+  '56-word-job': [
+    ...make('people', [
+      ['singer', '가수'], ['dancer', '무용수'], ['driver', '운전사'], ['writer', '작가'], ['painter', '화가'], ['farmer', '농부'], ['baker', '제빵사'],
+      ['player', '선수'], ['model', '모델'], ['staff', '직원'], ['scientist', '과학자'], ['firefighter', '소방관'], ['hero', '영웅'],
+    ]),
+    ...make('thing', [['job', '직업'], ['company', '회사'], ['dream', '꿈'], ['future', '미래'], ['medal', '메달'], ['space', '우주'], ['helmet', '안전모']]),
+  ],
+  '56-word-look': [
+    ...make('look', [
+      ['tall', '키가 큰'], ['young', '어린, 젊은'], ['pretty', '예쁜'], ['rich', '부유한'], ['kind', '친절한'], ['brave', '용감한'], ['clever', '똑똑한'],
+      ['shy', '수줍은'], ['lazy', '게으른'], ['honest', '정직한'], ['funny', '재미있는'], ['cool', '멋진'], ['mad', '몹시 화난'], ['sorry', '미안한'],
+    ]),
+    ...make('people', [['man', '남자'], ['woman', '여자'], ['gentleman', '신사'], ['lady', '숙녀'], ['child', '어린이'], ['people', '사람들']]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -195,6 +209,7 @@ export const CLASH = [
   ['hot', 'sick'], ['girl', 'friend'], ['window', 'curtain'], ['tennis', 'badminton'], ['bridge', 'river'],
   ['morning', 'early'], ['evening', 'night'], ['study', 'read'], ['study', 'write'], ['ask', 'answer'], ['ask', 'speak'], ['answer', 'speak'], ['ask', 'think'], ['math', 'number'], ['art', 'draw'],
   ['food', 'fruit'], ['food', 'vegetable'], ['food', 'meat'],
+  ['dream', 'future'], ['job', 'company'], ['man', 'gentleman'], ['woman', 'lady'], ['honest', 'sorry'],
   ['buy', 'sell'], ['buy', 'pay'], ['sale', 'cheap'], ['cost', 'cheap'], ['sale', 'cost'], ['cost', 'size'], ['wear', 'change'], ['bill', 'cost'],
   ['beach', 'sand'], ['country', 'world'], ['trip', 'holiday'], ['travel', 'arrive'], ['travel', 'plan'],
   ['street', 'city'], ['street', 'corner'], ['street', 'road'], ['near', 'front'], ['camp', 'tent'], ['movie', 'show'], ['race', 'run'], ['paint', 'picture'],

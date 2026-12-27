@@ -8,6 +8,7 @@ import { MID } from '../data/mid.ts';
 import { answerOf, TALK } from '../data/talk.ts';
 import { TEXTS } from '../data/text.ts';
 import { marked, TONE } from '../data/tone.ts';
+import { MARK } from '../data/mark.ts';
 import { STRESS } from '../data/stress.ts';
 import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
@@ -90,7 +91,8 @@ export function Quiz({ unit, onFinish }: Props) {
   const words = PACKS[unit.id] ?? FIRST[unit.id] ?? MID[unit.id] ?? CHUNK[unit.id] ?? STRESS[unit.id];
   const talk = TALK[unit.id];
   const text = TEXTS[unit.id];
-  const tone = TONE[unit.id];
+  // 문장 카드로 보여 주는 소리 단원: 억양은 화살표를 붙이고, 문장 부호는 문장 그대로 보여 줘요
+  const tone = TONE[unit.id]?.map((l) => ({ ...l, text: marked(l) })) ?? MARK[unit.id]?.map((l) => ({ ...l, text: l.en }));
   const byLetter = !PACKS[unit.id]; // 소리 단원은 배우는 글자(group)를 눈에 띄게 보여 줘요
   const meaning = (en: string) => words?.find((w) => w.en === en)?.ko ?? talk?.find((l) => l.pic === en)?.ko ?? text?.pages.find((p) => p.pic === en)?.ko ?? tone?.find((l) => l.pic === en)?.ko;
 
@@ -154,7 +156,7 @@ export function Quiz({ unit, onFinish }: Props) {
               <button type="button" className="card" onClick={() => say(l.en)}>
                 <Picture word={l.pic} />
                 <span className="line-text">
-                  <span className="en" lang="en">{marked(l)}</span>
+                  <span className="en" lang="en">{l.text}</span>
                   <span>{l.ko}</span>
                 </span>
               </button>
@@ -248,12 +250,12 @@ export function Quiz({ unit, onFinish }: Props) {
         <p><b>{at + 1}</b> / {questions.length}</p>
       </div>
       <h1 className="ask">{q.ask}</h1>
-      <div className={beat ? 'prompt beat' : 'prompt'}>
+      <div className={beat ? 'prompt beat' : q.fill ? 'prompt fill' : 'prompt'}>
         {q.show && (q.showPicture
           ? <Picture word={q.show} label={meaning(q.show)} />
           : <p className={`show en ${q.ko ? 'word' : ''}`} lang="en">
               {q.show.includes('_')
-                ? <Split text={q.show} at={q.show.indexOf('_')}><span className={q.answer.length > 1 ? 'blank wide' : 'blank'}>{picked ? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span></Split>
+                ? <Split text={q.show} at={q.show.indexOf('_')}><span className={(q.fill ?? q.answer).length > 1 ? 'blank wide' : 'blank'}>{picked ? q.fill ?? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span></Split>
                 : q.show}
             </p>)}
         <button ref={listen} type="button" className={q.show ? 'listen' : 'listen big'} onClick={() => say(q.say)}>

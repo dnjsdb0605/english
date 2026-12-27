@@ -19,6 +19,8 @@ export interface Question {
   /** 문제 안내 */
   ask: string;
   answer: string;
+  /** 빈칸에 answer 대신 채워 보여 줄 글자 (문장 부호) */
+  fill?: string;
   /** 고른 뒤에 들려줄 소리. 없으면 say를 다시 들려줘요 */
   after?: string;
   /** 글자 놓기: 놓을 글자들. answer에 빈칸이 있으면 낱말을 놓아 문장을 만들어요. 이것이 있으면 choices는 비워 둬요 */

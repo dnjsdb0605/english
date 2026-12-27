@@ -588,3 +588,6 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .build.spell .slot, .build.spell .tile { width: min(60px, 12.6vw); height: 66px; border-radius: 14px; font-size: 36px; }
 }
 @media (max-width: 480px) { .prompt.beat { flex-direction: column; } .prompt.beat .show { font-size: min(40px, 10vw); white-space: nowrap; } }
+/* 문장 부호 단원: 긴 문장은 줄을 바꾸고 듣기 단추를 아래에 놓아요 */
+.prompt.fill { flex-direction: column; }
+.prompt.fill .show { max-width: 100%; padding: 6px 28px; font-size: clamp(26px, 4vw, 40px); white-space: normal; }

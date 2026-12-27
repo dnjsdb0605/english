@@ -81,7 +81,7 @@ export const UNITS: Unit[] = [
   ...make('56', 'sound', [
     ['stress', '낱말에서 세게 읽는 곳', 'banana, tomato', 'ready'],
     ['tone', '묻는 문장과 답하는 문장의 억양', 'Are you ready?', 'ready'],
-    ['mark', '대문자와 문장 부호 바르게 쓰기', 'A a . , ?'],
+    ['mark', '대문자와 문장 부호 바르게 쓰기', 'A a . , ?', 'ready'],
   ]),
   ...make('56', 'word', [
     ['day', '하루 일과', 'morning, breakfast, sleep', 'ready'],
@@ -91,8 +91,8 @@ export const UNITS: Unit[] = [
     ['shop', '물건 사기', 'buy, money, size', 'ready'],
     ['travel', '여행', 'trip, beach, travel', 'ready'],
     ['health', '건강', 'exercise, fresh, fruit', 'ready'],
-    ['job', '직업', 'nurse, cook, pilot'],
-    ['look', '생김새와 성격', 'tall, kind, brave'],
+    ['job', '직업', 'singer, baker, scientist', 'ready'],
+    ['look', '생김새와 성격', 'tall, kind, brave', 'ready'],
     ['season', '계절과 행사', 'spring, winter, party'],
     ['earth', '환경과 자연', 'earth, forest, river'],
     ['digital', '디지털 생활', 'computer, robot, video'],
@@ -105,7 +105,7 @@ export const UNITS: Unit[] = [
     ['shop', '물건 사기', 'How much is it?', 'ready'],
     ['past', '지난 일 말하기', 'I visited my aunt.', 'ready'],
     ['sick', '아픈 곳 말하기', "What's wrong?", 'ready'],
-    ['dream', '장래 희망 말하기', 'I want to be a pilot.'],
+    ['dream', '장래 희망 말하기', 'I want to be a pilot.', 'ready'],
     ['look', '생김새 말하고 견주기', 'She has long hair.'],
     ['plan', '계획 말하기', 'I will visit New York.'],
     ['date', '날짜 말하고 초대하기', 'When is your birthday?'],

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Unit } from '../data/curriculum.ts';
+import { NAMES } from '../data/mark.ts';
 import { answersOf } from '../data/sheets.ts';
 import type { Item, Section, Sheet } from '../data/sheets.ts';
 import { PICTURES } from '../data/pictures.ts';
@@ -201,7 +202,7 @@ export function Papers({ unit, sheet, no, answers }: { unit: Unit; sheet: Sheet;
           {solved.map(({ s, at, list }, i) => (
             <div key={i} className="p-act p-answers">
               <h2>{at}. {s.ask}</h2>
-              <ol className={list.some((x) => x.length > 34) ? 'one' : list.some((x) => x.length > 24) ? 'wide' : list.some((x) => x.length > 12 || (x.length > 7 && /[–↗↘]/.test(x))) ? 'long' : ''}>{list.map((x, k) => <li key={k}><i>{k + 1}</i><b className="en" lang="en">{x}</b></li>)}</ol>
+              <ol className={list.some((x) => x.length > 34) ? 'one' : list.some((x) => x.length > 24) ? 'wide' : list.some((x) => x.length > 12 || (x.length > 7 && /[–↗↘]/.test(x))) ? 'long' : ''}>{list.map((x, k) => <li key={k}><i>{k + 1}</i><b className="en" lang="en">{NAMES[x] ?? x}</b></li>)}</ol>
             </div>
           ))}
         </Page>

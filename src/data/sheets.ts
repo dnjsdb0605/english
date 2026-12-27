@@ -7,6 +7,7 @@ import { matchRound } from './match.ts';
 import type { Card } from './match.ts';
 import { MID } from './mid.ts';
 import { DOWN, TONE, TONE_ID, toneOf, UP } from './tone.ts';
+import { blanked, MARK, MARK_ID, markOf, marksFor, twoWrong } from './mark.ts';
 import { partsOf, sameBeat, shapesOf, STRESS, STRESS_ID, stressed } from './stress.ts';
 import { buildable, mixWords, repliesFor, statementsFor, TALK } from './talk.ts';
 import { TEXTS } from './text.ts';
@@ -249,6 +250,19 @@ function tone(): Sheet {
   ];
 }
 
+/** 문장 부호: 빈칸에 부호 쓰기, 바른 문장 찾기, 틀린 곳 고쳐 쓰기, 따라 쓰기 */
+function mark(): Sheet {
+  const all = MARK[MARK_ID];
+  const copy = (from: number): Section[] => [{ kind: 'copy', ask: '대문자와 문장 부호를 살펴보며 따라 써요', words: all.slice(from, from + 6), again: true }];
+  return [
+    [{ kind: 'write', wide: true, ask: '빈칸에 알맞은 문장 부호( . ? , )를 써요', items: some(all, 8).map((l) => ({ pic: l.pic, text: blanked(l), answer: markOf(l) })) }],
+    [{ kind: 'circle', wide: true, ask: '바르게 쓴 문장에 ○표 해요', items: some(all, 6).map((l) => ({ pic: l.pic, choices: marksFor(l), answer: l.en })) }],
+    [{ kind: 'build', ask: '틀린 곳이 두 군데 있어요. 바르게 고쳐 써요', items: some(all, 5).map((l) => ({ pic: l.pic, ko: l.ko, words: [twoWrong(l)], answer: l.en })) }],
+    copy(0),
+    copy(6),
+  ];
+}
+
 function talk(id: string): Sheet {
   const wide = id.startsWith('56');
   const all = shuffle(TALK[id]);
@@ -310,6 +324,7 @@ export const SHEETS: Record<string, (pack: string) => Sheet> = {
   '34-sound-blend': () => blend('34-sound-blend'),
   [STRESS_ID]: stress,
   [TONE_ID]: tone,
+  [MARK_ID]: mark,
   ...Object.fromEntries(Object.keys(PACKS).map((id) => [id, () => word(id)])),
   ...Object.fromEntries(Object.keys(TALK).map((id) => [id, () => talk(id)])),
   ...Object.fromEntries(Object.keys(TEXTS).map((id) => [id, () => text(id)])),
