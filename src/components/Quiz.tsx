@@ -14,6 +14,7 @@ import { STRESS } from '../data/stress.ts';
 import { PACKS } from '../data/words.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
+import { shuffle } from '../utils/deck.ts';
 import { starsFor } from '../utils/progress.ts';
 import { Picture } from './Picture.tsx';
 import { Passage, PassageBox } from './Passage.tsx';
@@ -41,6 +42,8 @@ export function Quiz({ unit, onFinish }: Props) {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [at, setAt] = useState(0);
   const [picks, setPicks] = useState<string[]>([]);
+  /** 틀린 문제만 다시 푸는 중인가. 이때는 별과 기록을 바꾸지 않아요 */
+  const [again, setAgain] = useState(false);
   const [silent, setSilent] = useState(false);
   const listen = useRef<HTMLButtonElement>(null);
   const next = useRef<HTMLButtonElement>(null);
@@ -60,7 +63,17 @@ export function Quiz({ unit, onFinish }: Props) {
   const say = (text: string) => speak(text, (ok) => setSilent(!ok));
 
   const start = () => {
-    const list = round.make();
+    setAgain(false);
+    play(round.make());
+  };
+
+  /** 틀린 문제만 순서와 보기를 섞어 다시 풀어요. 두 갈래 보기와 강세 보기는 차례를 그대로 둬요 */
+  const retry = (missed: Question[]) => {
+    setAgain(true);
+    play(shuffle(missed).map((x) => (x.choices.length > 2 && !x.choices.some((c) => c.includes('·')) ? { ...x, choices: shuffle(x.choices) } : x)));
+  };
+
+  const play = (list: Question[]) => {
     setQuestions(list);
     setAt(0);
     setPicks([]);
@@ -72,7 +85,7 @@ export function Quiz({ unit, onFinish }: Props) {
     const all = [...picks, choice];
     setPicks(all);
     if (q.show || choice !== q.answer) say(q.after ?? q.say);
-    if (all.length === questions.length) onFinish(all.filter((x, i) => x === questions[i].answer).length, all.length);
+    if (!again && all.length === questions.length) onFinish(all.filter((x, i) => x === questions[i].answer).length, all.length);
   };
 
   const go = () => {
@@ -223,11 +236,12 @@ export function Quiz({ unit, onFinish }: Props) {
         {back}
         <section className="quiz-end">
           <Ride marks={marks} total={questions.length} />
-          <div className="big-stars" role="img" aria-label={`별 3개 가운데 ${stars}개`}>
+          {!again && <div className="big-stars" role="img" aria-label={`별 3개 가운데 ${stars}개`}>
             {[1, 2, 3].map((i) => <Star key={i} on={i <= stars} />)}
-          </div>
-          <h1 ref={title} tabIndex={-1}>{questions.length}문제 가운데 {correct}문제를 맞혔어요</h1>
-          {stars === 0 && <p>6문제를 맞히면 별을 받아요. 한 번 더 들어 봐요.</p>}
+          </div>}
+          <h1 ref={title} tabIndex={-1}>{again ? '다시 푼 ' : ''}{questions.length}문제 가운데 {correct}문제를 맞혔어요</h1>
+          {again && !missed.length && <p>틀린 문제를 모두 다시 맞혔어요. 정말 잘했어요!</p>}
+          {!again && stars === 0 && <p>6문제를 맞히면 별을 받아요. 한 번 더 들어 봐요.</p>}
           {missed.length > 0 && (
             <>
               <p>틀린 {talk || text || tone || passage ? '문장을' : words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
@@ -245,7 +259,8 @@ export function Quiz({ unit, onFinish }: Props) {
             </>
           )}
           <div className="end-buttons">
-            <button type="button" className="main-button" onClick={start}>한 번 더</button>
+            {missed.length > 0 && <button type="button" className="main-button" onClick={() => retry(missed)}>틀린 문제 다시 풀기</button>}
+            <button type="button" className={missed.length ? 'back' : 'main-button'} onClick={start}>{again ? '새 문제 풀기' : '한 번 더'}</button>
             <a className="back" href={list}>다른 단원 보기</a>
           </div>
         </section>

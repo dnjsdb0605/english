@@ -689,3 +689,12 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .g-plan p { display: flex; align-items: baseline; gap: calc(var(--mm) * 4); margin: 0 0 calc(var(--mm) * 2); }
 .g-plan b { font-size: calc(var(--mm) * 6.4); }
 .g-plan p span { margin-left: auto; padding-right: calc(var(--mm) * 34); border-bottom: 1px solid #1B2433; color: #4A5568; font-size: calc(var(--mm) * 3.8); }
+
+/* 낱말 카드 */
+.faces { justify-self: start; }
+.w-cards li { flex-direction: column; gap: calc(var(--mm) * 1); }
+.w-cards .picture { width: calc(var(--mm) * 36); margin: 0; }
+.w-cards.picture-only .picture { width: calc(var(--mm) * 50); }
+.w-cards b { font-size: calc(var(--mm) * 9); font-weight: 700; line-height: 1.15; }
+.w-cards small { font-size: calc(var(--mm) * 4.2); }
+.w-cards.word b { font-size: calc(var(--mm) * 14); }
