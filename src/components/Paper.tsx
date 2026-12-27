@@ -21,7 +21,7 @@ function starts(strokes: Pt[][]): Pt[] {
 /** 따라 쓰는 줄의 너비. 긴 문장이 있으면 끝에 여백이 남게 넓혀요 */
 const copyWidth = (words: { en: string }[]) => Math.max(1100, ...words.map((w) => [...w.en].reduce((sum, c) => sum + glyph(c).width + 1, 40)));
 
-function Rules({ width, texts }: { width: number; texts: { text: string; at: number; model?: boolean }[] }) {
+export function Rules({ width, texts }: { width: number; texts: { text: string; at: number; model?: boolean }[] }) {
   return (
     <svg className="rules" viewBox={`0 12 ${width} 106`} aria-hidden="true">
       {[20, 50, 80, 110].map((y) => <path key={y} className={y === 80 ? 'base' : ''} d={`M0 ${y}H${width}`} />)}
@@ -178,7 +178,7 @@ function Activity({ s }: { s: Section }) {
   );
 }
 
-function Page({ title, right, foot, children }: { title: string; right: ReactNode; foot: string; children: ReactNode }) {
+export function Page({ title, right, foot, children }: { title: string; right: ReactNode; foot: string; children: ReactNode }) {
   return (
     <section className="paper" aria-label={foot}>
       <div className="p-in">

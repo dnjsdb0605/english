@@ -1,5 +1,6 @@
 import { GRADES, STRANDS, unitsOf } from '../data/curriculum.ts';
 import type { Grade, Strand } from '../data/curriculum.ts';
+import { GROUPS } from '../data/group.ts';
 import { PrintIcon, Star } from './icons.tsx';
 import { Shop, UnitArt } from './street.tsx';
 
@@ -50,6 +51,14 @@ export function StrandScreen({ grade, strand, stars }: Props) {
           <h2><PrintIcon />인쇄해서 푸는 학습지</h2>
           <ul>
             {ready.map((u) => <li key={u.id}><a href={`#/sheet/${u.id}`}>{u.title}</a></li>)}
+          </ul>
+        </section>
+      )}
+      {strand === 'talk' && (
+        <section className="soon print-list">
+          <h2><PrintIcon />짝·모둠 활동 카드 (선생님용)</h2>
+          <ul>
+            {GROUPS.filter((x) => x.grade === grade).map((x) => <li key={x.id}><a href={`#/cards/${x.id}`}>{x.title} · {x.who}</a></li>)}
           </ul>
         </section>
       )}
