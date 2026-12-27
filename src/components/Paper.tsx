@@ -83,16 +83,27 @@ function Activity({ s }: { s: Section }) {
         ))}
       </ul>
     );
+  if (s.kind === 'own')
+    return (
+      <div className="p-own">
+        <ul className="en" lang="en">{s.bank.map((b) => <li key={b.text}><b>{b.text}</b>{b.words.length > 0 && <span>{b.words.join(' · ')}</span>}</li>)}</ul>
+        <b className="en p-own-title" lang="en">{s.title}</b>
+        {s.bank.map((b) => <Rules key={b.text} width={1100} texts={[]} />)}
+      </div>
+    );
   if (s.kind === 'read')
     return (
-      <ol className="p-read">
+      <>
+      {s.head && <p className="p-doc"><span>{s.head.label}</span><b className="en" lang="en">{s.head.title}</b>{s.head.from && <i className="en" lang="en">From {s.head.from}</i>}</p>}
+      <ol className={s.head ? 'p-read p-one' : 'p-read'}>
         {s.pages.map((p, i) => (
           <li key={i}>
             <Picture word={p.pic} />
-            <span><b className="en" lang="en">{p.en}</b><small>{p.ko}</small></span>
+            <span><b className="en" lang="en">{p.en}</b>{p.ko && <small>{p.ko}</small>}</span>
           </li>
         ))}
       </ol>
+      </>
     );
   if (s.kind === 'number')
     return (

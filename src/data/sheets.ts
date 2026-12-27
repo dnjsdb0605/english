@@ -8,6 +8,7 @@ import type { Card } from './match.ts';
 import { MID } from './mid.ts';
 import { DOWN, TONE, TONE_ID, toneOf, UP } from './tone.ts';
 import { blanked, MARK, MARK_ID, markOf, marksFor, twoWrong } from './mark.ts';
+import { fillLine, hole, OTHER, READINGS, SAME, WRITINGS } from './passage.ts';
 import { partsOf, sameBeat, shapesOf, STRESS, STRESS_ID, stressed } from './stress.ts';
 import { buildable, mixWords, repliesFor, statementsFor, TALK } from './talk.ts';
 import { TEXTS } from './text.ts';
@@ -38,7 +39,9 @@ export type Section =
   /** 낱말이나 문장 따라 쓰기. again이면 아래에 빈 줄이 한 줄 더 있어요 */
   | { kind: 'copy'; ask: string; words: { en: string; ko: string; pic?: string }[]; again?: boolean }
   /** 그림과 함께 읽는 글 */
-  | { kind: 'read'; ask: string; pages: { pic: string; en: string; ko: string }[] }
+  | { kind: 'read'; ask: string; /** 글의 갈래와 제목, 보낸 사람 (5~6학년) */ head?: { label: string; title: string; from?: string }; pages: { pic: string; en: string; ko: string }[] }
+  /** 예시문의 말을 바꾸어 내 글 쓰기. bank는 줄마다 골라 쓸 말이에요 */
+  | { kind: 'own'; ask: string; title: string; bank: { text: string; words: string[] }[] }
   /** 알파벳 따라 쓰기 */
   | { kind: 'letters'; ask: string; letters: string[] }
   /** 오려서 쓰는 카드 */
@@ -263,6 +266,45 @@ function mark(): Sheet {
   ];
 }
 
+/** 읽기: 글 읽기, 답하기, 같은지 다른지와 빈칸, 차례, 따라 쓰기 */
+function reading(id: string): Sheet {
+  const t = READINGS[id];
+  const { label, title, from } = t;
+  const copy = (list: typeof t.lines): Section[] => [{ kind: 'copy', ask: '흐린 문장을 따라 쓰고, 아래에 한 번 더 써요', words: list, again: true }];
+  let mixed = shuffle(t.lines);
+  while (mixed.every((l, i) => l === t.lines[i])) mixed = shuffle(t.lines);
+  return [
+    [{ kind: 'read', ask: '제목과 그림을 먼저 보고, 글을 소리 내어 읽어요', head: { label, title, from }, pages: t.lines.map((l) => ({ ...l, ko: '' })) }],
+    [{ kind: 'circle', wide: true, ask: '글을 다시 읽고, 알맞은 대답에 ○표 해요', items: shuffle(t.asks).map((a) => ({ pic: t.lines[a.at].pic, text: a.q, choices: shuffle([a.answer, ...a.wrong]), answer: a.answer })) }],
+    [
+      { kind: 'circle', wide: true, ask: '글과 같은지 다른지 ○표 해요', items: shuffle(t.facts).map((f) => ({ text: f.en, choices: [SAME, OTHER], answer: f.same ? SAME : OTHER })) },
+      { kind: 'write', wide: true, ask: '글에서 낱말을 찾아 빈칸에 써요', items: shuffle(t.gaps).map((g) => ({ pic: t.lines[g.at].pic, text: hole(t.lines[g.at].en, g.word), answer: g.word })) },
+    ],
+    ...(t.steps ? [[{ kind: 'number', ask: '일이 일어난 차례대로 1부터 8까지 번호를 써요', items: mixed.map((l) => ({ pic: l.pic, answer: String(t.lines.indexOf(l) + 1) })) } satisfies Section]] : []),
+    copy(t.lines.slice(0, 4)),
+    copy(t.lines.slice(4)),
+  ];
+}
+
+/** 쓰기: 예시문 읽기, 빈칸에 들어갈 말, 문장 만들기, 따라 쓰기, 내 글 쓰기 */
+function writing(id: string): Sheet {
+  const t = WRITINGS[id];
+  const model = t.lines.map((l) => fillLine(l));
+  return [
+    [{ kind: 'read', ask: '예시문을 소리 내어 읽어요', head: { label: t.label, title: t.title }, pages: model }],
+    [{
+      kind: 'circle', wide: true, ask: '그림에 맞게 빈칸에 들어갈 말에 ○표 해요',
+      items: some(t.lines.filter((l) => l.slots), 5).map((l) => {
+        const n = Math.floor(Math.random() * l.slots!.length);
+        return { pic: l.slots![n][2], ko: l.slots![n][1], text: l.en.replace('{}', '____'), choices: shuffle([l.slots![n], ...some(l.slots!.filter((_, i) => i !== n), 2)]).map((s) => s[0]), answer: l.slots![n][0] };
+      }),
+    }],
+    [{ kind: 'build', ask: '낱말을 차례로 놓아 문장을 써요', items: some(model.filter((l) => l.en.split(' ').length > 2), 5).map((l) => ({ pic: l.pic, ko: l.ko, words: mixWords(l.en), answer: l.en })) }],
+    [{ kind: 'copy', ask: '예시문을 따라 써요', words: model, again: true }],
+    [{ kind: 'own', ask: `말을 바꾸어 나의 ${t.label}${/[가-힣]$/.test(t.label) && (t.label.charCodeAt(t.label.length - 1) - 0xac00) % 28 ? '을' : '를'} 써요`, title: t.title, bank: t.lines.map((l) => ({ text: l.en.replace('{}', '____'), words: (l.slots ?? []).map((s) => s[0]) })) }],
+  ];
+}
+
 function talk(id: string): Sheet {
   const wide = id.startsWith('56');
   const all = shuffle(TALK[id]);
@@ -328,6 +370,8 @@ export const SHEETS: Record<string, (pack: string) => Sheet> = {
   ...Object.fromEntries(Object.keys(PACKS).map((id) => [id, () => word(id)])),
   ...Object.fromEntries(Object.keys(TALK).map((id) => [id, () => talk(id)])),
   ...Object.fromEntries(Object.keys(TEXTS).map((id) => [id, () => text(id)])),
+  ...Object.fromEntries(Object.keys(READINGS).map((id) => [id, () => reading(id)])),
+  ...Object.fromEntries(Object.keys(WRITINGS).map((id) => [id, () => writing(id)])),
   '34-word-match': cards,
 };
 

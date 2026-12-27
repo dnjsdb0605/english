@@ -8,6 +8,7 @@ import { TEXT_HOW, textRound, TEXTS } from './text.ts';
 import { STRESS_ID, stressRound } from './stress.ts';
 import { TONE_ID, toneRound } from './tone.ts';
 import { MARK_ID, markRound } from './mark.ts';
+import { PASSAGE_HOW, READINGS, readingRound, WRITINGS, writingRound } from './passage.ts';
 import { PACKS, wordRound } from './words.ts';
 import type { Question } from './question.ts';
 
@@ -37,6 +38,8 @@ export const ROUNDS: Record<string, { how: string; make: () => Question[] }> = {
       { how: `${TALK_HOW[id]} 카드를 눌러 들어 보고 따라 말해요. 문제는 한 판에 10개가 나와요.`, make: () => talkRound(id) },
     ]),
   ),
+  ...Object.fromEntries(Object.keys(READINGS).map((id) => [id, { how: PASSAGE_HOW.read, make: () => readingRound(id) }])),
+  ...Object.fromEntries(Object.keys(WRITINGS).map((id) => [id, { how: PASSAGE_HOW.write, make: () => writingRound(id) }])),
   ...Object.fromEntries(Object.entries(TEXTS).map(([id, t]) => [id, { how: TEXT_HOW[t.kind], make: () => textRound(id) }])),
   ...Object.fromEntries(
     Object.keys(PACKS).map((id) => [

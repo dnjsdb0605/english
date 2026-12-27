@@ -591,3 +591,59 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 /* 문장 부호 단원: 긴 문장은 줄을 바꾸고 듣기 단추를 아래에 놓아요 */
 .prompt.fill { flex-direction: column; }
 .prompt.fill .show { max-width: 100%; padding: 6px 28px; font-size: clamp(26px, 4vw, 40px); white-space: normal; }
+
+/* 5~6학년 글 단원: 한 장짜리 글과 내 글 만들기 */
+.doc { padding: 24px 28px 28px; border-top: 14px solid var(--deep); border-radius: 28px; background: #fff; box-shadow: 0 8px 0 var(--edge); }
+.doc header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 14px; }
+.doc header span { padding: 4px 16px; border-radius: 99px; background: var(--z); font-size: 18px; font-weight: 700; }
+.doc header h2 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); }
+.doc .read-bar { display: flex; flex-wrap: wrap; gap: 12px; }
+.doc .back { background: var(--z); }
+.doc .lines .card { width: 100%; background: transparent; box-shadow: none; border: 2px solid var(--z); }
+.doc .lines .card .picture { width: 84px; }
+.doc .lines .card.now { background: var(--z); }
+.doc .own { grid-template-columns: 1fr; }
+.doc .own li { flex-direction: column; gap: 8px; padding-bottom: 10px; }
+.doc mark { padding: 0 .2em; border-radius: .3em; background: #FFE27A; color: inherit; }
+.slots-row { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 12px; }
+.swap { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 18px; border: 2px solid var(--deep); border-radius: 16px; background: #fff; color: var(--ink); font-size: 20px; font-weight: 700; }
+.swap small { font-size: 15px; font-weight: 500; }
+.swap[aria-pressed='true'] { background: #FFE27A; }
+.doc .from { margin: 16px 0 0; font-size: 22px; font-weight: 700; text-align: right; }
+.passage { max-width: 880px; margin: 0 auto 18px; padding: 10px 20px; border-radius: 20px; background: #fff; }
+.passage summary { min-height: 32px; font-weight: 700; cursor: pointer; }
+.passage p { margin: 6px 0; font-size: 19px; line-height: 1.55; }
+.hint-ko { margin: -8px 0 16px; font-size: 24px; font-weight: 700; text-align: center; }
+.line .blank { width: auto; min-width: 3em; padding: 0 .2em; border-bottom: 3px solid var(--deep); border-radius: .2em .2em 0 0; }
+@media (max-width: 700px) {
+  .doc { padding: 16px 14px 20px; }
+  .doc .lines .card { padding: 10px; }
+  .doc .lines .card .picture { width: 64px; }
+  .slots-row { padding-left: 0; }
+  .swap { padding: 4px 14px; font-size: 18px; }
+  .passage summary { min-height: 48px; line-height: 48px; }
+  .passage { padding: 0 16px; }
+  .hint-ko { margin: 0 0 12px; font-size: 20px; }
+}
+
+.p-doc { display: flex; align-items: center; gap: calc(var(--mm) * 4); margin: calc(var(--mm) * 2) 0; padding: calc(var(--mm) * 3) calc(var(--mm) * 5); border: 1px solid #1B2433; border-radius: calc(var(--mm) * 4); font-size: calc(var(--mm) * 6); }
+.p-doc span { font-size: calc(var(--mm) * 4); font-weight: 700; }
+.p-doc i { margin-left: auto; font-size: calc(var(--mm) * 4.6); font-style: normal; }
+.p-read.p-one { grid-template-columns: 1fr; gap: calc(var(--mm) * 2); }
+.p-read.p-one .picture { width: calc(var(--mm) * 21); }
+.p-read.p-one b { font-size: calc(var(--mm) * 6); }
+.p-own { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: calc(var(--mm) * 3); }
+.p-own ul { display: grid; gap: calc(var(--mm) * 1.6); padding: calc(var(--mm) * 4); border: 1px dashed #5E6A80; border-radius: calc(var(--mm) * 4); font-size: calc(var(--mm) * 4.4); }
+.p-own li { display: flex; gap: calc(var(--mm) * 5); }
+.p-own li b { width: 46%; }
+.p-own-title { font-size: calc(var(--mm) * 6.5); text-align: center; }
+.p-doc i { width: auto; white-space: nowrap; }
+.p-read.p-one .picture { margin: 0; }
+.p-read.p-one li > span { flex: 1; }
+/* 글과 같은지 다른지: 한 줄에 문장, 아래에 두 대답을 나란히 */
+.p-circle.p-plain.p-wide { row-gap: calc(var(--mm) * 2); }
+.p-circle.p-plain.p-wide li { padding: 0; border: 0; }
+.p-circle.p-plain.p-wide i { align-self: flex-start; }
+.p-circle.p-plain.p-wide .p-choices { flex-flow: row wrap; gap: calc(var(--mm) * 1.5) calc(var(--mm) * 14); font-size: calc(var(--mm) * 5.4); }
+.p-circle.p-plain.p-wide em { width: 100%; }
+.p-circle.p-wide .p-pic { white-space: normal; text-wrap: balance; line-height: 1.2; }

@@ -8,6 +8,7 @@ import { MID } from '../data/mid.ts';
 import { answerOf, TALK } from '../data/talk.ts';
 import { TEXTS } from '../data/text.ts';
 import { marked, TONE } from '../data/tone.ts';
+import { passagePics, PASSAGES } from '../data/passage.ts';
 import { MARK } from '../data/mark.ts';
 import { STRESS } from '../data/stress.ts';
 import { PACKS } from '../data/words.ts';
@@ -15,6 +16,7 @@ import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { starsFor } from '../utils/progress.ts';
 import { Picture } from './Picture.tsx';
+import { Passage, PassageBox } from './Passage.tsx';
 import { Reader } from './Reader.tsx';
 import { Tiles } from './Tiles.tsx';
 import { Ride } from './street.tsx';
@@ -93,8 +95,9 @@ export function Quiz({ unit, onFinish }: Props) {
   const text = TEXTS[unit.id];
   // 문장 카드로 보여 주는 소리 단원: 억양은 화살표를 붙이고, 문장 부호는 문장 그대로 보여 줘요
   const tone = TONE[unit.id]?.map((l) => ({ ...l, text: marked(l) })) ?? MARK[unit.id]?.map((l) => ({ ...l, text: l.en }));
+  const passage = PASSAGES[unit.id];
   const byLetter = !PACKS[unit.id]; // 소리 단원은 배우는 글자(group)를 눈에 띄게 보여 줘요
-  const meaning = (en: string) => words?.find((w) => w.en === en)?.ko ?? talk?.find((l) => l.pic === en)?.ko ?? text?.pages.find((p) => p.pic === en)?.ko ?? tone?.find((l) => l.pic === en)?.ko;
+  const meaning = (en: string) => words?.find((w) => w.en === en)?.ko ?? talk?.find((l) => l.pic === en)?.ko ?? text?.pages.find((p) => p.pic === en)?.ko ?? tone?.find((l) => l.pic === en)?.ko ?? passagePics(unit.id).find((l) => l.pic === en)?.ko;
 
   const marks = picks.map((x, i) => x === questions[i].answer);
 
@@ -110,6 +113,16 @@ export function Quiz({ unit, onFinish }: Props) {
       </div>
     </section>
   );
+
+  if (!questions.length && passage)
+    return (
+      <div className="play">
+        {back}
+        {packHead}
+        {noSound}
+        <Passage id={unit.id} onSound={(ok) => setSilent(!ok)} />
+      </div>
+    );
 
   if (!questions.length && text)
     return (
@@ -217,7 +230,7 @@ export function Quiz({ unit, onFinish }: Props) {
           {stars === 0 && <p>6문제를 맞히면 별을 받아요. 한 번 더 들어 봐요.</p>}
           {missed.length > 0 && (
             <>
-              <p>틀린 {talk || text || tone ? '문장을' : words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
+              <p>틀린 {talk || text || tone || passage ? '문장을' : words ? '낱말을' : '글자를'} 눌러서 다시 들어 봐요.</p>
               <ul className="missed">
                 {missed.map((x) => (
                   <li key={questions.indexOf(x)}>
@@ -249,6 +262,7 @@ export function Quiz({ unit, onFinish }: Props) {
         <Ride marks={marks} total={questions.length} />
         <p><b>{at + 1}</b> / {questions.length}</p>
       </div>
+      {q.passage && <PassageBox id={q.passage} />}
       <h1 className="ask">{q.ask}</h1>
       <div className={beat ? 'prompt beat' : q.fill ? 'prompt fill' : 'prompt'}>
         {q.show && (q.showPicture
@@ -262,7 +276,12 @@ export function Quiz({ unit, onFinish }: Props) {
           <SpeakerIcon />{aloud(q) ? '다시 듣기' : '소리 듣기'}
         </button>
       </div>
-      {q.line && <p className="line en" lang="en">{q.line}</p>}
+      {q.hint && <p className="hint-ko">{q.hint}</p>}
+      {q.line && (
+        <p className="line en" lang="en">
+          {q.line.includes('_') ? <Split text={q.line} at={q.line.indexOf('_')}><span className="blank">{picked ? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span></Split> : q.line}
+        </p>
+      )}
       {q.tiles && <Tiles key={at} q={q} picked={picked} onDone={pick} />}
       <ul className={`choices ${beat || q.choices.some((c) => c.includes(' ')) ? 'sentences' : `n${q.choices.length}`}`} hidden={!!q.tiles}>
         {q.choices.map((c) => {

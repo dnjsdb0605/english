@@ -19,6 +19,10 @@ export interface Question {
   /** 문제 안내 */
   ask: string;
   answer: string;
+  /** 답을 고르기 전에 보여 줄 우리말 (쓰기 단원) */
+  hint?: string;
+  /** 펴 볼 수 있는 글이 있는 단원 id (읽기 단원) */
+  passage?: string;
   /** 빈칸에 answer 대신 채워 보여 줄 글자 (문장 부호) */
   fill?: string;
   /** 고른 뒤에 들려줄 소리. 없으면 say를 다시 들려줘요 */

@@ -100,5 +100,9 @@ export function scenes(P: Record<string, string>): Record<string, string> {
     's2-6': land(SKY) + at(P.rabbit, 24, 6, 0.42) + draw(oval(43, 50, 13, 12, '#4C8BF5') + limb('M50 48 60 42', '#fff')) + at(duck, 18, 28, 0.66) + draw(waves + lines('M14 78q5-5 10 0t10 0M58 84q5-5 10 0t10 0', 3, '#fff')),
     's2-7': land(SKY, '#E8A87C', 66) + draw(lines('M12 90V26M88 90V26', 5) + box(8, 14, 84, 16, 3, '#fff') + plain([...Array(10).keys()].map((i) => box(10 + i * 8, i % 2 ? 22 : 16, 8, 6, 0, INK)).join(''))) + rabbit('cheer', 10, 34, 0.56) + at(landDuck, 50, 50, 0.4),
     's2-8': land('#FFF0B8', GRASS, 72) + draw(flags) + bear('cheer', 6, 26, 0.44) + pig('cheer', 50, 26, 0.44) + rabbit('stand', 12, 42, 0.52) + at(landDuck, 50, 54, 0.38) + medal(38, 79) + medal(74, 78),
+    // 과일 우유 만들기 (읽기: 만드는 순서)
+    'fruit-wash': at(P.apple, 27, 40, 0.46) + draw(shape('M10 14h42a14 14 0 0 1 14 14v8H52v-6H10z', '#C9D3E2') + box(24, 5, 14, 9, 3, '#4C8BF5') + lines('M55 42v8M63 42v8M59 50v7M67 52v7M51 54v6', 4, '#6BB8F7') + shape('M8 76h84q-4 18-18 18H26Q12 94 8 76z', '#DDF0FF') + lines('M20 84q6-5 12 0t12 0 12 0 12 0 10 0', 3, '#6BB8F7')),
+    'fruit-cut': draw(box(5, 58, 90, 32, 8, WOOD) + shape('M46 36C32 28 14 36 16 54c1 15 14 24 30 22z', '#FFF6DC') + shape('M66 36c14-8 32 0 30 18-1 15-14 24-30 22z', RED) + oval(39, 55, 2.5, 5, '#8A5A34') + shape('M51 14h9v56q-9-4-9-18z', '#E3EAF4') + box(49, 2, 13, 18, 4, '#5E6A80')),
+    'table-clean': draw(lines('M18 62v32M82 62v32', 7) + box(5, 50, 90, 13, 4, WOOD) + shape('M34 50q-2-12 12-12h22q8 0 8 12z', '#6BB8F7') + shape('M80 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4z', HAT) + shape('M20 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z', HAT)),
   };
 }
