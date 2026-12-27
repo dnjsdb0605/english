@@ -95,7 +95,7 @@ export const UNITS: Unit[] = [
     ['look', '생김새와 성격', 'tall, kind, brave', 'ready'],
     ['season', '계절과 행사', 'season, party, festival', 'ready'],
     ['earth', '환경과 자연', 'earth, forest, plastic', 'ready'],
-    ['digital', '디지털 생활', 'computer, robot, video'],
+    ['digital', '디지털 생활', 'internet, robot, video', 'ready'],
   ]),
   ...make('56', 'talk', [
     ['day', '하루 일과 말하기', 'I walk to school every day.', 'ready'],
@@ -110,8 +110,8 @@ export const UNITS: Unit[] = [
     ['plan', '계획 말하기', 'I will visit my aunt.', 'ready'],
     ['date', '날짜 말하고 초대하기', 'When is your birthday?', 'ready'],
     ['offer', '권하고 고르기', 'Would you like some juice?', 'ready'],
-    ['may', '허락 구하기', 'May I borrow your book?'],
-    ['whose', '누구 것인지 묻기', 'Whose dolls are these?'],
+    ['may', '허락 구하기', 'May I borrow your pen?', 'ready'],
+    ['whose', '누구 것인지 묻기', 'Whose dolls are these?', 'ready'],
   ]),
   ...make('56', 'text', [
     ['read1', '읽기: 초대장', 'Come to my party!'],

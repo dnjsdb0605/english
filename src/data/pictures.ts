@@ -2,6 +2,7 @@
 // 색깔이 아닌 그림은 보라색으로 칠해요. purple은 배우는 낱말이 아니라서 색깔 낱말과 헷갈리지 않아요.
 import { ANIMALS } from './pictures-animal.ts';
 import { days } from './pictures-day.ts';
+import { digital } from './pictures-digital.ts';
 import { seasons } from './pictures-season.ts';
 import { jobs } from './pictures-job.ts';
 import { healthy } from './pictures-health.ts';
@@ -76,6 +77,7 @@ Object.assign(PICTURES, shopping(PICTURES));
 Object.assign(PICTURES, healthy(PICTURES));
 Object.assign(PICTURES, jobs(PICTURES));
 Object.assign(PICTURES, seasons(PICTURES));
+Object.assign(PICTURES, digital(PICTURES));
 const SCENES = scenes(PICTURES);
 
 const BADGE: Record<string, string> = {

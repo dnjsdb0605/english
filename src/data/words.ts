@@ -186,6 +186,13 @@ export const PACKS: Record<string, Word[]> = {
     ...make('thing', [['energy', '에너지'], ['plastic', '플라스틱'], ['gas', '가스'], ['heat', '열'], ['wood', '나무, 목재']]),
     ...make('act', [['save', '아끼다, 구하다'], ['pick', '줍다, 고르다'], ['drop', '떨어뜨리다'], ['grow', '자라다'], ['burn', '타다, 태우다'], ['keep', '지키다'], ['cover', '덮다']]),
   ],
+  '56-word-digital': [
+    ...make('thing', [
+      ['internet', '인터넷'], ['website', '웹사이트'], ['program', '프로그램'], ['video', '동영상'], ['robot', '로봇'], ['news', '뉴스'], ['newspaper', '신문'],
+      ['telephone', '전화기'], ['mail', '우편, 메일'], ['file', '파일'], ['image', '이미지'], ['laser', '레이저'],
+    ]),
+    ...make('act', [['call', '전화하다'], ['send', '보내다'], ['type', '타자를 치다'], ['print', '인쇄하다'], ['design', '디자인하다'], ['fix', '고치다'], ['check', '확인하다'], ['control', '조종하다']]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -221,6 +228,7 @@ export const CLASH = [
   ['food', 'fruit'], ['food', 'vegetable'], ['food', 'meat'],
   ['dream', 'future'], ['job', 'company'], ['man', 'gentleman'], ['woman', 'lady'], ['honest', 'sorry'],
   ['wedding', 'marry'], ['party', 'invite'], ['month', 'date'], ['earth', 'land'], ['land', 'field'], ['grass', 'field'], ['heat', 'energy'], ['fire', 'burn'], ['earth', 'keep'],
+  ['internet', 'website'], ['website', 'program'], ['website', 'image'], ['news', 'newspaper'], ['news', 'video'], ['mail', 'send'], ['telephone', 'call'], ['robot', 'control'], ['image', 'print'],
   ['buy', 'sell'], ['buy', 'pay'], ['sale', 'cheap'], ['cost', 'cheap'], ['sale', 'cost'], ['cost', 'size'], ['wear', 'change'], ['bill', 'cost'],
   ['beach', 'sand'], ['country', 'world'], ['trip', 'holiday'], ['travel', 'arrive'], ['travel', 'plan'],
   ['street', 'city'], ['street', 'corner'], ['street', 'road'], ['near', 'front'], ['camp', 'tent'], ['movie', 'show'], ['race', 'run'], ['paint', 'picture'],
