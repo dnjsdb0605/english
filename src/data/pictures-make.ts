@@ -58,3 +58,9 @@ const PLACES: Record<string, (one: string) => string> = {
 };
 export const PLACE_NAMES = Object.keys(PLACES);
 export const placed = (one: string, where: string) => PLACES[where]?.(one);
+
+/** 몇 월 며칠인지 적힌 달력. 5/3은 5월 3일 */
+export const dated = (when: string) => {
+  const [month, day] = when.split('/');
+  return draw(box(12, 16, 76, 76, 7, '#fff') + shape('M12 40V23q0-7 7-7h62q7 0 7 7v17z', RED) + lines('M30 8v16M70 8v16', 7) + lines('M30 8v16M70 8v16', 2.5, '#fff')) + number(`${month}월`, 50, 36, 17, '#fff') + number(`${day}일`, 50, 78, 32, INK);
+};

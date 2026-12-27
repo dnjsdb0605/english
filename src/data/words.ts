@@ -176,6 +176,16 @@ export const PACKS: Record<string, Word[]> = {
     ]),
     ...make('people', [['man', '남자'], ['woman', '여자'], ['gentleman', '신사'], ['lady', '숙녀'], ['child', '어린이'], ['people', '사람들']]),
   ],
+  '56-word-season': [
+    ...make('when', [['season', '계절'], ['year', '해, 1년'], ['month', '달, 월'], ['week', '주, 일주일'], ['date', '날짜'], ['yesterday', '어제'], ['today', '오늘'], ['tomorrow', '내일']]),
+    ...make('thing', [['festival', '축제'], ['party', '잔치'], ['wedding', '결혼식'], ['marathon', '마라톤'], ['chocolate', '초콜릿']]),
+    ...make('act', [['invite', '초대하다'], ['welcome', '맞이하다'], ['marry', '결혼하다'], ['begin', '시작하다'], ['finish', '끝내다'], ['give', '주다'], ['hang', '걸다']]),
+  ],
+  '56-word-earth': [
+    ...make('nature', [['earth', '지구'], ['land', '땅'], ['air', '공기'], ['fire', '불'], ['grass', '풀'], ['forest', '숲'], ['field', '들판'], ['stone', '돌']]),
+    ...make('thing', [['energy', '에너지'], ['plastic', '플라스틱'], ['gas', '가스'], ['heat', '열'], ['wood', '나무, 목재']]),
+    ...make('act', [['save', '아끼다, 구하다'], ['pick', '줍다, 고르다'], ['drop', '떨어뜨리다'], ['grow', '자라다'], ['burn', '타다, 태우다'], ['keep', '지키다'], ['cover', '덮다']]),
+  ],
   // 형(오빠)과 남자아이처럼 헷갈리는 낱말이 한 문제에 나오지 않게 무리를 나눠요.
   '34-word-family': [
     ...make('family', [
@@ -210,6 +220,7 @@ export const CLASH = [
   ['morning', 'early'], ['evening', 'night'], ['study', 'read'], ['study', 'write'], ['ask', 'answer'], ['ask', 'speak'], ['answer', 'speak'], ['ask', 'think'], ['math', 'number'], ['art', 'draw'],
   ['food', 'fruit'], ['food', 'vegetable'], ['food', 'meat'],
   ['dream', 'future'], ['job', 'company'], ['man', 'gentleman'], ['woman', 'lady'], ['honest', 'sorry'],
+  ['wedding', 'marry'], ['party', 'invite'], ['month', 'date'], ['earth', 'land'], ['land', 'field'], ['grass', 'field'], ['heat', 'energy'], ['fire', 'burn'], ['earth', 'keep'],
   ['buy', 'sell'], ['buy', 'pay'], ['sale', 'cheap'], ['cost', 'cheap'], ['sale', 'cost'], ['cost', 'size'], ['wear', 'change'], ['bill', 'cost'],
   ['beach', 'sand'], ['country', 'world'], ['trip', 'holiday'], ['travel', 'arrive'], ['travel', 'plan'],
   ['street', 'city'], ['street', 'corner'], ['street', 'road'], ['near', 'front'], ['camp', 'tent'], ['movie', 'show'], ['race', 'run'], ['paint', 'picture'],

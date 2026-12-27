@@ -2,13 +2,14 @@
 // 색깔이 아닌 그림은 보라색으로 칠해요. purple은 배우는 낱말이 아니라서 색깔 낱말과 헷갈리지 않아요.
 import { ANIMALS } from './pictures-animal.ts';
 import { days } from './pictures-day.ts';
+import { seasons } from './pictures-season.ts';
 import { jobs } from './pictures-job.ts';
 import { healthy } from './pictures-health.ts';
 import { shopping } from './pictures-shop.ts';
 import { town } from './pictures-town.ts';
 import { FOODS } from './pictures-food.ts';
 import { LIFE } from './pictures-life.ts';
-import { aged, cake, calendar, clockAt, placed } from './pictures-make.ts';
+import { aged, cake, calendar, dated, clockAt, placed } from './pictures-make.ts';
 import { MORE } from './pictures-more.ts';
 import { scenes } from './pictures-scene.ts';
 import { SPEAK } from './pictures-talk.ts';
@@ -74,6 +75,7 @@ Object.assign(PICTURES, town(PICTURES));
 Object.assign(PICTURES, shopping(PICTURES));
 Object.assign(PICTURES, healthy(PICTURES));
 Object.assign(PICTURES, jobs(PICTURES));
+Object.assign(PICTURES, seasons(PICTURES));
 const SCENES = scenes(PICTURES);
 
 const BADGE: Record<string, string> = {
@@ -92,12 +94,13 @@ const PLACES: Record<number, [number, number, number][]> = {
 };
 
 /** 그림 이름으로 SVG 조각을 만들어요. 'cup*3'은 컵 세 개, 'milk+no'는 우유에 엑스 표시(love 하트, yes 동그라미)예요.
- * 'cake#7'은 일곱 살 케이크, 'brother#5'는 다섯 살, 'time#4.5'는 네 시 반, 'day#월'은 월요일, 'cap@on-table'은 탁자 위 모자, 's1-3'은 이야기의 세 번째 장면이에요. */
+ * 'cake#7'은 일곱 살 케이크, 'brother#5'는 다섯 살, 'time#4.5'는 네 시 반, 'day#월'은 월요일, 'date#5/3'은 5월 3일, 'cap@on-table'은 탁자 위 모자, 's1-3'은 이야기의 세 번째 장면이에요. */
 export function pictureOf(name: string): string | undefined {
   const [thing, mark] = name.split(/[+*#@]/);
   if (name.includes('#')) {
     if (thing === 'time') return clockAt(Number(mark));
     if (thing === 'day') return calendar(mark);
+    if (thing === 'date') return dated(mark);
     return thing === 'cake' ? cake(mark) : PICTURES[thing] && aged(PICTURES[thing], mark);
   }
   if (name.includes('@')) return PICTURES[thing] && placed(PICTURES[thing], mark);
