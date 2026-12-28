@@ -2,6 +2,7 @@ import { GRADES, STRANDS, unitsOf } from '../data/curriculum.ts';
 import type { Grade, Strand } from '../data/curriculum.ts';
 import { PACKS } from '../data/words.ts';
 import { GROUPS } from '../data/group.ts';
+import { Picture } from './Picture.tsx';
 import { PrintIcon, Star } from './icons.tsx';
 import { Shop, UnitArt } from './street.tsx';
 
@@ -46,6 +47,11 @@ export function StrandScreen({ grade, strand, stars }: Props) {
             );
           })}
         </ul>
+      )}
+      {strand === 'word' && (
+        <div className="soon bingo-row">
+          <a className="bingo-link" href={`#/bingo/${grade}`}><Picture word="game" /><span><b>영어 빙고</b>전자칠판에서 함께 하거나, 혼자 하거나, 빙고판을 인쇄해요</span></a>
+        </div>
       )}
       {ready.length > 0 && (
         <section className="soon print-list">

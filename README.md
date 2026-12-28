@@ -42,6 +42,7 @@
 | `src/data/match.ts`, `src/components/MatchScreen.tsx` | 낱말 카드 짝 맞추기. 3~4학년 낱말 묶음을 열면 고를 묶음에 저절로 들어가요 |
 | `src/data/sheets.ts`, `src/components/Paper.tsx`, `src/components/SheetScreen.tsx` | 인쇄해서 푸는 A4 학습지(`#/sheet/단원`)와 정답. 새 낱말 묶음을 열면 학습지도 저절로 생겨요. 다른 단원을 열 때는 `SHEETS`에 넣어요. 종이 안의 크기는 `--mm`로 정해요 |
 | `src/data/group.ts`, `src/components/GroupScreen.tsx` | 짝·모둠 활동 카드(`#/cards/34-ask` 등 여섯 가지). 첫 쪽은 선생님용 안내이고, 표현 가게 아래에서 열어요 |
+| `src/data/bingo.ts`, `src/components/BingoScreen.tsx` | 영어 빙고(`#/bingo/34`, `#/bingo/56`). 함께 하기(선생님이 부르기), 혼자 하기, 빙고판 인쇄. 기록은 없어요 |
 | `src/components/WordCards.tsx` | 오려서 쓰는 낱말 카드(`#/cards/34-word-food` 등). 낱말 묶음을 열면 저절로 생겨요 |
 | `src/components/Tiles.tsx` | 글자 놓기. 문제에 `tiles`(놓을 글자)를 넣으면 Quiz가 보기 대신 이것을 보여 줘요 |
 | `src/components/street.tsx` | 영어 거리 그림 (가게, 버스, 하늘, 단원 그림) |

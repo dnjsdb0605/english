@@ -10,13 +10,14 @@ import { Quiz } from './components/Quiz.tsx';
 import { GROUPS } from './data/group.ts';
 import { PACKS } from './data/words.ts';
 import { WordCards } from './components/WordCards.tsx';
+import { BingoScreen } from './components/BingoScreen.tsx';
 import { GroupScreen } from './components/GroupScreen.tsx';
 import { SheetScreen } from './components/SheetScreen.tsx';
 import { MatchScreen } from './components/MatchScreen.tsx';
 import { TraceScreen } from './components/TraceScreen.tsx';
 import { Star } from './components/icons.tsx';
 
-// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/sheet/34-sound-abc 학습지 · #/cards/34-ask 활동 카드 · #/cards/34-word-food 낱말 카드
+// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/sheet/34-sound-abc 학습지 · #/cards/34-ask 활동 카드 · #/cards/34-word-food 낱말 카드 · #/bingo/34 빙고
 function readRoute() {
   const [, kind, id] = location.hash.match(/^#\/(play|sheet)\/([\w-]+)$/) ?? [];
   const unit = UNITS.find((u) => u.id === id && u.ready);
@@ -25,6 +26,8 @@ function readRoute() {
   if (group) return { group, strand: 'talk' as const, sheet: true };
   const pack = UNITS.find((u) => PACKS[u.id] && location.hash === `#/cards/${u.id}`);
   if (pack) return { pack, strand: pack.strand, sheet: true };
+  const [, bingo] = location.hash.match(/^#\/bingo\/(34|56)$/) ?? [];
+  if (bingo) return { bingo: bingo as Grade, strand: 'word' as const, sheet: true };
   const [, g, s] = location.hash.match(/^#\/(34|56)\/(\w+)$/) ?? [];
   const strand = STRANDS.find((x) => x.id === s)?.id;
   return strand ? { grade: g as Grade, strand, sheet: false } : null;
@@ -72,7 +75,9 @@ export default function App() {
         </div>
       </header>
       <main ref={main} tabIndex={-1}>
-        {route?.pack ? (
+        {route?.bingo ? (
+          <BingoScreen key={route.bingo} grade={route.bingo} />
+        ) : route?.pack ? (
           <WordCards key={route.pack.id} unit={route.pack} />
         ) : route?.group ? (
           <GroupScreen key={route.group.id} group={route.group} />
