@@ -11,6 +11,7 @@ import { GROUPS } from './data/group.ts';
 import { PACKS } from './data/words.ts';
 import { WordCards } from './components/WordCards.tsx';
 import { BingoScreen } from './components/BingoScreen.tsx';
+import { ExamScreen } from './components/ExamScreen.tsx';
 import { RaceScreen } from './components/RaceScreen.tsx';
 import { GroupScreen } from './components/GroupScreen.tsx';
 import { SheetScreen } from './components/SheetScreen.tsx';
@@ -18,7 +19,7 @@ import { MatchScreen } from './components/MatchScreen.tsx';
 import { TraceScreen } from './components/TraceScreen.tsx';
 import { Star } from './components/icons.tsx';
 
-// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/sheet/34-sound-abc 학습지 · #/cards/34-ask 활동 카드 · #/cards/34-word-food 낱말 카드 · #/bingo/34 빙고 · #/race/34 문장 이어 만들기
+// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/sheet/34-sound-abc 학습지 · #/cards/34-ask 활동 카드 · #/cards/34-word-food 낱말 카드 · #/bingo/34 빙고 · #/race/34 문장 이어 만들기 · #/test/34 단원 평가 시험지
 function readRoute() {
   const [, kind, id] = location.hash.match(/^#\/(play|sheet)\/([\w-]+)$/) ?? [];
   const unit = UNITS.find((u) => u.id === id && u.ready);
@@ -31,6 +32,8 @@ function readRoute() {
   if (bingo) return { bingo: bingo as Grade, strand: 'word' as const, sheet: true };
   const [, race] = location.hash.match(/^#\/race\/(34|56)$/) ?? [];
   if (race) return { race: race as Grade, strand: 'talk' as const, sheet: false };
+  const [, test] = location.hash.match(/^#\/test\/(34|56)$/) ?? [];
+  if (test) return { test: test as Grade, strand: 'text' as const, sheet: true };
   const [, g, s] = location.hash.match(/^#\/(34|56)\/(\w+)$/) ?? [];
   const strand = STRANDS.find((x) => x.id === s)?.id;
   return strand ? { grade: g as Grade, strand, sheet: false } : null;
@@ -78,7 +81,9 @@ export default function App() {
         </div>
       </header>
       <main ref={main} tabIndex={-1}>
-        {route?.race ? (
+        {route?.test ? (
+          <ExamScreen key={route.test} grade={route.test} />
+        ) : route?.race ? (
           <RaceScreen key={route.race} grade={route.race} />
         ) : route?.bingo ? (
           <BingoScreen key={route.bingo} grade={route.bingo} />

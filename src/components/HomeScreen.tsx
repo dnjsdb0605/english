@@ -1,6 +1,7 @@
 import { GRADES, STRANDS, UNITS, unitsOf } from '../data/curriculum.ts';
 import type { Grade } from '../data/curriculum.ts';
 import { Bus, Shop, Sky, Skyline } from './street.tsx';
+import { Picture } from './Picture.tsx';
 import { Star } from './icons.tsx';
 
 interface Props {
@@ -57,6 +58,11 @@ export function HomeScreen({ grade, onGrade, stars, today }: Props) {
           {today < 10 ? '한 문제를 풀면 동물 친구가 한 명씩 타요.' : `오늘 ${today}문제를 풀었어요. 정말 멋져요.`}
         </p>
       </section>
+      {open && (
+        <div className="exam-row">
+          <a className="bingo-link" href={`#/test/${grade}`}><Picture word="pencil" /><span><b>단원 평가 시험지</b>배운 단원을 골라 시험지를 만들고 인쇄해요</span></a>
+        </div>
+      )}
     </>
   );
 }
