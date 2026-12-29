@@ -48,6 +48,11 @@ export function StrandScreen({ grade, strand, stars }: Props) {
           })}
         </ul>
       )}
+      {strand === 'talk' && (
+        <div className="soon bingo-row">
+          <a className="bingo-link" href={`#/race/${grade}`}><Picture word="game" /><span><b>문장 이어 만들기</b>두 팀이 전자칠판에서 낱말을 차례로 눌러 겨뤄요</span></a>
+        </div>
+      )}
       {strand === 'word' && (
         <div className="soon bingo-row">
           <a className="bingo-link" href={`#/bingo/${grade}`}><Picture word="game" /><span><b>영어 빙고</b>전자칠판에서 함께 하거나, 혼자 하거나, 빙고판을 인쇄해요</span></a>
