@@ -585,7 +585,7 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
   .book-turn .back, .book-turn .main-button { padding: 0 18px; font-size: 18px; }
   .line { margin: 0 0 12px; font-size: 21px; }
   .build.spell .slots, .build.spell .tiles { gap: 5px; }
-  .build.spell .slot, .build.spell .tile { width: min(60px, 12.6vw); height: 66px; border-radius: 14px; font-size: 36px; }
+  .build.spell .slot, .build.spell .tile { width: clamp(48px, 12.6vw, 60px); height: 66px; border-radius: 14px; font-size: 36px; }
 }
 @media (max-width: 480px) { .prompt.beat { flex-direction: column; } .prompt.beat .show { font-size: min(40px, 10vw); white-space: nowrap; } }
 /* 문장 부호 단원: 긴 문장은 줄을 바꾸고 듣기 단추를 아래에 놓아요 */
@@ -860,3 +860,20 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .x-script span { color: #4A5568; font-size: calc(var(--mm) * 3.9); }
 .x-answers { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--mm) * 2.6) calc(var(--mm) * 6); }
 .exam-row { display: grid; justify-items: center; padding: 0 var(--side, 20px) 28px; }
+
+/* 도전 문제 */
+.ask:focus { outline: none; }
+.hard-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 24px 8px 18px; border-radius: 999px; background: var(--deep); color: #fff; font-size: 22px; font-weight: 700; }
+.hard-badge .star, .back .star { flex: none; width: 24px; height: 24px; }
+.back .star { margin-right: 6px; vertical-align: -5px; }
+.head-buttons .back { justify-content: center; }
+.unit-hard { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 700; }
+.unit-hard .star { width: 20px; height: 20px; }
+.show.ko-only { max-width: 100%; padding: 12px 28px; font-size: clamp(24px, 3.6vw, 38px); line-height: 1.4; white-space: normal; word-break: keep-all; text-align: center; }
+@media (max-width: 720px) {
+  .build.spell .slots, .build.spell .tiles { flex-wrap: wrap; }
+  .unit-art { grid-row: span 3; }
+  .unit-hard { align-self: start; }
+  .hard-badge { margin-top: 18px !important; }
+  .answer .listen { justify-content: center; }
+}

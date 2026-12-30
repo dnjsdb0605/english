@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { STRANDS, UNITS } from './data/curriculum.ts';
 import type { Grade } from './data/curriculum.ts';
+import { canHard, hardKey } from './data/hard.ts';
 import { dayKey, finish, streak } from './utils/progress.ts';
 import { useProgress } from './utils/useProgress.ts';
 import { Account } from './components/Account.tsx';
@@ -19,11 +20,11 @@ import { MatchScreen } from './components/MatchScreen.tsx';
 import { TraceScreen } from './components/TraceScreen.tsx';
 import { Star } from './components/icons.tsx';
 
-// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/sheet/34-sound-abc 학습지 · #/cards/34-ask 활동 카드 · #/cards/34-word-food 낱말 카드 · #/bingo/34 빙고 · #/race/34 문장 이어 만들기 · #/test/34 단원 평가 시험지
+// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/hard/34-word-food 도전 문제 · #/sheet/34-sound-abc 학습지 · #/cards/34-ask 활동 카드 · #/cards/34-word-food 낱말 카드 · #/bingo/34 빙고 · #/race/34 문장 이어 만들기 · #/test/34 단원 평가 시험지
 function readRoute() {
-  const [, kind, id] = location.hash.match(/^#\/(play|sheet)\/([\w-]+)$/) ?? [];
+  const [, kind, id] = location.hash.match(/^#\/(play|hard|sheet)\/([\w-]+)$/) ?? [];
   const unit = UNITS.find((u) => u.id === id && u.ready);
-  if (unit) return { unit, sheet: kind === 'sheet' };
+  if (unit && (kind !== 'hard' || canHard(unit.id))) return { unit, sheet: kind === 'sheet', hard: kind === 'hard' };
   const group = GROUPS.find((x) => location.hash === `#/cards/${x.id}`);
   if (group) return { group, strand: 'talk' as const, sheet: true };
   const pack = UNITS.find((u) => PACKS[u.id] && location.hash === `#/cards/${u.id}`);
@@ -93,6 +94,13 @@ export default function App() {
           <GroupScreen key={route.group.id} group={route.group} />
         ) : route?.unit && route.sheet ? (
           <SheetScreen key={route.unit.id} unit={route.unit} />
+        ) : route?.unit && route.hard ? (
+          <Quiz
+            key={hardKey(route.unit.id)}
+            unit={route.unit}
+            hard
+            onFinish={(correct, solved) => change((p) => finish(p, hardKey(route.unit.id), correct, solved), true)}
+          />
         ) : route?.unit ? (
           <Activity
             key={route.unit.id}

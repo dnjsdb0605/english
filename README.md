@@ -44,6 +44,7 @@
 | `src/data/group.ts`, `src/components/GroupScreen.tsx` | 짝·모둠 활동 카드(`#/cards/34-ask` 등 여섯 가지). 첫 쪽은 선생님용 안내이고, 표현 가게 아래에서 열어요 |
 | `src/data/bingo.ts`, `src/components/BingoScreen.tsx` | 영어 빙고(`#/bingo/34`, `#/bingo/56`). 함께 하기(선생님이 부르기), 혼자 하기, 빙고판 인쇄. 기록은 없어요 |
 | `src/data/race.ts`, `src/components/RaceScreen.tsx` | 문장 이어 만들기(`#/race/34`, `#/race/56`). 두 팀이 한 화면에서 겨뤄요. 함께 눌러도 되도록 pointerdown으로 받아요 |
+| `src/data/hard.ts` | 도전 문제(`#/hard/<단원 id>`). 낱말, 표현, 5~6학년 읽기 단원 56개에서 나오고 화면은 `Quiz.tsx`를 함께 써요. 별은 `stars`에 `<단원 id>-hard` 이름으로 쌓여요 |
 | `src/data/exam.ts`, `src/components/ExamScreen.tsx` | 단원 평가 시험지(`#/test/34`, `#/test/56`). 문제 높이를 mm로 어림해 두 단에 담아요. 문제 모양을 바꾸면 `heightOf`도 함께 고쳐요 |
 | `src/components/WordCards.tsx` | 오려서 쓰는 낱말 카드(`#/cards/34-word-food` 등). 낱말 묶음을 열면 저절로 생겨요 |
 | `src/components/Tiles.tsx` | 글자 놓기. 문제에 `tiles`(놓을 글자)를 넣으면 Quiz가 보기 대신 이것을 보여 줘요 |

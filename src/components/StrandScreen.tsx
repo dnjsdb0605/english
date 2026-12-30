@@ -1,6 +1,7 @@
 import { GRADES, STRANDS, unitsOf } from '../data/curriculum.ts';
 import type { Grade, Strand } from '../data/curriculum.ts';
 import { PACKS } from '../data/words.ts';
+import { hardKey } from '../data/hard.ts';
 import { GROUPS } from '../data/group.ts';
 import { Picture } from './Picture.tsx';
 import { PrintIcon, Star } from './icons.tsx';
@@ -34,6 +35,7 @@ export function StrandScreen({ grade, strand, stars }: Props) {
         <ul className="units">
           {ready.map((u) => {
             const n = stars[u.id] ?? 0;
+            const more = stars[hardKey(u.id)] ?? 0;
             return (
               <li key={u.id}>
                 <a className="unit" href={`#/play/${u.id}`}>
@@ -42,6 +44,7 @@ export function StrandScreen({ grade, strand, stars }: Props) {
                   <span className="unit-stars" role="img" aria-label={`별 3개 가운데 ${n}개`}>
                     {[1, 2, 3].map((i) => <Star key={i} on={i <= n} />)}
                   </span>
+                  {more > 0 && <small className="unit-hard">도전 <Star on /><span>별 {more}개</span></small>}
                 </a>
               </li>
             );

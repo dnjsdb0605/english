@@ -21,13 +21,15 @@ export interface Question {
   answer: string;
   /** 답을 고르기 전에 보여 줄 우리말 (쓰기 단원) */
   hint?: string;
+  /** 소리를 들으면 답을 아는 문제: 답을 고른 뒤에만 들려주고, hint를 크게 보여 줘요 */
+  quiet?: boolean;
   /** 펴 볼 수 있는 글이 있는 단원 id (읽기 단원) */
   passage?: string;
   /** 빈칸에 answer 대신 채워 보여 줄 글자 (문장 부호) */
   fill?: string;
   /** 고른 뒤에 들려줄 소리. 없으면 say를 다시 들려줘요 */
   after?: string;
-  /** 글자 놓기: 놓을 글자들. answer에 빈칸이 있으면 낱말을 놓아 문장을 만들어요. 이것이 있으면 choices는 비워 둬요 */
+  /** 글자 놓기: 놓을 글자들 (도전 문제에는 남는 것도 있어요). answer에 빈칸이 있으면 낱말을 놓아 문장을 만들어요. 이것이 있으면 choices는 비워 둬요 */
   tiles?: string[];
   /** 보기 (answer가 꼭 들어 있어요) */
   choices: string[];

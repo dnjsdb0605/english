@@ -12,6 +12,7 @@ import { passagePics, PASSAGES } from '../data/passage.ts';
 import { MARK } from '../data/mark.ts';
 import { STRESS } from '../data/stress.ts';
 import { PACKS } from '../data/words.ts';
+import { canHard, hardHow, hardRound } from '../data/hard.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { shuffle } from '../utils/deck.ts';
@@ -25,6 +26,8 @@ import { Mark, SheetLink, SpeakerIcon, Star } from './icons.tsx';
 
 interface Props {
   unit: Unit;
+  /** 도전 문제 */
+  hard?: boolean;
   /** 마지막 문제를 풀면 한 번 불러요 */
   onFinish: (correct: number, solved: number) => void;
 }
@@ -34,11 +37,11 @@ const Split = ({ text, at, size = 1, children }: { text: string; at: number; siz
   <>{text.slice(0, at)}{children}{text.slice(at + size)}</>
 );
 
-const aloud = (q: Question) => !q.show || !!q.listen;
+const aloud = (q: Question) => !q.quiet && (!q.show || !!q.listen);
 
 /** 고르기 틀(듣고 고르기, 보고 고르기): 시작 → 10문제 → 결과 */
-export function Quiz({ unit, onFinish }: Props) {
-  const round = ROUNDS[unit.id];
+export function Quiz({ unit, hard, onFinish }: Props) {
+  const round = hard ? { how: hardHow(unit.id), make: () => hardRound(unit.id) } : ROUNDS[unit.id];
   const [questions, setQuestions] = useState<Question[]>([]);
   const [at, setAt] = useState(0);
   const [picks, setPicks] = useState<string[]>([]);
@@ -48,6 +51,7 @@ export function Quiz({ unit, onFinish }: Props) {
   const listen = useRef<HTMLButtonElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
+  const asking = useRef<HTMLHeadingElement>(null);
 
   const q = questions[at] as Question | undefined;
   const picked = picks[at] as string | undefined;
@@ -56,7 +60,7 @@ export function Quiz({ unit, onFinish }: Props) {
   useEffect(() => hush, []);
   useEffect(() => {
     if (picked) next.current?.focus();
-    else if (q) listen.current?.focus();
+    else if (q) (listen.current ?? asking.current)?.focus();
     else if (over) title.current?.focus();
   }, [q, picked, over]);
 
@@ -84,7 +88,7 @@ export function Quiz({ unit, onFinish }: Props) {
     if (!q || picked) return;
     const all = [...picks, choice];
     setPicks(all);
-    if (q.show || choice !== q.answer) say(q.after ?? q.say);
+    if (q.show || q.quiet || choice !== q.answer) say(q.after ?? q.say);
     if (!again && all.length === questions.length) onFinish(all.filter((x, i) => x === questions[i].answer).length, all.length);
   };
 
@@ -122,10 +126,26 @@ export function Quiz({ unit, onFinish }: Props) {
       </div>
       <div className="head-buttons">
         <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
+        {canHard(unit.id) && <a className="back" href={`#/hard/${unit.id}`}><Star on />도전 문제</a>}
         <SheetLink id={unit.id} />
       </div>
     </section>
   );
+
+  if (!questions.length && hard)
+    return (
+      <div className="play">
+        {back}
+        <section className="quiz-start">
+          <p className="hard-badge"><Star on />도전 문제</p>
+          <h1>{unit.title}</h1>
+          <p>{round.how} 10문제가 나와요.</p>
+          <button type="button" className="main-button" onClick={start}>도전해요</button>
+          <p className="hint">소리가 나와요. 기기의 소리를 켜 주세요.</p>
+          <a className="back" href={`#/play/${unit.id}`}>{passage ? '글' : talk ? '문장' : '낱말'} 먼저 볼래요</a>
+        </section>
+      </div>
+    );
 
   if (!questions.length && passage)
     return (
@@ -261,6 +281,8 @@ export function Quiz({ unit, onFinish }: Props) {
           <div className="end-buttons">
             {missed.length > 0 && <button type="button" className="main-button" onClick={() => retry(missed)}>틀린 문제 다시 풀기</button>}
             <button type="button" className={missed.length ? 'back' : 'main-button'} onClick={start}>{again ? '새 문제 풀기' : '한 번 더'}</button>
+            {!hard && stars >= 2 && canHard(unit.id) && <a className="back" href={`#/hard/${unit.id}`}><Star on />도전 문제 풀기</a>}
+            {hard && <a className="back" href={`#/play/${unit.id}`}>{passage ? '글' : talk ? '문장' : '낱말'} 다시 보기</a>}
             <a className="back" href={list}>다른 단원 보기</a>
           </div>
         </section>
@@ -278,7 +300,7 @@ export function Quiz({ unit, onFinish }: Props) {
         <p><b>{at + 1}</b> / {questions.length}</p>
       </div>
       {q.passage && <PassageBox id={q.passage} />}
-      <h1 className="ask">{q.ask}</h1>
+      <h1 ref={asking} tabIndex={-1} className="ask">{q.ask}</h1>
       <div className={beat ? 'prompt beat' : q.fill ? 'prompt fill' : 'prompt'}>
         {q.show && (q.showPicture
           ? <Picture word={q.show} label={meaning(q.show)} />
@@ -287,11 +309,12 @@ export function Quiz({ unit, onFinish }: Props) {
                 ? <Split text={q.show} at={q.show.indexOf('_')}><span className={(q.fill ?? q.answer).length > 1 ? 'blank wide' : 'blank'}>{picked ? q.fill ?? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span></Split>
                 : q.show}
             </p>)}
-        <button ref={listen} type="button" className={q.show ? 'listen' : 'listen big'} onClick={() => say(q.say)}>
+        {q.quiet && <p className="show word ko-only">{q.hint}</p>}
+        {!q.quiet && <button ref={listen} type="button" className={q.show ? 'listen' : 'listen big'} onClick={() => say(q.say)}>
           <SpeakerIcon />{aloud(q) ? '다시 듣기' : '소리 듣기'}
-        </button>
+        </button>}
       </div>
-      {q.hint && <p className="hint-ko">{q.hint}</p>}
+      {q.hint && !q.quiet && <p className="hint-ko">{q.hint}</p>}
       {q.line && (
         <p className="line en" lang="en">
           {q.line.includes('_') ? <Split text={q.line} at={q.line.indexOf('_')}><span className="blank">{picked ? q.answer : <span role="img" aria-label="빈칸">&nbsp;</span>}</span></Split> : q.line}
@@ -318,6 +341,7 @@ export function Quiz({ unit, onFinish }: Props) {
           {picked && (q.ko || !right) && <> <span className="en" lang="en">{q.word ?? q.answer}</span> {q.ko}</>}
           {picked && !right && aloud(q) && `${/[.!?]$/.test(q.ko ?? q.word ?? q.answer) ? '' : '.'} 다시 들어 봐요.`}
         </p>
+        {picked && q.quiet && <button type="button" className="listen" onClick={() => say(q.say)}><SpeakerIcon />소리 듣기</button>}
         {picked && (
           <button ref={next} type="button" className="main-button" onClick={go}>
             {at + 1 < questions.length ? '다음 문제' : '결과 보기'}
