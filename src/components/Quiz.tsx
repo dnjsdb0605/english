@@ -13,6 +13,7 @@ import { MARK } from '../data/mark.ts';
 import { STRESS } from '../data/stress.ts';
 import { PACKS } from '../data/words.ts';
 import { canHard, hardHow, hardRound } from '../data/hard.ts';
+import { canSay } from '../data/say.ts';
 import type { Question } from '../data/question.ts';
 import { hush, speak } from '../utils/speech.ts';
 import { shuffle } from '../utils/deck.ts';
@@ -22,7 +23,7 @@ import { Passage, PassageBox } from './Passage.tsx';
 import { Reader } from './Reader.tsx';
 import { Tiles } from './Tiles.tsx';
 import { Ride } from './street.tsx';
-import { Mark, SheetLink, SpeakerIcon, Star } from './icons.tsx';
+import { Mark, MicIcon, SheetLink, SpeakerIcon, Star } from './icons.tsx';
 
 interface Props {
   unit: Unit;
@@ -127,6 +128,7 @@ export function Quiz({ unit, hard, onFinish }: Props) {
       <div className="head-buttons">
         <button type="button" className="main-button" onClick={start}>문제 풀어요</button>
         {canHard(unit.id) && <a className="back" href={`#/hard/${unit.id}`}><Star on />도전 문제</a>}
+        {canSay(unit.id) && <a className="back" href={`#/say/${unit.id}`}><MicIcon />따라 말하기</a>}
         <SheetLink id={unit.id} />
       </div>
     </section>

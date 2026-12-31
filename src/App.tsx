@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { STRANDS, UNITS } from './data/curriculum.ts';
 import type { Grade } from './data/curriculum.ts';
 import { canHard, hardKey } from './data/hard.ts';
+import { canSay } from './data/say.ts';
 import { dayKey, finish, streak } from './utils/progress.ts';
 import { useProgress } from './utils/useProgress.ts';
 import { Account } from './components/Account.tsx';
@@ -15,16 +16,17 @@ import { BingoScreen } from './components/BingoScreen.tsx';
 import { ExamScreen } from './components/ExamScreen.tsx';
 import { RaceScreen } from './components/RaceScreen.tsx';
 import { GroupScreen } from './components/GroupScreen.tsx';
+import { SayScreen } from './components/SayScreen.tsx';
 import { SheetScreen } from './components/SheetScreen.tsx';
 import { MatchScreen } from './components/MatchScreen.tsx';
 import { TraceScreen } from './components/TraceScreen.tsx';
 import { Star } from './components/icons.tsx';
 
-// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/hard/34-word-food 도전 문제 · #/sheet/34-sound-abc 학습지 · #/cards/34-ask 활동 카드 · #/cards/34-word-food 낱말 카드 · #/bingo/34 빙고 · #/race/34 문장 이어 만들기 · #/test/34 단원 평가 시험지
+// 주소: #/ 처음 화면 · #/34/word 갈래 화면 · #/play/34-sound-abc 활동 화면 · #/hard/34-word-food 도전 문제 · #/say/34-word-food 따라 말하기 · #/sheet/34-sound-abc 학습지 · #/cards/34-ask 활동 카드 · #/cards/34-word-food 낱말 카드 · #/bingo/34 빙고 · #/race/34 문장 이어 만들기 · #/test/34 단원 평가 시험지
 function readRoute() {
-  const [, kind, id] = location.hash.match(/^#\/(play|hard|sheet)\/([\w-]+)$/) ?? [];
+  const [, kind, id] = location.hash.match(/^#\/(play|hard|say|sheet)\/([\w-]+)$/) ?? [];
   const unit = UNITS.find((u) => u.id === id && u.ready);
-  if (unit && (kind !== 'hard' || canHard(unit.id))) return { unit, sheet: kind === 'sheet', hard: kind === 'hard' };
+  if (unit && (kind !== 'hard' || canHard(unit.id)) && (kind !== 'say' || canSay(unit.id))) return { unit, sheet: kind === 'sheet', hard: kind === 'hard', say: kind === 'say' };
   const group = GROUPS.find((x) => location.hash === `#/cards/${x.id}`);
   if (group) return { group, strand: 'talk' as const, sheet: true };
   const pack = UNITS.find((u) => PACKS[u.id] && location.hash === `#/cards/${u.id}`);
@@ -94,6 +96,8 @@ export default function App() {
           <GroupScreen key={route.group.id} group={route.group} />
         ) : route?.unit && route.sheet ? (
           <SheetScreen key={route.unit.id} unit={route.unit} />
+        ) : route?.unit && route.say ? (
+          <SayScreen key={`${route.unit.id}-say`} unit={route.unit} />
         ) : route?.unit && route.hard ? (
           <Quiz
             key={hardKey(route.unit.id)}
