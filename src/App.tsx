@@ -118,7 +118,7 @@ export default function App() {
         )}
       </main>
       <footer>
-        <p>{user ? '기록은 내 계정에 저장돼요.' : '기록은 이 기기에만 저장돼요. 로그인하면 다른 기기에서도 이어서 해요.'}</p>
+        <p>{user ? '기록은 내 계정에 저장돼요.' : '기록은 이 기기에만 저장돼요. 만 14세부터는 로그인해서 다른 기기에서도 이어 할 수 있어요.'}</p>
         <p>만든 사람 <a href="https://www.1you.kr/">1you</a></p>
       </footer>
     </div>
